@@ -1,0 +1,1959 @@
+{
+ "_info": "Automatisch erzeugt aus Story.docx mit tools/story_from_docx.py – Texte am besten im Word ändern und neu erzeugen.",
+ "characters": {
+  "sepp": {
+   "name": "S.E.P.P"
+  },
+  "robin": {
+   "name": "Kind"
+  }
+ },
+ "intro": [
+  "Wir schreiben das Jahr 20XX. Gemeinsam mit deinem Bordroboter befindest du dich auf der Space Station XY. Eure Mission: den Orbit möglichst nachhaltig nutzen.",
+  "Dein Roboter kann Risiken berechnen und Lösungen vorschlagen, doch welche Entscheidung langfristig die beste ist, weiß auch er nicht immer. Es liegt an dir, die besten Entscheidungen für die Zukunft zu treffen."
+ ],
+ "start": "START",
+ "nodes": {
+  "START": {
+   "lines": [
+    {
+     "who": "sepp",
+     "fx": "alarm",
+     "text": "Warnung! Ein Satellit nähert sich mit hoher Geschwindigkeit unserer Position. Seine Flugbahn kreuzt unsere eigene. Eine Kollision ist wahrscheinlich."
+    }
+   ],
+   "choices": [
+    {
+     "text": "Wir weichen sofort aus!",
+     "goto": "R:t1:AA"
+    },
+    {
+     "text": "Berechne die Flugbahn erneut!",
+     "goto": "R:t1:BA"
+    }
+   ]
+  },
+  "R:t1:AA": {
+   "title": "AA – Sofort ausweichen",
+   "lines": [
+    {
+     "who": "game",
+     "id": "dodge"
+    },
+    {
+     "who": "sepp",
+     "text": "Ausweichmanöver erfolgreich. Der Satellit hat unsere Position passiert. Allerdings haben wir mehr Treibstoff verbraucht als ursprünglich berechnet. Unsere Reserven wurden entsprechend reduziert."
+    },
+    {
+     "who": "narrator",
+     "text": "Ein weiteres Warnsignal ertönt.",
+     "fx": "alarm"
+    },
+    {
+     "who": "sepp",
+     "text": "Achtung! Der Satellit ist unmittelbar hinter uns mit einem weiteren Objekt kollidiert. Meine Sensoren registrieren zahlreiche neue Trümmerteile, die sich nun unkontrolliert im Orbit verteilen."
+    },
+    {
+     "who": "sepp",
+     "text": "Unsere Raumstation ist unbeschädigt. Für die umliegenden Satelliten gilt dies allerdings nicht."
+    },
+    {
+     "who": "sepp",
+     "text": "Wir sollten versuchen, die Trümmer zu entfernen, bevor sie weiteren Schaden anrichten."
+    }
+   ],
+   "goto": "E:AA"
+  },
+  "R:t1:BA": {
+   "title": "BA – Flugbahn erneut berechnen",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Neuberechnung gestartet. Die ersten Ergebnisse zeigen eine geringe Abweichung der Flugbahn des Satelliten, möglicherweise reicht diese aus, um eine Kollision zu vermeiden."
+    },
+    {
+     "who": "sepp",
+     "text": "Achtung! Die neuen Daten stimmen nicht mit meiner ursprünglichen Prognose überein."
+    },
+    {
+     "who": "narrator",
+     "text": "Ein heftiger Ruck geht durch die Raumstation. Für einen kurzen Moment flackert das Licht.",
+     "fx": "shake"
+    },
+    {
+     "who": "game",
+     "id": "leak"
+    },
+    {
+     "who": "sepp",
+     "text": "Kollision registriert. Der Satellit hat unsere Außenhülle gestreift. Unsere Systeme sind weiterhin funktionsfähig und der Treibstoffverbrauch konnte vermieden werden."
+    },
+    {
+     "who": "sepp",
+     "text": "Durch die Verzögerung bei der Berechnung wurden beide Objekte beschädigt. Der Satellit befindet sich noch in unserer Nähe und sendet schwache Signale. Eine Reparatur des Satelliten scheint noch möglich zu sein. Ich werde seinen Zustand genauer untersuchen."
+    }
+   ],
+   "goto": "E:BA"
+  },
+  "E:AA": {
+   "title": "AA - Entfernungs-Event",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Die Trümmerteile des Satelliten bewegen sich weiterhin unkontrolliert im Orbit. Erneute Kollisionen sind nicht ausgeschlossen."
+    },
+    {
+     "who": "sepp",
+     "text": "Wir könnten die größeren Teile einsammeln und zur Erdatmosphäre lenken. Dort würden sie größtenteils verglühen. Oder wir zerkleinern sie. Die großen Objekte wären dann beseitigt."
+    },
+    {
+     "who": "sepp",
+     "text": "Beide Verfahren haben Potenzial. Ihre langfristigen Folgen sind noch unklar. Welches Verfahren wählst du?"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Trümmerteile einsammeln und verglühen lassen.",
+     "goto": "R:t2:AB"
+    },
+    {
+     "text": "Große Trümmerteile zerkleinern.",
+     "goto": "R:t2:AC"
+    }
+   ]
+  },
+  "R:t2:AB": {
+   "title": "AB – Trümmerteile einsammeln und verglühen lassen",
+   "lines": [
+    {
+     "who": "game",
+     "id": "capture"
+    },
+    {
+     "who": "sepp",
+     "text": "Entsorgung erfolgreich. Ein Großteil der größeren Trümmer wurde entfernt. Die unmittelbare Kollisionsgefahr ist damit gesunken."
+    },
+    {
+     "who": "sepp",
+     "text": "Allerdings habe ich einen Faktor nicht ausreichend berücksichtigt. Beim Verglühen werden Metalle und Metalloxide in die Atmosphäre freigesetzt. Ihre langfristigen Auswirkungen sind noch nicht vollständig erforscht."
+    },
+    {
+     "who": "sepp",
+     "text": "Wir haben das Problem im Orbit reduziert. Ob wir es damit teilweise auf die Erde verlagert haben, muss ich noch untersuchen."
+    }
+   ],
+   "goto": "E:AB"
+  },
+  "R:t2:AC": {
+   "title": "AC – Große Trümmerteile zerkleinern",
+   "lines": [
+    {
+     "who": "game",
+     "id": "laser"
+    },
+    {
+     "who": "sepp",
+     "text": "Zerkleinerung abgeschlossen. Die großen Trümmerteile wurden erfolgreich beseitigt."
+    },
+    {
+     "who": "sepp",
+     "text": "Achtung!. Meine Sensoren registrieren eine erheblich höhere Anzahl an Objekten als zuvor."
+    },
+    {
+     "who": "sepp",
+     "text": "Offenbar habe ich die Folgen der Zerkleinerung ungenau berechnet. Die neuen und kleineren Fragmente bewegen sich weiterhin mit hoher Geschwindigkeit durch den Orbit. Aufgrund ihrer Größe sind sie allerdings wesentlich schwieriger zu verfolgen."
+    },
+    {
+     "who": "sepp",
+     "text": "Wir haben die großen Gefahrenquellen beseitigt, aber zahlreiche kleinere geschaffen. Ich werde prüfen, wie wir diese Fragmente wieder entfernen können."
+    }
+   ],
+   "goto": "E:AC"
+  },
+  "E:BA": {
+   "title": "BA - Reparatur-Event",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Schadensanalyse abgeschlossen. Unsere Raumstation ist weiterhin voll funktionsfähig. Der Satellit hat allerdings größere Schäden davongetragen."
+    },
+    {
+     "who": "sepp",
+     "text": "Interessant. Einige seiner Systeme senden noch Signale. Eine Reparatur könnte seine weitere Nutzung ermöglichen, würde jedoch Zeit und einen Teil unserer Ressourcen beanspruchen."
+    },
+    {
+     "who": "sepp",
+     "text": "Wir können ihn jedoch auch zurücklassen. Er gehört nicht uns und unsere eigenen Systeme sind nicht unmittelbar auf ihn angewiesen."
+    },
+    {
+     "who": "sepp",
+     "text": "Wofür entscheiden wir uns?"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Versuchen, den Satelliten zu reparieren.",
+     "goto": "R:t3:BB"
+    },
+    {
+     "text": "Den Satelliten zurücklassen und Ressourcen sparen.",
+     "goto": "R:t3:BC"
+    }
+   ]
+  },
+  "R:t3:BB": {
+   "title": "BB – Versuchen, den Satelliten zu reparieren",
+   "lines": [
+    {
+     "who": "game",
+     "id": "comms"
+    },
+    {
+     "who": "sepp",
+     "text": "Reparatur erfolgreich. Der Satellit sendet wieder ein stabiles Signal. Seine Betriebszeit konnte somit verlängert werden. Damit ist ein Schrottteil weniger im Orbit."
+    },
+    {
+     "who": "sepp",
+     "text": "Die Reparatur hat jedoch einen Teil unserer Ressourcen gekostet. Außerdem hat meine Untersuchung ergeben, dass für seine spätere Entsorgung kein ausreichender Plan existiert."
+    },
+    {
+     "who": "sepp",
+     "text": "Wir haben seine Funktion wiederhergestellt. Was nach seiner Betriebszeit mit ihm geschieht, bleibt ungeklärt."
+    },
+    {
+     "who": "sepp",
+     "text": "Möglicherweise sollten solche Fragen bereits vor dem Start eines Satelliten geregelt werden."
+    }
+   ],
+   "goto": "E:BB"
+  },
+  "R:t3:BC": {
+   "title": "BC – Den Satelliten zurücklassen und Ressourcen sparen",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Signal verloren. Der Satellit ist offenbar vollständig ausgefallen."
+    },
+    {
+     "who": "sepp",
+     "text": "Unsere Ressourcen konnten wir somit erhalten. Allerdings befindet sich nun ein weiterer funktionsunfähiger Satellit im Orbit."
+    },
+    {
+     "who": "sepp",
+     "text": "Zusätzlich registriere ich, dass bereits mehrere andere Satelliten das Ende ihrer Betriebszeit erreichen. Die verbleibenden Kapazitäten sind zunehmend ausgelastet."
+    }
+   ],
+   "goto": "E:BC"
+  },
+  "E:AB": {
+   "title": "AB - Nachhaltigkeits-Event",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Kontakt zur Erde erfolgreich hergestellt. Die langfristigen Auswirkungen verglühender Satelliten sind noch nicht vollständig erforscht. Allerdings bin ich auf einen interessanten Forschungsansatz gestoßen."
+    },
+    {
+     "who": "sepp",
+     "text": "Offenbar lassen sich bestimmte Satellitenbauteile aus Holz herstellen. Dadurch könnten wir beim Verglühen metallische Rückstände reduzieren. Die langfristige Widerstandsfähigkeit dieser Materialien muss allerdings noch untersucht werden."
+    },
+    {
+     "who": "sepp",
+     "text": "Stattdessen könnten wir bei den bewährten Materialien wie Metall und Kunststoffen bleiben. Ihre Eigenschaften sind gut erforscht und ermöglichen eine zuverlässige Herstellung, unsere Ressourcen können wir auch anderswertig einsetzen."
+    },
+    {
+     "who": "sepp",
+     "text": "Beide Möglichkeiten haben Vorteile. Welche sollen wir weiterverfolgen?"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Alternative Materialien wie Holz einsetzen.",
+     "goto": "R:t4:Ende 1"
+    },
+    {
+     "text": "Bei den bewährten Materialien bleiben.",
+     "goto": "R:t4:Ende 2"
+    }
+   ]
+  },
+  "R:t4:Ende 1": {
+   "title": "Ende 1: Alternative Materialien wie Holz einsetzen",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Entscheidung erfasst. Die Forschung an alternativen Materialien wird ausgeweitet."
+    },
+    {
+     "who": "sepp",
+     "text": "Dadurch könnten wir bestimmte Metallrückstände beim Wiedereintritt reduzieren. Allerdings bleiben elektronische und weitere metallische Komponenten notwendig."
+    },
+    {
+     "who": "sepp",
+     "text": "Wir haben somit eine mögliche Verbesserung gefunden. Ob sie langfristig ausreicht, lässt sich noch nicht berechnen."
+    }
+   ],
+   "ending": "1"
+  },
+  "R:t4:Ende 2": {
+   "title": "Ende 2: Bei den bewährten Materialien bleiben",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Entscheidung erfasst. Die bewährten Materialien werden beibehalten."
+    },
+    {
+     "who": "sepp",
+     "text": "Ihre technischen und wirtschaftlichen Vorteile sind ausreichend dokumentiert. Damit können wir weiterhin zuverlässige Satelliten herstellen, ohne zusätzliche Entwicklungsressourcen aufzuwenden."
+    },
+    {
+     "who": "sepp",
+     "text": "Die langfristigen Auswirkungen ihrer Entsorgung bleiben allerdings ungeklärt. Ich werde diesen Faktor bei zukünftigen Berechnungen berücksichtigen."
+    }
+   ],
+   "ending": "2"
+  },
+  "E:BB": {
+   "title": "BB - Auflagen-Event",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Interessant. Unser reparierter Satellit ist offenbar kein Einzelfall. Zahlreiche Satelliten verfügen über keinen ausreichenden Entsorgungsplan und verbleiben nach ihrer Abschaltung im Orbit."
+    },
+    {
+     "who": "sepp",
+     "text": "Wir könnten uns für verbindliche Auflagen einsetzen, damit Betreiber bereits vor dem Start festlegen müssen, wie ihre Satelliten später entsorgt werden. Das würde allerdings zusätzliche Kosten verursachen und manche Missionen verzögern."
+    },
+    {
+     "who": "sepp",
+     "text": "Freiwillige Maßnahmen würden den Betreibern mehr Spielraum geben, garantieren jedoch keine Entsorgung."
+    },
+    {
+     "who": "sepp",
+     "text": "Wie entscheiden wir?"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Verbindliche Auflagen einführen.",
+     "goto": "R:t5:BD"
+    },
+    {
+     "text": "Auf freiwillige Maßnahmen setzen.",
+     "goto": "R:t5:BE"
+    }
+   ]
+  },
+  "R:t5:BD": {
+   "title": "BD – Verbindliche Auflagen einführen",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Unser Vorschlag wurde angenommen. Zukünftige Satelliten müssen bereits vor ihrem Start ein geeignetes Entsorgungskonzept vorweisen."
+    },
+    {
+     "who": "sepp",
+     "text": "Die Herstellung muss dafür neue Anforderungen erfüllen. Dazu könnten andere Materialien und Technologien nötig sein, um diese Vorgaben zu erfüllen."
+    },
+    {
+     "who": "sepp",
+     "text": "Ich werde untersuchen, welche Möglichkeiten uns zur Verfügung stehen."
+    }
+   ],
+   "goto": "E:BD"
+  },
+  "R:t5:BE": {
+   "title": "BE – Auf freiwillige Maßnahmen setzen",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Entscheidung erfasst. Die bisherigen freiwilligen Maßnahmen bleiben bestehen. Neue Satelliten können weiterhin vergleichsweise schnell und kostengünstig gestartet werden."
+    },
+    {
+     "who": "sepp",
+     "text": "Dennoch werden nicht alle ausgedienten Satelliten zuverlässig entsorgt. Meine Prognosen zeigen eine zunehmende Belastung der Umlaufbahnen."
+    },
+    {
+     "who": "sepp",
+     "text": "Unsere Reparatur war erfolgreich."
+    }
+   ],
+   "goto": "E:BE"
+  },
+  "E:AC": {
+   "title": "AC - Micro-Schrott-Event",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Meine Recherchen haben eine mögliche Lösung ergeben. Mithilfe eines Lasers könnten wir die Flugbahnen kleiner Trümmerteile verändern und sie gezielt in Richtung Erdatmosphäre lenken."
+    },
+    {
+     "who": "sepp",
+     "text": "Dennoch liegen mir nur begrenzte Daten zur Genauigkeit dieser Methode vor. Einige Fragmente könnten in unbeabsichtigte Umlaufbahnen geraten. Auch der benötigte Energieaufwand ist schwer einzuschätzen."
+    },
+    {
+     "who": "sepp",
+     "text": "Wir könnten auch unsere Ressourcen für zukünftige Maßnahmen aufbewahren und die Trümmer vorerst zurücklassen."
+    },
+    {
+     "who": "sepp",
+     "text": "Welche Option findest du besser?"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Micro-Schrott mithilfe des Lasers entfernen.",
+     "goto": "R:t6:AD"
+    },
+    {
+     "text": "Ressourcen sparen.",
+     "goto": "R:t6:AE"
+    }
+   ]
+  },
+  "R:t6:AD": {
+   "title": "AD – Micro-Schrott mithilfe des Lasers entfernen",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Laseranwendung abgeschlossen. Ein Teil des Microschrotts konnte erfolgreich in niedrigere Umlaufbahnen gelenkt werden."
+    },
+    {
+     "who": "sepp",
+     "text": "Mehreren Fragmenten habe ich jedoch aus meinem Radar verloren. Ihre neuen Positionen sind mir nicht bekannt. Ob wir die Gefahr insgesamt reduziert haben, lässt sich sohin nicht eindeutig feststellen"
+    },
+    {
+     "who": "sepp",
+     "text": "Zusätzlich war der Energieverbrauch höher als erwartet."
+    }
+   ],
+   "goto": "E:AD"
+  },
+  "R:t6:AE": {
+   "title": "AE – Ressourcen sparen",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Statusmeldung: Einer unserer eigenen Satelliten nähert sich dem Ende seiner Betriebszeit. Seine verbleibenden Treibstoffreserven könnten für eine kontrollierte Entsorgung ausreichen."
+    },
+    {
+     "who": "sepp",
+     "text": "Ich werde die verfügbaren Möglichkeiten prüfen."
+    }
+   ],
+   "goto": "E:AE"
+  },
+  "E:BC": {
+   "title": "BC - Knappheits-Event",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Neue Systemmeldung: Mehrere unserer Satellitendienste sind ausgefallen. Die verbleibenden Satelliten können den Bedarf nicht mehr vollständig abdecken."
+    },
+    {
+     "who": "sepp",
+     "text": "Ich habe zwei mögliche Lösungswege ermittelt."
+    },
+    {
+     "who": "sepp",
+     "text": "Wir könnten versuchen, mit anderen Betreibern zusammenzuarbeiten und unsere verfügbaren Daten und Kapazitäten gemeinsam zu nutzen. Dadurch könnten wir möglicherweise auf zusätzliche Satellitenstarts verzichten. Allerdings wären wir dann stärker von den anderen Betreibern abhängig."
+    },
+    {
+     "who": "sepp",
+     "text": "Wir könnten aber auch die ausgefallenen Satelliten durch neue ersetzen. Dadurch könnten wir unsere Dienste wiederherstellen, allerdings würden wir weitere Objekte in den bereits stark genutzten Orbit befördern."
+    },
+    {
+     "who": "sepp",
+     "text": "Welchen Lösungsweg sollen wir verfolgen?"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Zusammenarbeit mit anderen Betreibern prüfen.",
+     "goto": "R:t7:BF"
+    },
+    {
+     "text": "Ausgefallene Satelliten ersetzen.",
+     "goto": "R:t7:BG"
+    }
+   ]
+  },
+  "R:t7:BF": {
+   "title": "BF – Zusammenarbeit mit anderen Betreibern prüfen",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Entscheidung erfasst. Wir werden vorerst keine zusätzlichen Satelliten starten."
+    },
+    {
+     "who": "sepp",
+     "text": "Meine bisherigen Analysen zeigen, dass andere Betreiber teilweise über Informationen und freie Kapazitäten verfügen, die wir benötigen könnten."
+    },
+    {
+     "who": "sepp",
+     "text": "Eine gemeinsame Nutzung könnte unseren Ressourcenverbrauch reduzieren. Allerdings stehen uns diese Daten und Dienste nicht automatisch zur Verfügung. Einige Betreiber verlangen dafür zusätzliche Gebühren oder möchten ihre Informationen nicht weitergeben."
+    },
+    {
+     "who": "sepp",
+     "text": "Ich werde die Möglichkeiten eines gemeinsamen Datenaustausches prüfen."
+    }
+   ],
+   "goto": "E:BF"
+  },
+  "R:t7:BG": {
+   "title": "BG – Ausgefallene Satelliten ersetzen",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Entscheidung erfasst. Die ausgefallenen Satelliten werden durch neue ersetzt. Die benötigten Dienste konnten dadurch wiederhergestellt werden."
+    },
+    {
+     "who": "sepp",
+     "text": "Allerdings befinden sich nun zusätzliche Objekte im Orbit. Die bereits ausgefallenen Satelliten konnten wir dadurch nicht entfernen."
+    },
+    {
+     "who": "sepp",
+     "text": "Sollten wir diesen Vorgang bei jedem weiteren Ausfall wiederholen, würde die Anzahl der Satelliten kontinuierlich zunehmen."
+    },
+    {
+     "who": "sepp",
+     "text": "Wir sollten bereits vor dem nächsten Start festlegen, was nach dem Ende ihrer Betriebszeit mit ihnen geschehen soll."
+    },
+    {
+     "who": "sepp",
+     "text": "Ich werde mögliche Auflagen untersuchen."
+    }
+   ],
+   "goto": "E:BG"
+  },
+  "E:AD": {
+   "title": "AD - Entsorgung-Event",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Statusmeldung. Einer unserer Satelliten nähert sich dem Ende seiner geplanten Betriebszeit. Seine verbleibenden Treibstoffreserven reichen aus, um ihn kontrolliert in Richtung Erdatmosphäre zu lenken, wo er größtenteils verglühen würde."
+    },
+    {
+     "who": "sepp",
+     "text": "Andererseits könnten wir den Betrieb auch verlängern und seine Dienste weiterhin nutzen. Dabei könnte der Treibstoff für eine spätere kontrollierte Entsorgung knapp werden."
+    },
+    {
+     "who": "sepp",
+     "text": "Welche Lösung setzen wir um?"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Satelliten kontrolliert verglühen lassen.",
+     "goto": "R:t8:AF"
+    },
+    {
+     "text": "Betrieb verlängern und Ressourcen weiter nutzen.",
+     "goto": "R:t8:AG"
+    }
+   ]
+  },
+  "R:t8:AF": {
+   "title": "AF – Satelliten kontrolliert verglühen lassen",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Entsorgungsmanöver erfolgreich eingeleitet. Der Satellit wurde aus seiner bisherigen Umlaufbahn entfernt und ist beim Wiedereintritt größtenteils verglüht. Somit konnten wir verhindern, dass er nach seiner Abschaltung als Weltraummüll zurückbleibt."
+    },
+    {
+     "who": "sepp",
+     "text": "Seine Dienste stehen uns nun jedoch nicht mehr zur Verfügung. Um diese wiederherzustellen, müssten wir einen neuen Satelliten in den Orbit befördern."
+    },
+    {
+     "who": "sepp",
+     "text": "Zusätzlich werden beim Verglühen verschiedene Stoffe in die Erdatmosphäre freigesetzt. Wir haben somit ein Problem im Orbit reduziert, möglicherweise aber ein neues geschaffen."
+    },
+    {
+     "who": "sepp",
+     "text": "Ich werde untersuchen, ob wir zukünftige Satelliten aus anderen Materialien herstellen könnten, um diese Auswirkungen zu verringern."
+    }
+   ],
+   "goto": "E:AF"
+  },
+  "R:t8:AG": {
+   "title": "AG – Betrieb verlängern und Ressourcen weiter nutzen",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Entscheidung erfasst. Der Betrieb bleibt aufrecht und unsere Energiereserven bleiben erhalten. Der Satellit bleibt nach seiner Betriebszeit allerdings weiterhin im Orbit und stellen nach wie vor ein Kollisionsrisiko dar."
+    },
+    {
+     "who": "sepp",
+     "text": "Während der Überwachung unserer Umgebung habe ich auch mehrere andere ältere Satelliten entdeckt. Einige davon senden bereits seit längerer Zeit keine Signale mehr."
+    },
+    {
+     "who": "sepp",
+     "text": "Vielleicht verfügen einige davon auch noch übernutzbare Komponenten. Eine genauere Untersuchung könnte aufschlussreich sein."
+    }
+   ],
+   "goto": "E:AG"
+  },
+  "E:BD": {
+   "title": "BD - Nachhaltigkeits-Event",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Die neuen Auflagen wurden berücksichtigt. Zukünftige Satelliten müssen einfacher reparierbar sein und über ein geeignetes Entsorgungskonzept verfügen."
+    },
+    {
+     "who": "sepp",
+     "text": "Zwei Entwicklungsansätze stehen dafür zur Auswahl."
+    },
+    {
+     "who": "sepp",
+     "text": "Möglichkeit 1: Wir könnten alternative Materialien wie Holz für bestimmte Bauteile erforschen. Dadurch ließen sich möglicherweise metallische Rückstände beim Verglühen reduzieren. Allerdings müsste ihre Widerstandsfähigkeit erst ausreichend getestet werden."
+    },
+    {
+     "who": "sepp",
+     "text": "Möglichkeit 2: Wir behalten bewährte Metalle und Kunststoffe bei und werden uns stärker auf die Reparierbarkeit konzentrieren. Das würde Entwicklungsaufwand sparen und die Betriebsdauer verlängern"
+    },
+    {
+     "who": "sepp",
+     "text": "Welche Möglichkeit sollen wir verfolgen?"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Alternative Materialien erforschen und einsetzen.",
+     "goto": "R:t9:Ende 6"
+    },
+    {
+     "text": "Bewährte Materialien verwenden und Reparierbarkeit verbessern.",
+     "goto": "R:t9:Ende 7"
+    }
+   ]
+  },
+  "R:t9:Ende 6": {
+   "title": "Ende 6 – Alternative Materialien erforschen und einsetzen",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Entwicklung eingeleitet. Erste Entwürfe zeigen, dass sich bestimmte Bauteile ersetzen lassen."
+    },
+    {
+     "who": "sepp",
+     "text": "Jedoch bleiben elektronische und metallische Komponenten weiterhin notwendig. Ob die neuen Materialien ebenso langlebig und reparierbar sind, müssen weitere Tests zeigen."
+    },
+    {
+     "who": "sepp",
+     "text": "Die vorangegangene Reparatur hat gezeigt, dass eine längere Nutzung möglich ist. Vielleicht können wir künftig auch die Auswirkungen der Entsorgung reduzieren."
+    }
+   ],
+   "ending": "6"
+  },
+  "R:t9:Ende 7": {
+   "title": "Ende 7 – Bewährte Materialien verwenden und Reparierbarkeit verbessern",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Konstruktion angepasst. Die bewährten Materialien bleiben erhalten, beschädigte Bauteile sollen künftig jedoch leichter ausgetauscht werden können."
+    },
+    {
+     "who": "sepp",
+     "text": "Dadurch könnten wir Satelliten länger nutzen und zusätzliche Starts vermeiden."
+    },
+    {
+     "who": "sepp",
+     "text": "Ihre spätere Entsorgung bleibt dennoch notwendig. Die langfristigen Auswirkungen ihrer Materialien beim Wiedereintritt in die Atmosphäre bleiben bestehen, jedoch haben wir ihre Nutzungsdauer erhöht."
+    }
+   ],
+   "ending": "7"
+  },
+  "E:AE": {
+   "title": "AE - Herumschwirrer-Event",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Interessant. Meine Sensoren haben mehrere ausgediente Satelliten entdeckt, die noch immer im Orbit kreisen. Einige davon scheinen bereits seit Jahren funktionsunfähig zu sein."
+    },
+    {
+     "who": "sepp",
+     "text": "Da wir zuvor auf den Lasereinsatz verzichtet haben, stehen uns noch ausreichend Ressourcen für eine Untersuchung zur Verfügung."
+    },
+    {
+     "who": "sepp",
+     "text": "Wir könnten einen dieser Satelliten genauer untersuchen. Stattdessen könnten wir aber auch unsere Ressourcen weiter schonen und uns mit zukünftigen Entsorgungsvorschriften beschäftigen."
+    },
+    {
+     "who": "sepp",
+     "text": "Was erscheint dir wichtiger?"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Einen ausgedienten Satelliten untersuchen.",
+     "goto": "R:t10:AH"
+    },
+    {
+     "text": "Vorschriften für zukünftige Satelliten prüfen.",
+     "goto": "R:t10:AI"
+    }
+   ]
+  },
+  "R:t10:AH": {
+   "title": "AH – Einen ausgediente Satelliten untersuchen",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Untersuchung abgeschlossen. Der Satellit befindet sich im geostationären Orbit und ist seit längerer Zeit außer Betrieb. Eine selbstständige Entsorgung ist nicht mehr möglich."
+    },
+    {
+     "who": "sepp",
+     "text": "Der zuständige Betreiber hat einer Bergung zugestimmt. Mithilfe eines speziellen Fahrzeugs könnten wir ihn aus seiner Umlaufbahn entfernen oder versuchen, noch brauchbare Bauteile zu bergen."
+    },
+    {
+     "who": "sepp",
+     "text": "Ich habe dazu zwei mögliche Verfahren gefunden."
+    }
+   ],
+   "goto": "E:AH"
+  },
+  "R:t10:AI": {
+   "title": "AI – Vorschriften für zukünftige Satelliten prüfen",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Entscheidung erfasst. Unsere Ressourcen bleiben vorerst erhalten."
+    },
+    {
+     "who": "sepp",
+     "text": "Die ausgedienten Satelliten entfernen sich dadurch nicht von selbst. Die Auswertung zeigt, dass bereits verschiedene Entsorgungsrichtlinien existieren, diese jedoch nicht überall einheitlich umgesetzt werden, da sie unverbindlich sind."
+    },
+    {
+     "who": "sepp",
+     "text": "Möglicherweise wäre es sinnvoll, bereits vor dem Start eines Satelliten festzulegen, was nach seiner Abschaltung mit diesem geschehen soll."
+    }
+   ],
+   "goto": "E:AI"
+  },
+  "E:BE": {
+   "title": "BE - Overflow-Event",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Warnung. Meine Sensoren registrieren eine ungewöhnlich hohe Anzahl gefährlicher Annäherungen."
+    },
+    {
+     "who": "sepp",
+     "text": "Während neue Satelliten gestartet wurden, blieben viele alte zurück. Die freiwilligen Maßnahmen reichten dafür nicht aus."
+    },
+    {
+     "who": "sepp",
+     "text": "Wir könnten versuchen, die gefährlichsten Objekte aus unserer unmittelbaren Umgebung zu entfernen. Dabei würde das erhebliche Ressourcen verbrauchen. Wir könnten auch unsere Reserven schonen. Die Kollisionsgefahr bleibt dadurch jedoch bestehen."
+    },
+    {
+     "who": "sepp",
+     "text": "Soll ich eingreifen oder abwarten?"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Gefährliche Objekte entfernen.",
+     "goto": "R:t11:Ende 8.1"
+    },
+    {
+     "text": "Nicht eingreifen und Ressourcen sparen.",
+     "goto": "R:t11:Ende 8.2"
+    }
+   ]
+  },
+  "R:t11:Ende 8.1": {
+   "title": "Ende 8.1 – gefährliche Objekte entfernen",
+   "lines": [
+    {
+     "who": "game",
+     "id": "capture"
+    },
+    {
+     "who": "sepp",
+     "text": "Entfernungsversuch erfolgreich. Unsere unmittelbare Umgebung konnte gesichert werden."
+    },
+    {
+     "who": "sepp",
+     "text": "Dafür haben wir einen Großteil unserer Ressourcen verbraucht. Außerhalb unseres Einflussbereichs registrieren meine Sensoren weiterhin gefährliche Annäherungen."
+    },
+    {
+     "who": "pause"
+    },
+    {
+     "who": "sepp",
+     "text": "Kollision registriert. Die entstandenen Trümmer bewegen sich auf weitere Satelliten zu."
+    },
+    {
+     "who": "sepp",
+     "text": "Meine Berechnungen zeigen, dass zusätzliche Zusammenstöße eine sich verstärkende Kettenreaktion auslösen könnten."
+    },
+    {
+     "who": "sepp",
+     "text": "Die Gefahr betrifft inzwischen nicht mehr nur unsere unmittelbare Umgebung. Eine vollständige Kontrolle ist mit unseren verfügbaren Ressourcen nicht möglich."
+    }
+   ],
+   "ending": "8"
+  },
+  "R:t11:Ende 8.2": {
+   "title": "Ende 8.2 – nicht eingreifen und Ressourcen sparen",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Entscheidung erfasst. Unsere Ressourcen bleiben erhalten."
+    },
+    {
+     "who": "sepp",
+     "text": "Die Zahl gefährlicher Annäherungen steigt trotzdem weiter. Einige Satelliten können ihre Flugbahnen bereits nicht mehr rechtzeitig korrigieren."
+    },
+    {
+     "who": "pause"
+    },
+    {
+     "who": "sepp",
+     "text": "Kollision registriert. Die entstandenen Trümmer bewegen sich auf weitere Satelliten zu."
+    },
+    {
+     "who": "sepp",
+     "text": "Meine Berechnungen zeigen, dass zusätzliche Zusammenstöße eine sich verstärkende Kettenreaktion auslösen könnten."
+    },
+    {
+     "who": "sepp",
+     "text": "Die Gefahr betrifft inzwischen nicht mehr nur unsere unmittelbare Umgebung. Eine vollständige Kontrolle ist mit unseren verfügbaren Ressourcen nicht möglich."
+    }
+   ],
+   "ending": "8"
+  },
+  "E:AF": {
+   "title": "AF – Nachhaltigkeits-Event",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Entsorgungsmanöver erfolgreich eingeleitet. Der Satellit wurde aus seiner bisherigen Umlaufbahn entfernt und ist beim Wiedereintritt größtenteils verglüht. Somit konnten wir verhindern, dass er nach seiner Abschaltung als Weltraummüll zurückbleibt."
+    },
+    {
+     "who": "sepp",
+     "text": "Seine Dienste stehen uns nun jedoch nicht mehr zur Verfügung. Um diese wiederherzustellen, müssten wir einen neuen Satelliten in den Orbit befördern."
+    },
+    {
+     "who": "sepp",
+     "text": "Zusätzlich werden beim Verglühen verschiedene Stoffe in die Erdatmosphäre freigesetzt. Wir haben somit ein Problem im Orbit reduziert, möglicherweise aber ein neues geschaffen."
+    },
+    {
+     "who": "sepp",
+     "text": "Ich werde untersuchen, ob wir zukünftige Satelliten aus anderen Materialien herstellen könnten, um diese Auswirkungen zu verringern."
+    },
+    {
+     "who": "sepp",
+     "text": "Untersuchung abgeschlossen. Offenbar lassen sich bestimmte Satellitenbauteile aus Holz herstellen. Dadurch könnten wir beim Verglühen metallische Rückstände reduzieren. Die langfristige Widerstandsfähigkeit dieser Materialien muss allerdings noch untersucht werden."
+    },
+    {
+     "who": "sepp",
+     "text": "Stattdessen könnten wir bei den bewährten Metallen und Kunststoffen bleiben. Ihre Eigenschaften sind gut erforscht und ermöglichen eine zuverlässige Herstellung, unsere Ressourcen können wir auch anderswertig einsetzen."
+    },
+    {
+     "who": "sepp",
+     "text": "Beide Möglichkeiten haben Vorteile. Welche sollen wir weiterverfolgen?"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Alternative Materialien wie Holz einsetzen.",
+     "goto": "R:t11:Ende 1"
+    },
+    {
+     "text": "Bei den bewährten Materialien bleiben.",
+     "goto": "R:t11:Ende 2"
+    }
+   ]
+  },
+  "R:t11:Ende 1": {
+   "title": "Ende 1: Alternative Materialien wie Holz einsetzen",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Entscheidung erfasst. Die Forschung an alternativen Materialien wird ausgeweitet."
+    },
+    {
+     "who": "sepp",
+     "text": "Dadurch könnten wir bestimmte Metallrückstände beim Wiedereintritt reduzieren. Allerdings bleiben elektronische und weitere metallische Komponenten notwendig."
+    },
+    {
+     "who": "sepp",
+     "text": "Wir haben somit eine mögliche Verbesserung gefunden. Ob sie langfristig ausreicht, lässt sich noch nicht berechnen."
+    }
+   ],
+   "ending": "1"
+  },
+  "R:t11:Ende 2": {
+   "title": "Ende 2: Bei den bewährten Materialien bleiben",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Entscheidung erfasst. Die bewährten Materialien werden beibehalten."
+    },
+    {
+     "who": "sepp",
+     "text": "Ihre technischen und wirtschaftlichen Vorteile sind ausreichend dokumentiert. Damit können wir weiterhin zuverlässige Satelliten herstellen, ohne zusätzliche Entwicklungsressourcen aufzuwenden."
+    },
+    {
+     "who": "sepp",
+     "text": "Die langfristigen Auswirkungen ihrer Entsorgung bleiben allerdings ungeklärt. Ich werde diesen Faktor bei zukünftigen Berechnungen berücksichtigen."
+    }
+   ],
+   "ending": "2"
+  },
+  "E:AG": {
+   "title": "AG - Sharing-Event",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Unser Satellit funktioniert weiterhin zuverlässig. Allerdings fehlen mir für einige fremde Orbitobjekte ausreichende Daten zur Berechnung der Flugbahnen. Die verlängerte Betriebszeit hat dieses Problem nicht gelöst."
+    },
+    {
+     "who": "sepp",
+     "text": "Mit fremden Daten würden unsere Berechnungen präziser werden, dafür müssten wir uns auf andere Betreiber verlassen."
+    },
+    {
+     "who": "sepp",
+     "text": "Alternativ behalten wir unsere Informationen für uns. Dadurch müssten wir jedoch weiterhin mit unvollständigen Daten arbeiten oder diese zukaufen."
+    },
+    {
+     "who": "sepp",
+     "text": "Welche Maßnahme soll ich einleiten?"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Daten gemeinsam nutzen.",
+     "goto": "R:t11:Ende 3"
+    },
+    {
+     "text": "Daten für uns behalten.",
+     "goto": "R:t11:AL"
+    }
+   ]
+  },
+  "R:t11:Ende 3": {
+   "title": "Ende 3 - Daten gemeinsam nutzen",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Datenaustausch erfolgreich eingerichtet. Meine Berechnungen sind nun deutlich genauer. Zusätzliche Informationen stehen zur Verfügung, ohne dass wir dafür neue Satelliten benötigen."
+    },
+    {
+     "who": "sepp",
+     "text": "Dabei verlassen wir uns nun auch auf die Zuverlässigkeit anderer Betreiber. Unsere Datenlage hat sich verbessert. Unsere Unabhängigkeit entsprechend reduziert."
+    }
+   ],
+   "ending": "3"
+  },
+  "R:t11:AL": {
+   "title": "AL – Daten für uns behalten",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Vorgehen festgelegt. Unsere Daten bleiben ausschließlich in unserem Besitz. Die benötigten Informationen stehen uns somit weiterhin nicht zur Verfügung."
+    },
+    {
+     "who": "sepp",
+     "text": "Unsere Unabhängigkeit ist gewährleistet. Die Genauigkeit meiner Berechnungen könnte deutlich besser sein."
+    },
+    {
+     "who": "sepp",
+     "text": "Zusätzliche Statusmeldung. Mehrere unserer Satelliten nähern sich dem Ende ihrer Betriebszeit. Wir mussten erste Dienste sind bereits einschränken."
+    },
+    {
+     "who": "sepp",
+     "text": "Unsere vorhandenen Kapazitäten könnten bald nicht mehr ausreichen. Ich werde mögliche Lösungen prüfen."
+    }
+   ],
+   "goto": "E:AL"
+  },
+  "E:AH": {
+   "title": "AH - Entsorgungs-Event",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Wir könnten den Satelliten in den sogenannten Graveyard-Orbit bringen, eine höhere Umlaufbahn für ausgediente Satelliten. Dort würde er den regulären Betrieb nicht mehr unmittelbar gefährden."
+    },
+    {
+     "who": "sepp",
+     "text": "Oder wir könnten versuchen, noch brauchbare Bauteile zu bergen und wiederzuverwenden. Das wäre aufwendiger, könnte uns allerdings neue Materialien ersparen."
+    },
+    {
+     "who": "sepp",
+     "text": "Welche Strategie setzen wir um?"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Satelliten in den Graveyard Orbit bringen.",
+     "goto": "R:t12:AJ"
+    },
+    {
+     "text": "Bauteile bergen und wiederverwenden.",
+     "goto": "R:t12:AK"
+    }
+   ]
+  },
+  "R:t12:AJ": {
+   "title": "AJ – Satelliten in den Graveyard Orbit bringen",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Verlagerung erfolgreich. Der Satellit befindet sich nun im Graveyard Orbit und stellt für seine bisherige Umlaufbahn keine unmittelbare Gefahr mehr dar."
+    },
+    {
+     "who": "sepp",
+     "text": "Dort erfassen die Sensoren bereits zahlreiche ausgediente Satelliten und große Schrottteile."
+    },
+    {
+     "who": "sepp",
+     "text": "Wir haben das Problem somit nicht vollständig beseitigen können, sondern nur an einen anderen Ort verlagert."
+    },
+    {
+     "who": "sepp",
+     "text": "Sollten weitere Betreiber ihre Satelliten dort abstellen, benötigen wir möglicherweise langfristige Regeln für diese Umlaufbahnen."
+    }
+   ],
+   "goto": "E:AJ"
+  },
+  "R:t12:AK": {
+   "title": "AK – Bauteile bergen und wiederverwenden",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Bergung abgeschlossen. Einige Komponenten sind tatsächlich noch verwendbar. Andere sind durch die jahrelange Nutzung nicht mehr verwendbar oder sind mit neueren Systemen nicht kompatibel."
+    },
+    {
+     "who": "sepp",
+     "text": "Ein Materialgewinn ist zwar vorhanden, allerdings hat die Bergung mehr Ressourcen in Anspruch genommen, als wir davon Gewinn gemacht haben. Auch die verbleibenden Teile des Satelliten müssen zudem noch entsorgt werden."
+    },
+    {
+     "who": "sepp",
+     "text": "Künftige Satelliten könnten wir deshalb so konstruieren, dass sich ihre Bauteile leichter wiederverwenden lassen."
+    }
+   ],
+   "goto": "E:AK"
+  },
+  "E:AI": {
+   "title": "AI - Auflagen-Event",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Meine Recherchen sind abgeschlossen. Es existieren bereits verschiedene Richtlinien zur Vermeidung von Weltraummüll. Allerdings werden diese nicht überall einheitlich umgesetzt."
+    },
+    {
+     "who": "sepp",
+     "text": "Wir könnten uns für verbindliche Auflagen einsetzen, damit zukünftig bereits vor dem Satellitenstart ein Entsorgungskonzept vorliegen muss. Das würde jedoch zusätzliche Kosten verursachen und manche Missionen verzögern."
+    },
+    {
+     "who": "sepp",
+     "text": "Freiwillige Maßnahmen wären ebenfalls möglich. Das wäre wirtschaftlich flexibler, würde eine spätere Entsorgung allerdings nicht garantieren."
+    },
+    {
+     "who": "sepp",
+     "text": "Verbindlich regeln oder freiwillig belassen?"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Verbindliche Auflagen einführen.",
+     "goto": "R:t13:AM"
+    },
+    {
+     "text": "Auf freiwillige Maßnahmen setzen.",
+     "goto": "R:t13:AN"
+    }
+   ]
+  },
+  "R:t13:AM": {
+   "title": "AM – Verbindliche Auflagen einführen",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Die zuständigen Stellen haben verbindlichen Entsorgungsregeln zugestimmt. Zukünftige Satelliten müssen bereits vor ihrem Start ein geeignetes Entsorgungskonzept vorweisen."
+    },
+    {
+     "who": "sepp",
+     "text": "Die zuvor entdeckten Trümmer bleiben weiterhin im Orbit."
+    },
+    {
+     "who": "sepp",
+     "text": "Unter Umständen sollten wir bereits bei der Herstellung ansetzen, um die spätere Entsorgung zu erleichtern. Ich werde geeignete Technologien untersuchen."
+    }
+   ],
+   "goto": "E:AM"
+  },
+  "R:t13:AN": {
+   "title": "AN – Auf freiwillige Maßnahmen setzen",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Entscheidung erfasst. Die bisherigen freiwilligen Maßnahmen bleiben bestehen. Neue Satelliten können weiterhin vergleichsweise schnell und kostengünstig gestartet werden."
+    },
+    {
+     "who": "sepp",
+     "text": "Gleichzeitig setzen nicht alle Betreiber ihre Entsorgungspläne ausreichend um. Die Anzahl ausgedienter Objekte nimmt weiter zu."
+    },
+    {
+     "who": "sepp",
+     "text": "Meine aktuellen Berechnungen zeigen eine zunehmend kritische Entwicklung."
+    }
+   ],
+   "goto": "E:AN"
+  },
+  "E:AL": {
+   "title": "AL - Knappheits-Event",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Da wir auf den Datenaustausch mit anderen Betreibern verzichtet haben, stehen uns nur begrenzte Möglichkeiten zur Verfügung, diese Ausfälle auszugleichen."
+    },
+    {
+     "who": "sepp",
+     "text": "Entweder beschränken wir uns vorerst auf die wichtigsten Dienste und sparen Ressourcen oder wir starten Ersatzsatelliten, um die Versorgung wiederherzustellen."
+    },
+    {
+     "who": "sepp",
+     "text": "Wofür entscheiden wir uns?"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Auf die wichtigsten Dienste beschränken und Ressourcen sparen.",
+     "goto": "R:t14:Ende 4"
+    },
+    {
+     "text": "Neue Satelliten starten, um alle Dienste wiederherzustellen.",
+     "goto": "R:t14:Ende 5"
+    }
+   ]
+  },
+  "R:t14:Ende 4": {
+   "title": "Ende 4: Auf die wichtigsten Dienste beschränken und Ressourcen sparen",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Systemanpassung abgeschlossen. Die wichtigsten Dienste bleiben vorerst verfügbar. Unsere Ressourcen konnten geschont werden."
+    },
+    {
+     "who": "sepp",
+     "text": "Auch unsere übrigen Satelliten werden sich in einigen Jahren abschalten. Weitere Ausfälle sind somit zu erwarten."
+    }
+   ],
+   "ending": "4"
+  },
+  "R:t14:Ende 5": {
+   "title": "Ende 5: Neue Satelliten starten, um alle Dienste wiederherzustellen",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Neue Satelliten erfolgreich in Betrieb genommen. Sämtliche Dienste stehen wieder zur Verfügung."
+    },
+    {
+     "who": "sepp",
+     "text": "Die ausgefallenen Satelliten befinden sich weiterhin im Orbit. Für ihre Entfernung wurde bisher keine ausreichende Vorsorge getroffen."
+    }
+   ],
+   "ending": "5"
+  },
+  "E:AJ": {
+   "title": "AJ - Auflagen-Event",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Verlagerung erfolgreich. Allerdings habe ich bei der Auswertung festgestellt, dass sich bereits zahlreiche weitere Satelliten im Graveyard-Orbit befinden."
+    },
+    {
+     "who": "sepp",
+     "text": "Verbindliche Entsorgungsauflagen könnten schon vor dem Start klären, was mit einem Satelliten nach seiner Betriebszeit geschieht."
+    },
+    {
+     "who": "sepp",
+     "text": "Oder wir setzen weiterhin auf freiwillige Maßnahmen. Das wäre wirtschaftlich flexibler, würde eine zuverlässige Entsorgung allerdings nicht gewährleisten."
+    },
+    {
+     "who": "sepp",
+     "text": "Welche Regelung sollen wir unterstützen?"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Verbindliche Auflagen einführen.",
+     "goto": "R:t15:AO"
+    },
+    {
+     "text": "Auf freiwillige Maßnahmen setzen.",
+     "goto": "R:t15:AP"
+    }
+   ]
+  },
+  "R:t15:AO": {
+   "title": "AO – Verbindliche Auflagen einführen",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Die zuständigen Stellen haben sich auf verbindliche Entsorgungsregeln geeinigt. Zukünftige Satelliten müssen bereits vor ihrem Start über ein geeignetes Entsorgungskonzept verfügen."
+    },
+    {
+     "who": "sepp",
+     "text": "Die Entsorgung benötigt jedoch ebenfalls Ressourcen. Dazu gehören Treibstoff und Zeit."
+    },
+    {
+     "who": "sepp",
+     "text": "Schon bei der Herstellung sollten wir überlegen, wie lange Satelliten überhaupt genutzt werden sollen. Ich habe dazu zwei unterschiedliche Ansätze gefunden."
+    }
+   ],
+   "goto": "E:AO"
+  },
+  "R:t15:AP": {
+   "title": "AP: Auf freiwillige Maßnahmen setzen",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Entscheidung erfasst. Die bisherigen freiwilligen Maßnahmen bleiben bestehen."
+    },
+    {
+     "who": "sepp",
+     "text": "Einige Betreiber entsorgen ihre Satelliten weiterhin ordnungsgemäß. Andere nutzen ihre verbleibenden Ressourcen lieber für eine längere Betriebszeit."
+    },
+    {
+     "who": "sepp",
+     "text": "Achtung! Die Messdaten zeigen eine zunehmende Anzahl gefährlicher Annäherungen in den unteren Erdumlaufbahnen. Die Entwicklung wird weiter überwacht."
+    }
+   ],
+   "goto": "E:AP"
+  },
+  "E:BF": {
+   "title": "BF - Sharing-Event",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Meine Analyse zeigt, dass andere Betreiber noch über freie Satellitenkapazitäten verfügen. Unsere fehlenden Dienste könnten damit zumindest teilweise wiederhergestellt werden."
+    },
+    {
+     "who": "sepp",
+     "text": "Gemeinsam genutzte Daten und Kapazitäten würden Ressourcen sparen, uns aber stärker von anderen Betreibern abhängig machen."
+    },
+    {
+     "who": "sepp",
+     "text": "Andererseits könnten wir auch unsere Unabhängigkeit bewahren und die fehlenden Kapazitäten selbst bereitstellen. Das würde jedoch zusätzliche Investitionen und möglicherweise neue Satelliten erfordern."
+    },
+    {
+     "who": "sepp",
+     "text": "Welche Option wählst du?"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Neue Abhängigkeiten.",
+     "goto": "R:t16:Ende 9"
+    },
+    {
+     "text": "Kreislauf der Knappheit.",
+     "goto": "R:t16:Ende 10"
+    }
+   ]
+  },
+  "R:t16:Ende 9": {
+   "title": "Ende 9 - Neue Abhängigkeiten",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Verbindung erfolgreich hergestellt. Die ausgefallenen Dienste konnten größtenteils wiederhergestellt werden, ohne zusätzliche Satelliten zu starten."
+    },
+    {
+     "who": "sepp",
+     "text": "Dennoch sind wir nun auf die Systeme anderer Betreiber angewiesen. Sollten diese ihre Dienste einstellen oder den Zugang einschränken, könnte unsere Versorgung erneut beeinträchtigt werden."
+    },
+    {
+     "who": "sepp",
+     "text": "Unsere Kapazitäten haben sich erweitert, unsere Unabhängigkeit haben sich jedoch entsprechend verringert."
+    }
+   ],
+   "ending": "9"
+  },
+  "R:t16:Ende 10": {
+   "title": "Ende 10 - Kreislauf der Knappheit",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Entscheidung erfasst. Unsere Daten und Systeme bleiben unabhängig."
+    },
+    {
+     "who": "sepp",
+     "text": "Trotzdem reichen unsere eigenen Satelliten weiterhin nicht aus, um sämtliche Dienste wiederherzustellen."
+    }
+   ],
+   "ending": "10"
+  },
+  "E:AK": {
+   "title": "AK - Nachhaltigkeits-Event",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Meine Untersuchung ist abgeschlossen. Einige der geborgenen Bauteile funktionieren noch. Allerdings sind nicht alle mit unseren aktuellen Systemen kompatibel. Funktionsfähig bedeutet offenbar nicht automatisch wiederverwendbar."
+    },
+    {
+     "who": "sepp",
+     "text": "Wir könnten versuchen, die vorhandenen Komponenten anzupassen. Das würde neue Materialien einsparen, allerdings weitere Ressourcen beanspruchen."
+    },
+    {
+     "who": "sepp",
+     "text": "Wir könnten auch in die Entwicklung modularer Satelliten investieren, deren Bauteile sich zukünftig leichter austauschen lassen. Das wäre zunächst aufwendiger, könnte aber langfristig zahlreiche Bergungsmissionen vereinfachen."
+    },
+    {
+     "who": "sepp",
+     "text": "Welche Lösung verfolgen wir?"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Vorhandene Bauteile anpassen und wiederverwenden.",
+     "goto": "R:t17:Ende 11"
+    },
+    {
+     "text": "In die Entwicklung modularer Satelliten investieren.",
+     "goto": "R:t17:Ende 12"
+    }
+   ]
+  },
+  "R:t17:Ende 11": {
+   "title": "Ende 11 – Vorhandene Bauteile anpassen und wiederverwenden",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Anpassung abgeschlossen. Mehrere Bauteile konnten erfolgreich wiederverwendet werden. Wir haben dadurch neue Materialien eingespart. Leider sind einige Komponenten weiterhin unbrauchbar und müssen entsorgt werden."
+    },
+    {
+     "who": "sepp",
+     "text": "Weitere Bergungsmissionen könnten uns zusätzliche Ersatzteile liefern. Ob sich der Ressourcenaufwand dafür langfristig lohnt, bleibt abzuwarten."
+    }
+   ],
+   "ending": "11"
+  },
+  "R:t17:Ende 12": {
+   "title": "Ende 12 – In die Entwicklung modularer Satelliten investieren",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Entwicklung eingeleitet. Zukünftige Satelliten sollen aus austauschbaren Modulen bestehen. Beschädigte Komponenten könnten dadurch ersetzt werden, ohne den gesamten Satelliten aufzugeben."
+    },
+    {
+     "who": "sepp",
+     "text": "Dennoch benötigen wir dafür neue technische Standards und erhebliche Investitionen."
+    },
+    {
+     "who": "sepp",
+     "text": "Die vorhandenen Altgeräte werden dadurch nicht automatisch kompatibel. Wir haben aber möglicherweise eine Lösung für zukünftige Satelliten gefunden."
+    }
+   ],
+   "ending": "12"
+  },
+  "E:BG": {
+   "title": "BG – Auflagen-Event",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Unsere Dienste sind wiederhergestellt. Allerdings befinden sich die ausgefallenen Satelliten weiterhin im Orbit. Wir haben alte Satelliten zwar ersetzt, diese aber nicht entfernt. Auf Dauer könnte dies zum Problem werden."
+    },
+    {
+     "who": "sepp",
+     "text": "Wir könnten uns für verbindliche Entsorgungsauflagen einsetzen. Damit müssten Betreiber bereits vor dem Start festlegen, was später mit ihren Satelliten geschieht. Das würde allerdings zusätzliche Kosten verursachen."
+    },
+    {
+     "who": "sepp",
+     "text": "Oder wir könnten weiterhin auf freiwillige Maßnahmen setzen und den Ausbau der Raumfahrt weniger einschränken."
+    },
+    {
+     "who": "sepp",
+     "text": "Wie wollen wir das künftig regeln?"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Verbindliche Auflagen einführen.",
+     "goto": "R:t18:BH"
+    },
+    {
+     "text": "Auf freiwillige Maßnahmen setzen.",
+     "goto": "R:t18:BI"
+    }
+   ]
+  },
+  "R:t18:BH": {
+   "title": "BH – Verbindliche Auflagen einführen",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Die zuständigen Stellen haben verbindliche Entsorgungsregeln beschlossen. Zukünftige Satelliten müssen bereits vor ihrem Start über ein geeignetes Entsorgungskonzept verfügen. Damit könnten wir verhindern, dass sich unser bisheriges Vorgehen ständig wiederholt."
+    },
+    {
+     "who": "sepp",
+     "text": "Dennoch werden dadurch neue Anforderungen an die Herstellung gestellt. Wir sollten untersuchen, welche Materialien und Technologien diese Vorgaben erfüllen könnten, ohne die Wirtschaftlichkeit zu stark einzuschränken."
+    }
+   ],
+   "goto": "E:BH"
+  },
+  "R:t18:BI": {
+   "title": "BI – Auf freiwillige Maßnahmen setzen",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Entscheidung erfasst. Die bisherigen freiwilligen Maßnahmen bleiben bestehen."
+    },
+    {
+     "who": "sepp",
+     "text": "Neue Satelliten können weiterhin vergleichsweise schnell und kostengünstig gestartet werden. Allerdings entsorgen nicht alle Betreiber ihre ausgedienten Systeme."
+    },
+    {
+     "who": "sepp",
+     "text": "Meine Sensoren registrieren eine zunehmende Anzahl gefährlicher Annäherungen."
+    },
+    {
+     "who": "sepp",
+     "text": "Wir haben unsere Versorgung wiederhergestellt. Die Situation im Orbit hat sich dadurch allerdings nicht verbessert. Ich werde die Entwicklung genauer überwachen."
+    }
+   ],
+   "goto": "E:BE"
+  },
+  "E:AM": {
+   "title": "AM - Nachhaltigkeits-Event",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Die neuen Entsorgungsauflagen wurden berücksichtigt. Allerdings befinden sich die zuvor entstandenen Trümmerteile weiterhin im Orbit. Vorschriften wirken offenbar nicht rückwirkend.? Für zukünftige Satelliten konnte ich zwei Ansätze ermitteln."
+    },
+    {
+     "who": "sepp",
+     "text": "Wir könnten alternative Materialien wie Holz erforschen, um bestimmte Rückstände beim Verglühen zu reduzieren."
+    },
+    {
+     "who": "sepp",
+     "text": "Oder wir bleiben bei bewährten Materialien und entwickeln Satelliten, die sich leichter reparieren und länger nutzen lassen. Dadurch wären möglicherweise weniger Ersatzsatelliten notwendig."
+    },
+    {
+     "who": "sepp",
+     "text": "Welche Möglichkeit sollen wir verfolgen?"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Alternative Materialien.",
+     "goto": "R:t19:Ende 6"
+    },
+    {
+     "text": "Austauschbarkeit erhöhen.",
+     "goto": "R:t19:Ende 7"
+    }
+   ]
+  },
+  "R:t19:Ende 6": {
+   "title": "Ende 6 - Alternative Materialien",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Materialprüfung abgeschlossen. Erste Entwürfe zeigen, dass bestimmte Komponenten ersetzt werden könnten."
+    },
+    {
+     "who": "sepp",
+     "text": "Zugleich benötigen die neuen Materialien weitere Tests. Auch elektronische und metallische Bauteile bleiben notwendig."
+    },
+    {
+     "who": "sepp",
+     "text": "Wir könnten damit zukünftige Umweltbelastungen reduzieren."
+    }
+   ],
+   "ending": "6"
+  },
+  "R:t19:Ende 7": {
+   "title": "Ende 7 - Austauschbarkeit erhöhen",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Konstruktion angepasst. Beschädigte Komponenten sollen künftig leichter ersetzt werden können. Dadurch ließe sich die Betriebsdauer verlängern und die Anzahl notwendiger Satellitenstarts reduzieren."
+    },
+    {
+     "who": "sepp",
+     "text": "Allerdings müssen auch diese Satelliten irgendwann entsorgt werden."
+    },
+    {
+     "who": "sepp",
+     "text": "Ihre Lebensdauer konnten wir möglicherweise verbessern."
+    }
+   ],
+   "ending": "7"
+  },
+  "E:BH": {
+   "title": "BH - Nachhaltigkeits-Event",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Die neuen Entsorgungsauflagen wurden berücksichtigt. Allerdings haben meine Berechnungen ergeben, dass auch der Herstellungsprozess zukünftiger Satelliten überarbeitet werden sollte. Unsere bisherigen Altlasten liefern dafür ausreichend Anschauungsmaterial."
+    },
+    {
+     "who": "sepp",
+     "text": "Wir könnten alternative Materialien wie Holz erforschen, um bestimmte Umweltbelastungen bei der Entsorgung zu reduzieren. Allerdings wären dafür weitere Tests und Investitionen notwendig."
+    },
+    {
+     "who": "sepp",
+     "text": "Alternativ könnten wir bei bewährten Metallen und Kunststoffen bleiben und die Reparierbarkeit sowie Lebensdauer verbessern. Dadurch müssten wir möglicherweise weniger Satelliten ersetzen."
+    },
+    {
+     "who": "sepp",
+     "text": "Welche Möglichkeit sollen wir verfolgen?"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Alternative Materialien.",
+     "goto": "R:t20:Ende 6"
+    },
+    {
+     "text": "Austauschbarkeit erhöhen.",
+     "goto": "R:t20:Ende 7"
+    }
+   ]
+  },
+  "R:t20:Ende 6": {
+   "title": "Ende 6 - Alternative Materialien",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Materialprüfung abgeschlossen. Erste Entwürfe zeigen vielversprechende Ergebnisse. Bestimmte metallische Komponenten könnten zukünftig ersetzt werden."
+    },
+    {
+     "who": "sepp",
+     "text": "Dennoch benötigen die neuen Materialien weitere Tests. Unsere bereits ausgefallenen Satelliten bleiben davon unberührt."
+    },
+    {
+     "who": "sepp",
+     "text": "Wir haben möglicherweise einen Weg gefunden, zukünftige Umweltbelastungen zu reduzieren."
+    }
+   ],
+   "ending": "6"
+  },
+  "R:t20:Ende 7": {
+   "title": "Ende 7 - Austauschbarkeit erhöhen",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Konstruktion angepasst. Zukünftige Satelliten sollen leichter repariert und länger betrieben werden können."
+    },
+    {
+     "who": "sepp",
+     "text": "Dadurch könnten wir zusätzliche Satellitenstarts vermeiden und vorhandene Ressourcen effizienter nutzen."
+    }
+   ],
+   "ending": "7"
+  },
+  "E:AN": {
+   "title": "AN - Overflow-Event",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Achtung! Meine Sensoren registrieren eine kritische Anzahl gefährlicher Annäherungen."
+    },
+    {
+     "who": "sepp",
+     "text": "Die zuvor entstandenen Trümmerteile befinden sich teilweise noch immer im Orbit. Gleichzeitig sind zahlreiche neue Satelliten hinzugekommen. Die freiwilligen Entsorgungsmaßnahmen konnten diese Entwicklung offenbar nicht ausreichend begrenzen."
+    },
+    {
+     "who": "sepp",
+     "text": "Unsere aufgesparten Ressourcen könnten wir jetzt einsetzen, um gefährliche Objekte aus unserer unmittelbaren Umgebung zu entfernen."
+    },
+    {
+     "who": "sepp",
+     "text": "Oder wir behalten unsere Reserven für später. Die Kollisionsgefahr würde dadurch jedoch bestehen bleiben."
+    },
+    {
+     "who": "sepp",
+     "text": "Greifen wir ein oder warten wir ab?"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Gefährliche Objekte entfernen.",
+     "goto": "R:t21:Ende 8.1"
+    },
+    {
+     "text": "Nicht eingreifen und Ressourcen sparen.",
+     "goto": "R:t21:Ende 8.2"
+    }
+   ]
+  },
+  "R:t21:Ende 8.1": {
+   "title": "Ende 8.1 – Gefährliche Objekte entfernen.",
+   "lines": [
+    {
+     "who": "game",
+     "id": "capture"
+    },
+    {
+     "who": "sepp",
+     "text": "Entfernungsversuch erfolgreich. Die unmittelbare Kollisionsgefahr konnte reduziert werden."
+    },
+    {
+     "who": "sepp",
+     "text": "Das hat einen erheblichen Teil unserer Reserven verbraucht. Außerhalb unserer Reichweite registrieren meine Sensoren weiterhin zahlreiche gefährliche Annäherungen. Unsere Umgebung ist vorerst sicherer. Für den restlichen Orbit kann ich das nicht bestätigen."
+    },
+    {
+     "who": "sepp",
+     "text": "Kollision registriert. Zwei Satelliten wurden zerstört. Die entstandenen Trümmer bewegen sich auf weitere Objekte zu."
+    },
+    {
+     "who": "sepp",
+     "text": "Meine Berechnungen zeigen ein erhebliches Risiko zusätzlicher Zusammenstöße. Die Entwicklung lässt sich mit unseren verfügbaren Ressourcen nicht mehr ausreichend kontrollieren. Ich werde die langfristigen Auswirkungen berechnen."
+    }
+   ],
+   "ending": "8"
+  },
+  "R:t21:Ende 8.2": {
+   "title": "Ende 8.2 – Nicht eingreifen und Ressourcen sparen.",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Entscheidung erfasst. Unsere Ressourcen bleiben weiterhin verfügbar."
+    },
+    {
+     "who": "sepp",
+     "text": "Während unserer Überwachung hat sich die Situation weiter verschlechtert. Einige Satelliten können gefährlichen Annäherungen bereits nicht mehr rechtzeitig ausweichen."
+    },
+    {
+     "who": "sepp",
+     "text": "Kollision registriert. Zwei Satelliten wurden zerstört. Die entstandenen Trümmer bewegen sich auf weitere Objekte zu."
+    },
+    {
+     "who": "sepp",
+     "text": "Meine Berechnungen zeigen ein erhebliches Risiko zusätzlicher Zusammenstöße. Die Entwicklung lässt sich mit unseren verfügbaren Ressourcen nicht mehr ausreichend kontrollieren. Ich werde die langfristigen Auswirkungen berechnen."
+    }
+   ],
+   "ending": "8"
+  },
+  "E:AO": {
+   "title": "AO - Nachhaltigkeits-Event",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Die neuen Entsorgungsauflagen wurden berücksichtigt. Allerdings bleibt eine Frage offen: Wie lange sollten wir Satelliten überhaupt nutzen?"
+    },
+    {
+     "who": "sepp",
+     "text": "Wir könnten ihre Betriebszeit durch regelmäßige Reparaturen verlängern. Dadurch wären weniger neue Satelliten notwendig, allerdings könnte die Wartung mit zunehmendem Alter immer aufwendiger werden."
+    },
+    {
+     "who": "sepp",
+     "text": "Stattdessen könnten wir Satelliten regelmäßig durch modernere Modelle ersetzen und ihre Entsorgung bereits vor dem Start einplanen. Das würde jedoch zusätzliche Rohstoffe und Ressourcen beanspruchen."
+    },
+    {
+     "who": "sepp",
+     "text": "Welche Strategie sollen wir verfolgen?"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Satelliten möglichst lange nutzen und reparieren.",
+     "goto": "R:t21:Ende 13"
+    },
+    {
+     "text": "Satelliten regelmäßig ersetzen und kontrolliert entsorgen.",
+     "goto": "R:t21:Ende 14"
+    }
+   ]
+  },
+  "R:t21:Ende 13": {
+   "title": "Ende 13 – Satelliten möglichst lange nutzen und reparieren.",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Lebensdauer verlängert. Durch die geplanten Reparaturen könnten wir zahlreiche neue Satellitenstarts vermeiden."
+    },
+    {
+     "who": "sepp",
+     "text": "(Meine Berechnungen zeigen, dass die Instandhaltung irgendwann mehr Ressourcen benötigen könnte als ein Ersatz.)?"
+    },
+    {
+     "who": "sepp",
+     "text": "Wir haben eine Möglichkeit gefunden, die vorhandenen Satelliten länger zu nutzen. Wie lange sich das tatsächlich lohnt, bleibt abzuwarten."
+    }
+   ],
+   "ending": "13"
+  },
+  "R:t21:Ende 14": {
+   "title": "Ende 14 – Satelliten regelmäßig ersetzen und kontrolliert entsorgen.",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Austauschzyklen festgelegt. Zukünftige Satelliten werden nach ihrer geplanten Betriebszeit kontrolliert aus den genutzten Umlaufbahnen entfernt und durch neue Modelle ersetzt."
+    },
+    {
+     "who": "sepp",
+     "text": "Dadurch könnten wir die Ansammlung ausgedienter Satelliten reduzieren und unsere Technologien regelmäßig erneuern."
+    },
+    {
+     "who": "sepp",
+     "text": "Der Preis dafür: mehr Rohstoffe und zusätzliche Starts."
+    }
+   ],
+   "ending": "14"
+  },
+  "E:AP": {
+   "title": "AP - Overflow-Event",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Warnung. Meine Sensoren registrieren zahlreiche gefährliche Annäherungen in den unteren Erdumlaufbahnen."
+    },
+    {
+     "who": "sepp",
+     "text": "Unser zuvor verlagerter Satellit befindet sich weiterhin im Graveyard Orbit. Allerdings haben nicht alle Betreiber ihre ausgedienten Satelliten ausreichend entsorgt. Die Anzahl der Trümmerteile ist inzwischen erheblich gestiegen."
+    },
+    {
+     "who": "sepp",
+     "text": "Wir könnten versuchen, die gefährlichsten Objekte aus unserer Umgebung zu entfernen. Das würde allerdings einen Großteil unserer Ressourcen beanspruchen. Alternativ könnten wir auf einen Eingriff verzichten und unsere Reserven schonen. Die Kollisionsgefahr bliebe dadurch jedoch bestehen."
+    },
+    {
+     "who": "sepp",
+     "text": "Was soll ich veranlassen?"
+    }
+   ],
+   "choices": [
+    {
+     "text": "Gefährliche Objekte entfernen.",
+     "goto": "R:t22:Ende 8.2"
+    },
+    {
+     "text": "Nicht eingreifen und Ressourcen sparen.",
+     "goto": "R:t22:Ende 8.1"
+    }
+   ]
+  },
+  "R:t22:Ende 8.2": {
+   "title": "Ende 8.2 – Gefährliche Objekte entfernen.",
+   "lines": [
+    {
+     "who": "game",
+     "id": "capture"
+    },
+    {
+     "who": "sepp",
+     "text": "Entfernungsversuch erfolgreich. Die unmittelbare Gefahr für unsere Raumstation konnte reduziert werden."
+    },
+    {
+     "who": "sepp",
+     "text": "Gleichzeitig registrieren meine Sensoren weiterhin zahlreiche Kollisionen außerhalb unseres Einflussbereichs. Unsere Ressourcen sind nahezu aufgebraucht. Die Umgebung unserer Raumstation ist vorerst sicherer. Für den restlichen Orbit kann ich diese Aussage nicht bestätigen."
+    },
+    {
+     "who": "sepp",
+     "text": "Kollision registriert. Die entstandenen Trümmer bewegen sich auf weitere Satelliten zu. Korrektur. Eine weitere Kollision wurde bestätigt."
+    },
+    {
+     "who": "sepp",
+     "text": "Meine Berechnungen zeigen, dass sich die Zusammenstöße gegenseitig verstärken könnten. Unsere bisherigen Maßnahmen reichen nicht mehr aus, um die Entwicklung vollständig zu kontrollieren."
+    }
+   ],
+   "ending": "8"
+  },
+  "R:t22:Ende 8.1": {
+   "title": "Ende 8.1– Nicht eingreifen und Ressourcen sparen.",
+   "lines": [
+    {
+     "who": "sepp",
+     "text": "Entscheidung erfasst. Unsere Ressourcen bleiben erhalten."
+    },
+    {
+     "who": "sepp",
+     "text": "Allerdings nimmt die Anzahl gefährlicher Annäherungen weiter zu. Einige Satelliten können ihre Flugbahnen bereits nicht mehr rechtzeitig korrigieren."
+    },
+    {
+     "who": "sepp",
+     "text": "Kollision registriert. Die entstandenen Trümmer bewegen sich auf weitere Satelliten zu."
+    },
+    {
+     "who": "sepp",
+     "text": "Korrektur. Eine weitere Kollision wurde bestätigt."
+    },
+    {
+     "who": "sepp",
+     "text": "Meine Berechnungen zeigen, dass sich die Zusammenstöße gegenseitig verstärken könnten. Unsere bisherigen Maßnahmen reichen nicht mehr aus, um die Entwicklung noch beeinflussen zu können."
+    }
+   ],
+   "ending": "8"
+  }
+ },
+ "endings": {
+  "1": {
+   "title": "Ein Himmel ohne Sterne",
+   "time": "12 Jahre später",
+   "paragraphs": [
+    "Neue Werkstoffe haben die Raumfahrt verändert. Immer mehr Satelliten werden aus alternativen Materialien hergestellt. Beim Verglühen gelangen weniger bestimmte Metallrückstände in die obere Atmosphäre. Die Raumfahrtunternehmen feiern ihren Fortschritt.",
+    "Doch die Anzahl der Satelliten ist weiter gestiegen. Nachts ziehen unzählige Lichtspuren über den Himmel. In Observatorien werden immer mehr Aufnahmen unbrauchbar. Astronomen müssen ihre Beobachtungen zwischen den Satellitenspuren planen.",
+    "Manche Sternbilder sind mit bloßem Auge kaum noch zu erkennen. Für Gemeinschaften, deren Traditionen eng mit der Beobachtung des Sternenhimmels verbunden sind, gehen vertraute Orientierungspunkte und Teile ihres kulturellen Erbes verloren.",
+    "In den Städten besuchen Kinder inzwischen Planetarien, um den Sternenhimmel kennenzulernen, den ihre Großeltern noch mit ihren bloßen Augen bewundern konnten.",
+    "Die Materialien sind umweltfreundlicher geworden, doch der alte Weltraummüll kreist weiterhin über der Erde, während der Nachthimmel langsam hinter künstlichen Lichtspuren verschwindet."
+   ]
+  },
+  "2": {
+   "title": "Der Preis des Fortschritts",
+   "time": "15 Jahre später",
+   "paragraphs": [
+    "Die Raumfahrt hat sich rasant weiterentwickelt. Tausende neue Satelliten versorgen die Erde mit Informationen. Doch der Fortschritt hat seinen Preis.",
+    "Unzählige verglühte Satelliten haben metallische Rückstände in der oberen Atmosphärenschichten hinterlassen. Die Belastung nimmt weiter zu, während Forschende vor möglichen Veränderungen atmosphärischer Prozesse warnen.",
+    "Gleichzeitig haben sich Hitze, Industrieabgase und Luftverschmutzung auf der Erde dramatisch verschärft. In vielen Großstädten gehören Atemschutzmasken inzwischen zum Alltag. Dichter Smog hängt über den Straßen. Menschen und Tiere leiden unter der schlechten Luftqualität, während Kinder an manchen Tagen nicht mal mehr ihre Häuser verlassen können.",
+    "Auf den Startplätzen herrscht trotzdem weiterhin reger Betrieb. Kaum verglüht ein Satellit in der Atmosphäre, wird bereits ein Nachfolger vorbereitet.",
+    "Kommunikationsnetze wachsen, die Technik funktioniert und die Wirtschaft profitiert.",
+    "Während die Menschheit immer weiter nach den Sternen greift, wird saubere Luft auf der Erde zu einem immer kostbarerem und rarem Gut."
+   ]
+  },
+  "3": {
+   "title": "Die vernetzte Welt",
+   "time": "Vier Jahre später",
+   "paragraphs": [
+    "Die internationale Zusammenarbeit hat die Raumfahrt verändert. Staaten teilen ihre Satellitendaten, Unternehmen greifen auf gemeinsame Informationen zurück und gefährliche Annäherungen können genauer vorhergesagt werden. Daten werden kollektiv gesammelt und genutzt, wodurch Ressourcen eingespart und zusätzliche Satellitenstarts vermieden werden.",
+    "Doch als politische Spannungen zwischen mehreren Staaten eskalieren, wird die Zusammenarbeit auf die Probe gestellt. Ein großer Betreiber sperrt plötzlich den Zugang zu seinen Daten. Innerhalb weniger Stunden fehlen wichtigen Einrichtungen Informationen. Flugbahnberechnungen werden ungenauer, manche Dienste müssen eingeschränkt werden. Andere Betreiber versuchen verzweifelt, die entstandenen Lücken auszugleichen.",
+    "Nach tagelangen Verhandlungen wird der Datenaustausch wiederhergestellt. Die gemeinsame Nutzung hat Ressourcen gespart und die Sicherheit verbessert. Doch die Welt ist von einem Netzwerk abhängig geworden, dessen Zugang nicht alle gleichermaßen kontrollieren können."
+   ]
+  },
+  "4": {
+   "title": "Die ungenutzte Reserve",
+   "time": "Neun Jahre später",
+   "paragraphs": [
+    "Jahrelang wurden Ressourcen gespart. Neue Satellitenstarts blieben aus, Investitionen wurden verschoben und bestehende Systeme so lange wie möglich genutzt.",
+    "Doch die Satelliten wurden älter.",
+    "Immer häufiger fallen Kommunikationsverbindungen aus. In abgelegenen Küstenregionen bleiben Fähren bei schlechtem Wetter im Hafen, weil zuverlässige Navigations- und Wetterinformationen fehlen. Fluggesellschaften müssen Strecken umplanen, während Lieferketten ins Stocken geraten.",
+    "In manchen Regionen erreichen wichtige Wetter- und Katastrophenwarnungen die Bevölkerung verspätet. Unternehmen verlieren Aufträge, weil ihre Infrastruktur nicht mehr zuverlässig funktioniert. Die Wirtschaft gerät zunehmend unter Druck. Immer mehr Menschen sind auf Dienste angewiesen, die mit den verbliebenen Satelliten kaum noch bereitgestellt werden können. Die Menschheit hat ihre Ressourcen bewahrt, doch zu welchem Preis."
+   ]
+  },
+  "5": {
+   "title": "Immer höher, immer mehr",
+   "time": "Sieben Jahre später",
+   "paragraphs": [
+    "Die Raumfahrtindustrie boomt. Neue Satelliten werden beinahe täglich gestartet. Kommunikationsnetze wachsen, Unternehmen schaffen Arbeitsplätze und die Versorgung verbessert sich.",
+    "Doch ausgediente Satelliten bleiben zurück. Immer mehr neue Objekte drängen sich zwischen die bereits zahlreichen Alten.",
+    "Zwei Satelliten kollidieren in einer stark genutzten Umlaufbahn. Ihre Trümmer beschädigen weitere Objekte. Zahlreiche Betreiber versuchen ihre Satelliten in andere Umlaufbahnen in Sicherheit bringen. Einige schaffen es, andere nicht.",
+    "Raketen stehen startbereit, doch geplante Missionen werden wegen der zunehmenden Kollisionsgefahr verschoben. Versicherungen werden teurer, während Unternehmen bereits neue Satelliten bestellen, um ihre beschädigten Systeme zu ersetzen.",
+    "Auf den Startplätzen warten inzwischen mehr Ersatzsatelliten als ursprünglich geplante Missionen.",
+    "Ausgerechnet die Raumfahrtindustrie, die immer mehr Satelliten produziert, gefährdet damit zunehmend ihre eigene Infrastruktur.",
+    "Die Versorgung sollte durch immer neue Satelliten gesichert werden. Doch ohne ausreichende Entsorgungsmaßnahmen wird jeder Ersatz zu einem weiteren Teil des Problems."
+   ]
+  },
+  "6": {
+   "title": "Die grüne Raumfahrt",
+   "time": "24 Jahre später",
+   "paragraphs": [
+    "Die Raumfahrt hat sich verändert. Neue Vorschriften haben dafür gesorgt, dass Satelliten leichter repariert und nach ihrer Betriebszeit besser entsorgt werden können. Alternative Materialien reduzieren bestimmte Umweltbelastungen.",
+    "Die großen Raumfahrtunternehmen feiern die Entwicklung als Durchbruch. Nachhaltigkeitszertifikate gehören inzwischen zu beinahe jedem neuen Satelliten.",
+    "Doch hinter den glänzenden Versprechen wächst ein anderes Problem.",
+    "Die neuen Materialien und technischen Anforderungen sind teuer. Kleinere Unternehmen und wirtschaftlich schwächere Staaten können sich die Entwicklung kaum leisten.",
+    "Während wenige große Konzerne den Markt dominieren, verlieren andere Player zunehmend den Zugang zu wichtigen Technologien. Manche Länder müssen ihre Raumfahrtprogramme vollständig einstellen und sind auf die Dienste anderer Staaten angewiesen und in deren Abhängigkeit geschlittert.",
+    "Auch der vorhandene Weltraummüll ist nicht verschwunden. Die alten Satelliten kreisen weiterhin zwischen den modernen Systemen und gefährden deren Flugbahnen.",
+    "Die Raumfahrt ist technologisch nachhaltiger geworden. Doch ihre Vorteile erreichen längst nicht alle Menschen gleichermaßen."
+   ]
+  },
+  "7": {
+   "title": "Die langlebige Flotte",
+   "time": "33 Jahre später",
+   "paragraphs": [
+    "Satelliten sind zu erstaunlich langlebigen Maschinen geworden. Viele bleiben über Jahrzehnte im Einsatz, werden regelmäßig gewartet und müssen deutlich seltener vollständig ersetzt werden.",
+    "Dank verbindlicher Vorschriften sind Reparaturmöglichkeiten und Entsorgungsverfahren bereits bei der Entwicklung vorgesehen. Die Raumfahrtindustrie profitiert von zuverlässiger Technik und geringeren Ersatzkosten.",
+    "Doch inzwischen erreichen immer mehr dieser langlebigen Maschinen gleichzeitig das Ende ihrer Betriebszeit. Bergungsunternehmen sind überlastet. Ihre Entsorgungsmissionen werden jahrelang im Voraus gebucht. Zahlreiche Betreiber versuchen verzweifelt, ihre alternden Satelliten noch länger funktionsfähig zu halten.",
+    "Gleichzeitig wächst die Sorge über metallische Rückstände beim Wiedereintritt in die Atmosphäre. Strengere Entsorgungsvorschriften erschweren die Situation zusätzlich.",
+    "Inzwischen kreisen ganze Flotten von Satelliten über der Erde, deren Betriebszeit bereits mehrfach verlängert wurde.",
+    "Die Menschheit hat gelernt, Satelliten lange zu nutzen. Doch selbst die zuverlässigsten Maschinen erreichen irgendwann das Ende ihrer Lebenszeit. Und auf diese gewaltige Welle alternder Satelliten ist die Raumfahrt nicht ausreichend vorbereitet."
+   ]
+  },
+  "8": {
+   "title": "Kessler-Syndrom",
+   "time": "30 Jahre später",
+   "paragraphs": [
+    "Über der Erde kreisen gewaltige Trümmerfelder.",
+    "Was einst mit einzelnen Kollisionen begann, entwickelte sich über Jahrzehnte zu einer Kettenreaktion. Satelliten zerbrachen in Tausende Fragmente, die weitere Objekte trafen und immer neuen Weltraummüll erzeugten.",
+    "Heute sind ganze Bereiche der niedrigen Erdumlaufbahn kaum noch sicher nutzbar.",
+    "Raketenstarts werden immer wieder abgesagt. Satellitenbetreiber verlieren ihre Infrastruktur, während neue Missionen an der enormen Kollisionsgefahr scheitern.",
+    "In manchen Regionen werden Kommunikations- und Wetterbeobachtungsdienste unzuverlässiger. Katastrophenwarnungen erreichen betroffene Gebiete verspätet, während die wirtschaftlichen Schäden weiter steigen.",
+    "Nur noch wenige Staaten und Unternehmen können sich die aufwendigen Schutzmaßnahmen für neue Missionen leisten.",
+    "Dieses Phänomen wird als Kessler-Syndrom bezeichnet. Dabei erzeugen Kollisionen immer neue Trümmer, wodurch weitere Zusammenstöße wahrscheinlicher werden.",
+    "Die Menschheit ist weiterhin auf den Weltraum angewiesen. Doch Teile davon sind durch ihre eigenen Hinterlassenschaften kaum noch nutzbar."
+   ]
+  },
+  "9": {
+   "title": "Neue Abhängigkeiten",
+   "time": "Drei Jahre später",
+   "paragraphs": [
+    "Die gemeinsame Nutzung von Satelliten hat große Fortschritte ermöglicht. Abgelegene Gemeinden erhalten zuverlässige Kommunikationsverbindungen, wichtige Dienste können mit weniger Satelliten betrieben werden und Ressourcen werden eingespart.",
+    "Doch immer mehr Staaten und kleinere Unternehmen verlassen sich inzwischen auf die Infrastruktur weniger großer Betreiber.",
+    "Als einer dieser Anbieter aufgrund eines technischen Fehlers stundenlang ausfällt, verlieren ganze Regionen gleichzeitig essentielle Services.",
+    "Notrufstellen müssen auf Ersatzsysteme umstellen, Unternehmen können ihre Dienste und Services nicht mehr zuverlässig anbieten und abgelegene Gemeinden sind plötzlich von wichtigen Informationen abgeschnitten.",
+    "Der Fehler wird schließlich behoben. Doch während die Systeme wieder Online gehen, wird deutlich, wie viel Kontrolle inzwischen bei wenigen Unternehmen liegt.",
+    "Die Zusammenarbeit hat die Versorgung verbessert und zahlreiche zusätzliche Satellitenstarts vermieden. Gleichzeitig ist eine Welt entstanden, in der ein einzelner technischer Ausfall weitreichende Folgen haben kann."
+   ]
+  },
+  "10": {
+   "title": "Jeder für sich",
+   "time": "Zwei Jahrzehnte später",
+   "paragraphs": [
+    "Jeder Staat und jedes große Unternehmen betreibt inzwischen seine eigenen Satelliten.",
+    "Informationen werden kaum geteilt. Wo eine Kapazität fehlt, wird ein neuer Satellit gestartet. Wo andere bereits Daten sammeln, entstehen zusätzliche Systeme, die dieselbe Aufgabe erfüllen.",
+    "Die Raumfahrtindustrie wächst unaufhaltsam.",
+    "Doch während über manchen Regionen mehrere konkurrierende Satellitennetze kreisen, haben wirtschaftlich schwächere Länder weiterhin kaum Zugang zu wichtigen Diensten.",
+    "Der Orbit wird zunehmend voller. Kollisionswarnungen gehören inzwischen zum Alltag, während immer mehr Ressourcen für die Überwachung der eigenen Satelliten benötigt werden.",
+    "Auf einer internationalen Konferenz wird schließlich vorgeschlagen, zumindest die wichtigsten Informationen gemeinsam zu nutzen.",
+    "Die Verhandlungen scheitern. Wenige Wochen später werden die nächsten Satelliten gestartet.",
+    "Alle haben ihre Unabhängigkeit bewahrt. Doch gemeinsam haben sie einen Orbit geschaffen, in dem immer mehr Ressourcen benötigt werden, um dieselben Aufgaben zu erfüllen."
+   ]
+  },
+  "11": {
+   "title": "Der Weltraum als Ersatzteillager",
+   "time": "Sechs Jahre später",
+   "paragraphs": [
+    "Die Wiederverwertung alter Satelliten ist zu einem riesigen Geschäft geworden.",
+    "Unzählige Bergungsroboter durchstreifen den Orbit auf der Suche nach wertvollen Ersatzteilen. Was früher als Weltraummüll galt, wird inzwischen auf spezialisierten Handelsplattformen für hohe Summen verkauft.",
+    "Unternehmen sichern sich Bergungsrechte und schicken immer neue Sammelfahrzeuge ins All.",
+    "Doch der neue Wirtschaftszweig gerät zunehmend außer Kontrolle.",
+    "Bei einer besonders aufwendigen Bergungsmission stoßen zwei Fahrzeuge zusammen. Wertvolle Bauteile zerbrechen in Tausende Fragmente. Weitere Missionen müssen abgebrochen werden, während sich die Trümmer in unterschiedlichen Umlaufbahnen verteilen.",
+    "Trotzdem steigt die Nachfrage nach gebrauchten Ersatzteilen weiter. Neue Bergungsfahrzeuge werden gestartet, um auch die Überreste der gescheiterten Mission einzusammeln.",
+    "Die Menschheit hat einen wirtschaftlichen Nutzen für ihren Weltraummüll gefunden. Doch ausgerechnet die Jagd nach wertvollen Ressourcen produziert inzwischen neuen Schrott."
+   ]
+  },
+  "12": {
+   "title": "Die neue Generation",
+   "time": "Eine Generation später",
+   "paragraphs": [
+    "Satelliten werden längst nicht mehr vollständig ersetzt, sobald ein Bauteil ausfällt.",
+    "Spezialisierte Wartungsroboter bewegen sich zwischen den Maschinen, tauschen defekte Komponenten aus und setzen alte Teile zu neuen Systemen zusammen. Satelliten bleiben inzwischen über Jahrzehnte im Einsatz.",
+    "Doch die Technologie ist teuer.",
+    "Wenige große Unternehmen kontrollieren die wichtigsten Wartungssysteme und Ersatzteilstandards. Manche Betreiber müssen inzwischen sogar regelmäßige Lizenzgebühren bezahlen, um ihre Satelliten reparieren zu dürfen.",
+    "Kleinere Raumfahrtunternehmen geraten zunehmend in Abhängigkeit. Wer sich die Wartung nicht leisten kann, muss auf moderne Satellitendienste verzichten oder seine Infrastruktur vollständig ersetzen.",
+    "Während die moderne Satellitenflotte immer länger genutzt wird, kreisen weiterhin die Überreste vergangener Jahrzehnte durch den Orbit. Wartungsroboter müssen gefährlichen Trümmerfeldern ausweichen, um ihre Ziele zu erreichen.",
+    "Die Menschheit hat gelernt, ihre zukünftigen Satelliten zu reparieren. Doch ihre Vergangenheit lässt sich nicht so einfach beseitigen."
+   ]
+  },
+  "13": {
+   "title": "Die ewigen Satelliten",
+   "time": "50 Jahre später",
+   "paragraphs": [
+    "Über der Erde kreisen Satelliten, die bereits seit einem halben Jahrhundert im Einsatz sind.",
+    "Unzählige Wartungsroboter tauschen beschädigte Bauteile aus und halten selbst längst veraltete Systeme funktionsfähig. Der Orbit gleicht inzwischen einer riesigen Werkstatt.",
+    "Doch mit dem Alter der Maschinen steigen auch die Schwierigkeiten.",
+    "Manche Ersatzteile werden seit Jahrzehnten nicht mehr hergestellt. Andere Systeme benötigen spezielle Wartungsgeräte, die nur noch wenige Unternehmen besitzen.",
+    "Inzwischen müssen sogar die Wartungsroboter regelmäßig von anderen Robotern repariert werden.",
+    "Immer mehr Ressourcen fließen in die Instandhaltung der alternden Flotte. Einige Betreiber können sich die aufwendigen Reparaturen nicht mehr leisten und müssen ihre Dienste einstellen.",
+    "Aus dem ursprünglichen Wunsch, möglichst wenig neu herstellen zu müssen, ist eine Raumfahrt entstanden, die enorme Anstrengungen unternimmt, ihre alten Satelliten um jeden Preis am Leben zu erhalten."
+   ]
+  },
+  "14": {
+   "title": "Die Wegwerf-Raumfahrt",
+   "time": "Acht Jahre später",
+   "paragraphs": [
+    "Die Raumfahrtindustrie produziert Satelliten inzwischen am Fließband.",
+    "Kaum ist ein Modell gestartet, steht bereits die nächste Generation bereit. Auf den Startplätzen herrscht beinahe ununterbrochen Betrieb.",
+    "Die Satellitendienste werden immer leistungsfähiger. Alte Systeme werden kontrolliert aus ihren Betriebsbahnen entfernt, wodurch die genutzten Umlaufbahnen besser geschützt werden.",
+    "Doch auf der Erde wächst der Rohstoffbedarf.",
+    "Neue Abbaugebiete entstehen, Landschaften werden verändert und die Produktion verschlingt enorme Mengen an Energie. In manchen Regionen protestieren Menschen gegen neue Bergwerke, während die Raumfahrtindustrie weitere Produktionsrekorde verkündet.",
+    "Auch die ausgedienten Satelliten verschwinden nicht einfach. Manche verglühen in der Atmosphäre, andere werden in höhere Entsorgungsbahnen verschoben.",
+    "Die Menschheit hat gelernt, ihre Satelliten zuverlässig zu ersetzen. Dafür hat sie eine Industrie geschaffen, die ständig neue Maschinen benötigt, um die alten abzulösen."
+   ]
+  }
+ }
+}

@@ -19,28 +19,38 @@ fünf Minispielen zusammen. Am Ende zeigt das Spiel, dass der Müll echt ist.
 ## Projektstruktur
 
 ```
-autoload/game_state.gd     Globaler Zustand: Reihenfolge, Countdown, Hülle, Flags, Szenenwechsel
+scenes/story/story.gd      ★ DAS SPIEL: Visual Novel im Figma-Look (Hauptszene)
+scenes/story/speech_box.gd Sprechbox mit Namens-Reiter (per Code gezeichnet)
+data/story.json            Alle Texte + Entscheidungsbaum (aus Story.docx erzeugt)
+tools/story_from_docx.py   Wandelt Story.docx → data/story.json
+core/look.gd               Figma-Design: Farben, Schrift Datatype, Größen in vh
+assets/                    Hintergrund, Figuren (Kind, S.E.P.P.), Schrift
 core/minigame.gd           ★ Basisklasse für ALLE Minispiele (die Team-Schnittstelle)
-core/story_screen.gd       Text-Seiten mit Schreibmaschinen-Effekt (Intro & Ende)
-core/pal.gd, core/ui.gd    Farbpalette und Label-Helfer
-data/facts.gd              Echte Fakten fürs Ende (mit Quellen – PRÜFEN!)
-scenes/intro/              Cold Open (~30 s)
-scenes/hub/                Raumstation: Spieler läuft in blinkenden Raum → Minispiel startet
 scenes/minigames/<name>/   Ein Ordner pro Minispiel – gehört EINER Person
-scenes/ending/             Ausgang → Sprachnachricht → Fakten → Call to Action
-tests/smoke_test.gd        Automatischer Test aller Szenen + kompletter Durchlauf
+autoload/game_state.gd     Eingaben, Vollbild am Handy, Hinweis "Handy drehen"
+tests/smoke_test.gd        Automatischer Test: Baum, ALLE Wege, Minispiele
+scenes/intro|hub|ending/   Alter Prototyp (wird nicht mehr gestartet)
 ```
 
 ## Ablauf
 
 ```
-Intro (30 s) → Hub ─┬─ Ausweichmanöver ─┐
-                    ├─ Leck abdichten   │  Reihenfolge: GameState.TASK_ORDER
-                    ├─ Abwehrlaser      │  Countdown: 3:30 (GameState.TOTAL_TIME)
-                    ├─ Funkverbindung   │  Fehlschlag = −25 % Hülle
-                    └─ Trümmer einfangen┘
-             → Ending (abhängig von Hülle / Zeit / ob der Laser-Twist gesehen wurde)
+Intro (Black Screen) → S.E.P.P. warnt → Entscheidung (2 Antworten) → Ergebnis-Text
+   → evtl. Minispiel → nächstes Event → … → eines von 14 Enden → "Deine Entscheidungen"
 ```
+
+* Wer spricht, steht **vor** der Sprechbox, die andere Figur dahinter. Beide schweben.
+* Alles ist in Bildschirm-Anteilen gebaut (Schrift in vh) → passt auf Handy, Tablet, Laptop.
+  Minispiele laufen in einem festen 16:9-Feld in der Mitte.
+* Jeder Weg durch den Baum hat mindestens ein Minispiel (prüft der Test automatisch).
+
+### Texte ändern (Bruno & Vanessa)
+
+1. Texte in **Story.docx** ändern (gleiches Format wie bisher: Tabellen + "Ende N – Titel").
+2. Im Projektordner: `pip install python-docx` und `python tools/story_from_docx.py Story.docx`
+3. Godot starten – fertig. Welches Minispiel wo läuft, steht oben in `tools/story_from_docx.py` (MINIGAMES).
+
+Kleine Tippfehler kann man auch direkt in `data/story.json` ausbessern.
 
 ## ★ Die Minispiel-Schnittstelle
 

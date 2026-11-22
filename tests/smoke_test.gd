@@ -49,6 +49,9 @@ func _run() -> void:
 		gs.running = false
 		print("OK  ", path)
 
+	_test_story_graph()
+	await _test_story_paths()
+	await _test_story_minigame()
 	await _test_laser_lesson()
 	_test_debris_split()
 	await _test_capture_combo()
@@ -162,6 +165,127 @@ func _test_full_run() -> void:
 	_check(current_scene != null and current_scene.name == "Ending", "Nach allen Aufgaben kein Ending")
 	_check(gs.hull == 100 - gs.FAIL_DAMAGE, "Hüllenschaden falsch: %d" % gs.hull)
 	print("OK  Kompletter Durchlauf (Hülle %d %%)" % gs.hull)
+
+
+# --- Story (Visual Novel) -----------------------------------------------------
+
+func _story() -> Dictionary:
+	return JSON.parse_string(FileAccess.get_file_as_string("res://data/story.json"))
+
+
+## Alle Wege durch den Entscheidungsbaum: [[Auswahl-Indizes], Ende, Minispiele].
+func _story_paths(st: Dictionary) -> Array:
+	var out: Array = []
+	var stack: Array = [["START", [], []]]
+	while not stack.is_empty():
+		var item: Array = stack.pop_back()
+		var id: String = item[0]
+		var picks: Array = item[1]
+		var games: Array = item[2].duplicate()
+		var node: Dictionary = st.nodes[id]
+		for l in node.lines:
+			if l.who == "game":
+				games.append(l.id)
+		if node.has("ending"):
+			out.append([picks, node.ending, games])
+		elif node.has("goto"):
+			stack.append([node.goto, picks, games])
+		else:
+			for i in node.choices.size():
+				stack.append([node.choices[i].goto, picks + [i], games])
+	return out
+
+
+## Prüft den Baum: alle Ziele existieren, jede Entscheidung hat 2 Antworten,
+## jedes Ende hat Text und JEDER Weg enthält mindestens ein Minispiel.
+func _test_story_graph() -> void:
+	var st := _story()
+	_check(st.nodes.has(st.start), "Story: Start-Knoten fehlt")
+	for id in st.nodes:
+		var n: Dictionary = st.nodes[id]
+		if n.has("choices"):
+			_check(n.choices.size() == 2, "Story: %s hat nicht genau 2 Antworten" % id)
+			for c in n.choices:
+				_check(st.nodes.has(c.goto), "Story: Ziel fehlt %s → %s" % [id, c.goto])
+		elif n.has("goto"):
+			_check(st.nodes.has(n.goto), "Story: Ziel fehlt %s → %s" % [id, n.goto])
+		elif n.has("ending"):
+			_check(st.endings.has(n.ending), "Story: Ende %s fehlt (%s)" % [n.ending, id])
+		else:
+			_check(false, "Story: %s führt nirgendwohin" % id)
+		for l in n.lines:
+			if l.who == "game":
+				var path := "res://scenes/minigames/%s/%s.tscn" % [l.id, l.id]
+				_check(ResourceLoader.exists(path), "Story: Minispiel fehlt " + path)
+	var paths := _story_paths(st)
+	var no_game := paths.filter(func(p): return p[2].is_empty())
+	_check(no_game.is_empty(), "Story: %d Wege ohne Minispiel" % no_game.size())
+	for e in st.endings:
+		_check(not st.endings[e].paragraphs.is_empty(), "Story: Ende %s hat keinen Text" % e)
+	print("OK  Story-Baum (%d Knoten, %d Wege, %d Enden, jeder Weg mit Minispiel)" % [st.nodes.size(), paths.size(), st.endings.size()])
+
+
+## Spielt JEDEN Weg einmal komplett durch (Minispiele übersprungen).
+func _test_story_paths() -> void:
+	var st := _story()
+	var reached := {}
+	for p in _story_paths(st):
+		var s = load("res://scenes/story/story.tscn").instantiate()
+		s.autoplay_active = true
+		s.skip_minigames = true
+		s.autoplay = p[0].duplicate()
+		root.add_child(s)
+		await process_frame
+		await s.play_from(st.start)
+		_check(s.finished_ending == p[1], "Story: Weg %s endet bei %s statt %s" % [str(p[0]), s.finished_ending, p[1]])
+		reached[p[1]] = true
+		s.queue_free()
+		await process_frame
+	_check(reached.size() == st.endings.size(), "Story: nicht alle Enden erreichbar")
+	print("OK  Story: alle Wege durchgespielt, %d Enden erreicht" % reached.size())
+
+
+## Minispiel läuft in der Story mit festem 16:9-Feld und Klicks kommen richtig an.
+## (Nur headless aussagekräftig – mit echtem Fenster nimmt Godot die echte Mausposition.)
+func _test_story_minigame() -> void:
+	var s = load("res://scenes/story/story.tscn").instantiate()
+	s.autoplay_active = true
+	root.add_child(s)
+	await process_frame
+	s._run_minigame("leak")
+	for i in 10:
+		await process_frame
+	var mg = s._game_vp.get_child(0) if s._game_vp.get_child_count() > 0 else null
+	_check(mg != null, "Story: Minispiel wurde nicht gestartet")
+	if mg == null:
+		return
+	mg.holes.clear()
+	mg.holes.append({"pos": Vector2(400, 300), "age": 0.0})
+	var k: float = s._game_box.size.x / 1280.0
+	# logische Koordinate → Fenster-Koordinate (wegen Stretch/Skalierung)
+	var screen: Vector2 = root.get_final_transform() * (s._game_box.global_position + Vector2(400, 300) * k)
+	var mv := InputEventMouseMotion.new()
+	mv.position = screen
+	mv.global_position = screen
+	Input.parse_input_event(mv)
+	await process_frame
+	for pressed in [true, false]:
+		var ev := InputEventMouseButton.new()
+		ev.button_index = MOUSE_BUTTON_LEFT
+		ev.pressed = pressed
+		ev.position = screen
+		ev.global_position = screen
+		Input.parse_input_event(ev)
+		await process_frame
+	var still_there: bool = mg.holes.any(func(h): return h.pos == Vector2(400, 300))
+	_check(not still_there, "Story: Klick im Minispiel trifft nicht (Koordinaten falsch)")
+	mg.finish(true)
+	for i in 20:
+		await process_frame
+	_check(not s._game_holder.visible, "Story: nach dem Minispiel geht es nicht weiter")
+	print("OK  Story: Minispiel eingebettet, Klicks treffen")
+	s.queue_free()
+	await process_frame
 
 
 func _check(cond: bool, msg: String) -> void:

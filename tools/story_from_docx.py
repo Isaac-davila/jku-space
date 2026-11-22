@@ -1,0 +1,258 @@
+#!/usr/bin/env python3
+"""Wandelt die Story.docx (Bruno & Vanessa) in data/story.json um.
+
+Aufruf (im Projektordner):
+    pip install python-docx
+    python tools/story_from_docx.py Story.docx
+
+Was gelesen wird:
+  * Tabellen ab der 2. Tabelle: jede Zelle ist ein Event ("AA - Entfernungs-Event")
+    oder ein Entscheidungs-Ergebnis ("AB – Trümmerteile einsammeln ...").
+  * Überschriften "Ende N – Titel" + Absätze darunter: die Enden.
+
+Regeln in den Zellen:
+  S.E.P.P.: „...“     → S.E.P.P. spricht (Absätze bis zum schließenden “)
+  normaler Satz        → Erzähltext (z. B. "Ein heftiger Ruck geht durch die Raumstation.")
+  ...                  → kurze Pause
+  Minispiel ...        → Minispiel (welches, steht unten in MINIGAMES)
+  Entscheidung:        → danach folgen die zwei Antworten ("AB: Text")
+  → XY - ...           → weiter zum Event XY bzw. → Ende N
+"""
+import json
+import re
+import sys
+from pathlib import Path
+
+import docx
+
+# Welches Minispiel bei welchem Ergebnis läuft (Ergebnis-Code → [Spiel, Position]).
+# Position: "start" = vor dem Text, sonst Index des Absatzes, nach dem es kommt.
+MINIGAMES = {
+    "AA": ("dodge", "start"),       # sofort ausweichen → Ausweichmanöver
+    "BA": ("leak", "after_narration"),  # Satellit streift die Hülle → Leck abdichten
+    "AB": ("capture", "start"),     # Trümmer einsammeln → Netzwerfer
+    "AC": ("laser", "start"),       # Trümmer zerkleinern → Abwehrlaser (Kessler-Lektion)
+    "BB": ("comms", "start"),       # Satellit reparieren → Signal wiederherstellen
+}
+# Zusätzlich nach Text (weil die Ende-8-Nummern in einer Tabelle vertauscht sind)
+TEXT_GAMES = {
+    "gefährlicheobjekteentfernen": ("capture", "start"),  # gefährliche Objekte entfernen
+}
+# Events, die in der Tabelle (noch) fehlen → ähnliches Event verwenden
+FALLBACK_EVENTS = {
+    "BI": "BE",   # "BI - Overflow-Event" fehlt → Text vom BE-Overflow-Event
+}
+
+# Der Anfang steht nicht in der Tabelle, sondern im Figma.
+INTRO = [
+    "Wir schreiben das Jahr 20XX. Gemeinsam mit deinem Bordroboter befindest du dich auf der "
+    "Space Station XY. Eure Mission: den Orbit möglichst nachhaltig nutzen.",
+    "Dein Roboter kann Risiken berechnen und Lösungen vorschlagen, doch welche Entscheidung "
+    "langfristig die beste ist, weiß auch er nicht immer. Es liegt an dir, die besten "
+    "Entscheidungen für die Zukunft zu treffen.",
+]
+START = {
+    "lines": [
+        {"who": "sepp", "fx": "alarm",
+         "text": "Warnung! Ein Satellit nähert sich mit hoher Geschwindigkeit unserer "
+                 "Position. Seine Flugbahn kreuzt unsere eigene. Eine Kollision ist wahrscheinlich."},
+    ],
+    "choices": [
+        {"text": "Wir weichen sofort aus!", "goto": "R:t1:AA"},
+        {"text": "Berechne die Flugbahn erneut!", "goto": "R:t1:BA"},
+    ],
+}
+
+DASH = r"\s*[-–—]\s*"
+EVENT_HEAD = re.compile(r"^([A-Z]{2})" + DASH + r"(.+)-Event\s*$")
+RESULT_HEAD = re.compile(r"^(Ende\s*[\d.]+|[A-Z]{2})\s*(?:[-–—:])\s*(.+)$")
+OPTION = re.compile(r"^(Ende\s*[\d.]+|[A-Z]{2})\s*:?\s+(.+)$")
+GOTO = re.compile(r"^→\s*(Ende\s*[\d.]+|[A-Z]{2})\b")
+
+
+def norm(s: str) -> str:
+    return re.sub(r"[^a-z0-9äöüß]", "", s.lower())
+
+
+def label(s: str) -> str:
+    return re.sub(r"\s+", " ", s.strip())
+
+
+def parse_body(lines):
+    """Zerlegt den Zelltext in Sprechzeilen, Optionen und Sprungziel."""
+    out, options, goto = [], [], None
+    in_quote = False
+    in_options = False
+    for raw in lines:
+        s = raw.strip()
+        if not s:
+            continue
+        m = GOTO.match(s)
+        if m:
+            goto = label(m.group(1))
+            in_quote = False
+            continue
+        if s.startswith("Entscheidung"):
+            in_options = True
+            in_quote = False
+            continue
+        if in_options:
+            m = OPTION.match(s)
+            if m:
+                text = m.group(2).strip().rstrip(".")
+                options.append({"code": label(m.group(1)), "text": text + ("" if text.endswith("?") else ".")})
+            continue
+        if s.lower().startswith("minispiel"):
+            out.append({"who": "game_hint", "text": s})
+            continue
+        if s in ("...", "…"):
+            out.append({"who": "pause"})
+            in_quote = False
+            continue
+        starts = False
+        if s.startswith("S.E.P.P.:"):
+            s = s[len("S.E.P.P.:"):].strip()
+            starts = True
+        if s.startswith("„"):
+            s = s[1:]
+            starts = True
+        if starts or in_quote:
+            closes = s.endswith("“") or s.endswith("“?") or s.endswith('"')
+            s = s.rstrip("“\"").strip()
+            s = re.sub(r"\.\?$", ".", s)
+            out.append({"who": "sepp", "text": s})
+            in_quote = not closes
+        else:
+            fx = ""
+            if "Ruck" in s or "Kollision" in s:
+                fx = "shake"
+            elif "Warnsignal" in s or "Alarm" in s:
+                fx = "alarm"
+            line = {"who": "narrator", "text": s}
+            if fx:
+                line["fx"] = fx
+            out.append(line)
+    return out, options, goto
+
+
+def place_game(code, head_text, lines):
+    spec = MINIGAMES.get(code)
+    for key, val in TEXT_GAMES.items():
+        if norm(head_text).startswith(key):
+            spec = val
+    if spec is None:
+        return [l for l in lines if l["who"] != "game_hint"]
+    game, where = spec
+    lines = [l for l in lines if l["who"] != "game_hint"]
+    item = {"who": "game", "id": game}
+    if where == "after_narration":
+        for i, l in enumerate(lines):
+            if l["who"] == "narrator":
+                return lines[: i + 1] + [item] + lines[i + 1:]
+    return [item] + lines
+
+
+def main(path):
+    d = docx.Document(path)
+    nodes = {"START": START}
+    events = {}   # Code → Node-ID
+    pending_results = []  # (table, code, header_text, lines, goto)
+
+    for ti, table in enumerate(d.tables[1:], 1):
+        seen = set()
+        table_events = []
+        for row in table.rows:
+            for cell in row.cells:
+                text = cell.text.strip()
+                if not text or text in seen:
+                    continue
+                seen.add(text)
+                head, *rest = text.split("\n")
+                head = head.strip()
+                body, options, goto = parse_body(rest)
+                m = EVENT_HEAD.match(head)
+                if m and options:
+                    code = m.group(1)
+                    nid = "E:" + code
+                    events[code] = nid
+                    nodes[nid] = {"title": label(head), "lines": body, "options": options, "table": ti}
+                    table_events.append(nid)
+                    continue
+                m = RESULT_HEAD.match(head)
+                if not m:
+                    print("WARNUNG: Zelle nicht erkannt:", head, file=sys.stderr)
+                    continue
+                code = label(m.group(1))
+                nid = "R:t%d:%s" % (ti, code)
+                if nid in nodes:   # doppelter Code in derselben Tabelle (Tippfehler) → Text unterscheidet
+                    nid += "#2"
+                nodes[nid] = {"title": label(head), "code": code, "head_text": m.group(2),
+                              "lines": place_game(code, m.group(2), body), "next": goto, "table": ti}
+        # Optionen der Events dieser Tabelle mit Ergebnissen derselben Tabelle verbinden
+        for eid in table_events:
+            ev = nodes[eid]
+            choices = []
+            for opt in ev.pop("options"):
+                cands = [k for k, n in nodes.items()
+                         if k.startswith("R:t%d:" % ti) and "head_text" in n]
+                # 1. passender Text (fängt vertauschte Nummern ab), 2. passender Code
+                best = [k for k in cands if norm(nodes[k]["head_text"]).startswith(norm(opt["text"])[:25])]
+                if not best:
+                    best = [k for k in cands if nodes[k]["code"] == opt["code"]]
+                if not best:
+                    print("WARNUNG: kein Ergebnis für", eid, opt, file=sys.stderr)
+                    continue
+                choices.append({"text": opt["text"], "goto": best[0]})
+            ev["choices"] = choices
+
+    # Sprungziele auflösen
+    for nid, n in nodes.items():
+        nxt = n.pop("next", None)
+        n.pop("head_text", None)
+        if nxt is None:
+            continue
+        if nxt.startswith("Ende"):
+            n["ending"] = nxt.split()[-1].split(".")[0]
+        elif nxt in events:
+            n["goto"] = events[nxt]
+        elif FALLBACK_EVENTS.get(nxt) in events:
+            n["goto"] = events[FALLBACK_EVENTS[nxt]]
+            print("HINWEIS: Event %s fehlt in der Tabelle, verwende %s" % (nxt, FALLBACK_EVENTS[nxt]), file=sys.stderr)
+        else:
+            print("WARNUNG: Ziel fehlt:", nid, "→", nxt, file=sys.stderr)
+
+    # Enden aus den Überschriften
+    endings, cur = {}, None
+    for p in d.paragraphs:
+        t = p.text.strip()
+        if not t:
+            continue
+        m = re.match(r"^Ende\s*(\d+)" + DASH + r"(.+)$", t)
+        if p.style.name.startswith("Heading") and m:
+            cur = {"title": m.group(2).strip(), "time": "", "paragraphs": []}
+            endings[m.group(1)] = cur
+        elif cur is not None:
+            if not cur["time"]:
+                cur["time"] = t
+            else:
+                cur["paragraphs"].append(t)
+
+    for n in nodes.values():
+        n.pop("code", None)
+        n.pop("table", None)
+
+    story = {
+        "_info": "Automatisch erzeugt aus Story.docx mit tools/story_from_docx.py – Texte am besten im Word ändern und neu erzeugen.",
+        "characters": {"sepp": {"name": "S.E.P.P"}, "robin": {"name": "Kind"}},
+        "intro": INTRO,
+        "start": "START",
+        "nodes": nodes,
+        "endings": endings,
+    }
+    out = Path(__file__).resolve().parent.parent / "data" / "story.json"
+    out.write_text(json.dumps(story, ensure_ascii=False, indent=1), encoding="utf-8")
+    print("geschrieben:", out, "-", len(nodes), "Knoten,", len(endings), "Enden")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1] if len(sys.argv) > 1 else "Story.docx")

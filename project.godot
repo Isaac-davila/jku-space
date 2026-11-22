@@ -6,8 +6,8 @@ config_version=5
 [application]
 
 config/name="Kaskade"
-config/description="Ein 5-Minuten-Spiel über Weltraummüll."
-run/main_scene="res://scenes/intro/intro.tscn"
+config/description="Ein Spiel über Weltraummüll und Entscheidungen für den Orbit."
+run/main_scene="res://scenes/story/story.tscn"
 config/icon="res://icon.png"
 config/features=PackedStringArray("4.5", "GL Compatibility")
 
@@ -20,7 +20,7 @@ GameState="*res://autoload/game_state.gd"
 window/size/viewport_width=1280
 window/size/viewport_height=720
 window/stretch/mode="canvas_items"
-window/stretch/aspect="keep"
+window/stretch/aspect="expand"
 window/handheld/orientation=0
 
 [input_devices]

@@ -169,14 +169,14 @@ func _setup_rotate_hint() -> void:
 	var bg := ColorRect.new()
 	bg.color = Color("070b16")
 	bg.set_anchors_preset(Control.PRESET_FULL_RECT)
-	bg.size = Vector2(1280, 720)
 	_rotate_layer.add_child(bg)
 	var label := Label.new()
 	label.text = "Bitte dreh dein Handy\nins Querformat"
 	label.add_theme_font_size_override("font_size", 64)
 	label.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	label.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-	label.size = Vector2(1280, 720)
+	label.set_anchors_preset(Control.PRESET_FULL_RECT)
+	label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	_rotate_layer.add_child(label)
 
 
