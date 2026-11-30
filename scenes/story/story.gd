@@ -67,6 +67,10 @@ var _sepp_base := Vector2.ZERO
 
 
 func _ready() -> void:
+	# Das Allererste beim Spielstart ist IMMER das Menü – auch wenn die Story als Hauptszene eingetragen ist.
+	if not autoplay_active and not GameState.came_from_menu:
+		get_tree().change_scene_to_file.call_deferred("res://scenes/menu/menu.tscn")
+		return
 	set_anchors_preset(Control.PRESET_FULL_RECT)
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	story = JSON.parse_string(FileAccess.get_file_as_string(STORY_PATH))

@@ -101,7 +101,9 @@ func _show_main() -> void:
 	_sub.text = "Ein Spiel über Weltraummüll und Entscheidungen für den Orbit"
 	_clear_buttons()
 	_buttons.columns = 1
-	_add_button("Story spielen", func(): get_tree().change_scene_to_file(STORY_SCENE))
+	_add_button("Story spielen", func():
+		GameState.came_from_menu = true
+		get_tree().change_scene_to_file(STORY_SCENE))
 	_add_button("Minispiele", _show_games)
 	_back.hide()
 	_layout()

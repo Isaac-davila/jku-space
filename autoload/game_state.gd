@@ -57,6 +57,8 @@ var running: bool = false
 var results: Dictionary = {}
 ## Freie Story-Flags, z. B. flags["kessler_seen"] = true
 var flags: Dictionary = {}
+## Wird vom Menü gesetzt. Startet die Story ohne Menü (z. B. falsche Hauptszene), geht es zuerst ins Menü.
+var came_from_menu: bool = false
 
 
 func _ready() -> void:
