@@ -124,7 +124,7 @@ func _draw() -> void:
 	var holding := _btn_down or Input.is_action_pressed("interact")
 	draw_rect(BTN, Pal.WARN if holding else Pal.PANEL)
 	draw_rect(BTN, Pal.HULL, false, 3.0)
-	draw_string(ThemeDB.fallback_font, BTN.position + Vector2(0, 68), "TANKEN", HORIZONTAL_ALIGNMENT_CENTER, BTN.size.x, 34, Pal.TEXT)
+	draw_string(Look.font(), BTN.position + Vector2(0, 68), "TANKEN", HORIZONTAL_ALIGNMENT_CENTER, BTN.size.x, 34, Pal.TEXT)
 	draw_text(Vector2(40, 110), "Betankt: %d / %d" % [filled, GOAL], 24, Pal.TEXT)
 	if _msg_t > 0.0:
 		draw_text(Vector2(820, 380), _msg, 24, Pal.OK if _msg_ok else Pal.ALERT)

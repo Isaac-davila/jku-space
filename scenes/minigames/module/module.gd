@@ -148,7 +148,7 @@ func _draw() -> void:
 	# Müll
 	draw_rect(BIN, Color(Pal.ALERT, 0.12))
 	draw_rect(BIN, Pal.ALERT, false, 3.0)
-	draw_string(ThemeDB.fallback_font, BIN.position + Vector2(0, 85), "MÜLL", HORIZONTAL_ALIGNMENT_CENTER, BIN.size.x, 26, Pal.ALERT)
+	draw_string(Look.font(), BIN.position + Vector2(0, 85), "MÜLL", HORIZONTAL_ALIGNMENT_CENTER, BIN.size.x, 26, Pal.ALERT)
 	# Gezogenes Teil
 	if not _drag.is_empty():
 		var col := Pal.ALERT if _drag.from == "slot" else Pal.ACCENT

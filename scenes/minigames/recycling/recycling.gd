@@ -118,12 +118,12 @@ func _draw() -> void:
 	# Ziele
 	_target("reuse", "WIEDERVERWENDEN", "Andockbucht", Pal.OK)
 	_target("raw", "ROHSTOFFLAGER", "Frachtraum – wird eingeschmolzen", Pal.WARN)
-	_target("grave", "FRIEDHOFSORBIT", "↑ höhere Bahn", Pal.ACCENT)
+	_target("grave", "FRIEDHOFSORBIT", "in eine höhere Bahn", Pal.ACCENT)
 	# Objekt
 	if not current.is_empty():
 		Debris.draw(self, current.d)
 		var p: Vector2 = current.d.pos
-		draw_string(ThemeDB.fallback_font, p + Vector2(-120, 80), current.name, HORIZONTAL_ALIGNMENT_CENTER, 240, 22, Pal.TEXT)
+		draw_string(Look.font(), p + Vector2(-120, 80), current.name, HORIZONTAL_ALIGNMENT_CENTER, 240, 22, Pal.TEXT)
 	# Punkte
 	draw_text(Vector2(500, 110), "Richtig: %d / %d" % [correct, GOAL], 26, Pal.TEXT)
 	if _feedback_t > 0.0:
@@ -135,5 +135,5 @@ func _target(key: String, name: String, sub: String, col: Color) -> void:
 	var hot := _drag and r.grow(30).has_point(get_global_mouse_position())
 	draw_rect(r, Color(col, 0.22 if hot else 0.1))
 	draw_rect(r, col, false, 3.0)
-	draw_string(ThemeDB.fallback_font, r.position + Vector2(0, 36), name, HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 22, col)
-	draw_string(ThemeDB.fallback_font, r.position + Vector2(0, 64), sub, HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 16, Pal.DIM)
+	draw_string(Look.font(), r.position + Vector2(0, 36), name, HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 22, col)
+	draw_string(Look.font(), r.position + Vector2(0, 64), sub, HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 16, Pal.DIM)

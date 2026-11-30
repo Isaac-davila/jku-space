@@ -319,7 +319,7 @@ func _show_ending(num: String) -> void:
 	_black_title.show()
 	var lines := PackedStringArray()
 	for c in choices_made:
-		lines.append("→ " + c)
+		lines.append("- " + c)
 	_black_text.text = "\n".join(lines)
 	_black_text.visible_characters = -1
 	_black_hint.hide()

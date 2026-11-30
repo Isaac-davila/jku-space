@@ -27,8 +27,8 @@ var _drag := -1
 
 func _init() -> void:
 	title = "Energie verteilen"
-	instructions = UI.ctrl("Regler hoch/runter ziehen – ★ Dienste zuerst. Nicht mehr verteilen, als da ist!",
-		"Regler hoch/runter ziehen – ★ Dienste zuerst. Nicht mehr verteilen, als da ist!")
+	instructions = UI.ctrl("Regler hoch/runter ziehen – wichtige Dienste (!) zuerst. Nicht mehr verteilen, als da ist!",
+		"Regler hoch/runter ziehen – wichtige Dienste (!) zuerst. Nicht mehr verteilen, als da ist!")
 	time_limit = STAGE_TIME * STAGES.size()
 
 
@@ -113,17 +113,17 @@ func _draw() -> void:
 		draw_rect(bar, Pal.LINE, false, 2.0)
 		# Griff
 		draw_rect(Rect2(x - 42, bar.end.y - h - 8, 84, 16), Pal.HULL)
-		var label: String = ("★ " if s.vital else "") + s.name
-		draw_string(ThemeDB.fallback_font, Vector2(x - 90, BAR_TOP + BAR_H + 36), label, HORIZONTAL_ALIGNMENT_CENTER, 180, 22, Pal.TEXT)
-		draw_string(ThemeDB.fallback_font, Vector2(x - 90, BAR_TOP + BAR_H + 62), "braucht %d" % s.need, HORIZONTAL_ALIGNMENT_CENTER, 180, 18, Pal.DIM)
+		var label: String = ("(!) " if s.vital else "") + s.name
+		draw_string(Look.font(), Vector2(x - 90, BAR_TOP + BAR_H + 36), label, HORIZONTAL_ALIGNMENT_CENTER, 180, 22, Pal.TEXT)
+		draw_string(Look.font(), Vector2(x - 90, BAR_TOP + BAR_H + 62), "braucht %d" % s.need, HORIZONTAL_ALIGNMENT_CENTER, 180, 18, Pal.DIM)
 	# Versorgung
 	var sb := Rect2(1150, 170, 50, 340)
 	draw_rect(sb, Pal.PANEL)
 	var sh := sb.size.y * supply / 100.0
 	draw_rect(Rect2(sb.position.x, sb.end.y - sh, sb.size.x, sh), Pal.OK if supply > 50 else (Pal.WARN if supply > 25 else Pal.ALERT))
 	draw_rect(sb, Pal.LINE, false, 2.0)
-	draw_string(ThemeDB.fallback_font, Vector2(1105, 160), "Versorgung", HORIZONTAL_ALIGNMENT_CENTER, 140, 18, Pal.DIM)
-	draw_string(ThemeDB.fallback_font, Vector2(1105, 545), "%d %%" % int(supply), HORIZONTAL_ALIGNMENT_CENTER, 140, 22, Pal.TEXT)
+	draw_string(Look.font(), Vector2(1105, 160), "Versorgung", HORIZONTAL_ALIGNMENT_CENTER, 140, 18, Pal.DIM)
+	draw_string(Look.font(), Vector2(1105, 545), "%d %%" % int(supply), HORIZONTAL_ALIGNMENT_CENTER, 140, 22, Pal.TEXT)
 	if off:
 		draw_rect(Rect2(Vector2.ZERO, VIEW), Color(Pal.ALERT, 0.12))
 		draw_text(Vector2(380, 95), "ÜBERLASTUNG – NOTABSCHALTUNG!", 28, Pal.ALERT)

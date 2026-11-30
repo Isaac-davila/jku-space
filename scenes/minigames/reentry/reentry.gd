@@ -185,4 +185,4 @@ func _bar(r: Rect2, v: float, col: Color, label: String) -> void:
 func _button(r: Rect2, text: String, col: Color) -> void:
 	draw_rect(r, col)
 	draw_rect(r, Pal.HULL, false, 3.0)
-	draw_string(ThemeDB.fallback_font, r.position + Vector2(0, r.size.y / 2 + 10), text, HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 28, Pal.TEXT)
+	draw_string(Look.font(), r.position + Vector2(0, r.size.y / 2 + 10), text, HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 28, Pal.TEXT)

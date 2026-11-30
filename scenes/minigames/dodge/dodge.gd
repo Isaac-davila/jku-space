@@ -454,7 +454,7 @@ func _draw() -> void:
 		Debris.draw(self, w)
 	if not victim.is_empty():
 		Debris.draw(self, victim)
-		draw_string(ThemeDB.fallback_font, victim.pos + Vector2(-60, -34), VICTIM_NAME,
+		draw_string(Look.font(), victim.pos + Vector2(-60, -34), VICTIM_NAME,
 			HORIZONTAL_ALIGNMENT_CENTER, 120, 13, Color(Pal.TEXT, 0.85))
 	for f in flashes:
 		var k: float = f.t / 0.3
