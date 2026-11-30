@@ -355,6 +355,11 @@ func _run_minigame(id: String) -> void:
 	GameState.results[id] = ok
 	await _wait(2.0)
 	await _fade_black(true)
+	# Ergebnis erklären: was ist passiert und was heißt das? (Texte in data/story.json → "games")
+	var texts: Dictionary = story.get("games", {}).get(id, {})
+	var msg: String = texts.get("win" if ok else "lose", "")
+	if msg != "":
+		await _black_pages("Geschafft!" if ok else "Nicht geschafft", "", [msg], true)
 	mg.queue_free()
 	_game_holder.hide()
 	_box.show()

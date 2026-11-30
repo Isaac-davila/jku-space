@@ -12,6 +12,28 @@
   "Wir schreiben das Jahr 20XX. Gemeinsam mit deinem Bordroboter befindest du dich auf der Space Station XY. Eure Mission: den Orbit möglichst nachhaltig nutzen.",
   "Dein Roboter kann Risiken berechnen und Lösungen vorschlagen, doch welche Entscheidung langfristig die beste ist, weiß auch er nicht immer. Es liegt an dir, die besten Entscheidungen für die Zukunft zu treffen."
  ],
+ "games": {
+  "dodge": {
+   "win": "Ausweichmanöver geglückt! Auch die echte ISS muss immer wieder Trümmern ausweichen – jedes Manöver kostet Treibstoff.",
+   "lose": "Die Station wurde getroffen. Im Orbit fliegen Trümmer mit bis zu 28.000 km/h – schon kleine Teile richten großen Schaden an."
+  },
+  "leak": {
+   "win": "Leck abgedichtet! Winzige Trümmer kann niemand verfolgen. Raumstationen schützen sich deshalb mit mehrlagigen Schutzschilden.",
+   "lose": "Zu viel Druck verloren. Gegen kleinste Trümmer hilft nur Schutz – ausweichen kann man ihnen nicht."
+  },
+  "laser": {
+   "win": "Jeder Treffer hat neue, kleinere Trümmer erzeugt. Zerkleinern macht das Problem größer – so beginnt das Kessler-Syndrom.",
+   "lose": "Jeder Treffer hat neue, kleinere Trümmer erzeugt. Zerkleinern macht das Problem größer – so beginnt das Kessler-Syndrom."
+  },
+  "comms": {
+   "win": "Verbindung wiederhergestellt – Reparatur erfolgreich! Der Satellit sendet wieder: GPS, Wetterdaten und Notrufe funktionieren.",
+   "lose": "Keine Verbindung. Der Satellit bleibt stumm – und kreist ab jetzt als weiteres Stück Schrott durch den Orbit."
+  },
+  "capture": {
+   "win": "Trümmer eingefangen! Netze und Greifarme werden wirklich im All getestet – aber jede Bergung ist aufwendig und teuer.",
+   "lose": "Nicht genug eingefangen. Aufräumen im All ist schwierig – deshalb ist es so wichtig, gar nicht erst neuen Müll zu erzeugen."
+  }
+ },
  "start": "START",
  "nodes": {
   "START": {

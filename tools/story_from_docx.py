@@ -43,6 +43,30 @@ FALLBACK_EVENTS = {
     "BI": "BE",   # "BI - Overflow-Event" fehlt → Text vom BE-Overflow-Event
 }
 
+# Text nach jedem Minispiel (Black Screen): was ist passiert und was bedeutet das?
+GAME_TEXTS = {
+    "dodge": {
+        "win": "Ausweichmanöver geglückt! Auch die echte ISS muss immer wieder Trümmern ausweichen – jedes Manöver kostet Treibstoff.",
+        "lose": "Die Station wurde getroffen. Im Orbit fliegen Trümmer mit bis zu 28.000 km/h – schon kleine Teile richten großen Schaden an.",
+    },
+    "leak": {
+        "win": "Leck abgedichtet! Winzige Trümmer kann niemand verfolgen. Raumstationen schützen sich deshalb mit mehrlagigen Schutzschilden.",
+        "lose": "Zu viel Druck verloren. Gegen kleinste Trümmer hilft nur Schutz – ausweichen kann man ihnen nicht.",
+    },
+    "laser": {
+        "win": "Jeder Treffer hat neue, kleinere Trümmer erzeugt. Zerkleinern macht das Problem größer – so beginnt das Kessler-Syndrom.",
+        "lose": "Jeder Treffer hat neue, kleinere Trümmer erzeugt. Zerkleinern macht das Problem größer – so beginnt das Kessler-Syndrom.",
+    },
+    "comms": {
+        "win": "Verbindung wiederhergestellt – Reparatur erfolgreich! Der Satellit sendet wieder: GPS, Wetterdaten und Notrufe funktionieren.",
+        "lose": "Keine Verbindung. Der Satellit bleibt stumm – und kreist ab jetzt als weiteres Stück Schrott durch den Orbit.",
+    },
+    "capture": {
+        "win": "Trümmer eingefangen! Netze und Greifarme werden wirklich im All getestet – aber jede Bergung ist aufwendig und teuer.",
+        "lose": "Nicht genug eingefangen. Aufräumen im All ist schwierig – deshalb ist es so wichtig, gar nicht erst neuen Müll zu erzeugen.",
+    },
+}
+
 # Der Anfang steht nicht in der Tabelle, sondern im Figma.
 INTRO = [
     "Wir schreiben das Jahr 20XX. Gemeinsam mit deinem Bordroboter befindest du dich auf der "
@@ -245,6 +269,7 @@ def main(path):
         "_info": "Automatisch erzeugt aus Story.docx mit tools/story_from_docx.py – Texte am besten im Word ändern und neu erzeugen.",
         "characters": {"sepp": {"name": "S.E.P.P"}, "robin": {"name": "Kind"}},
         "intro": INTRO,
+        "games": GAME_TEXTS,
         "start": "START",
         "nodes": nodes,
         "endings": endings,
