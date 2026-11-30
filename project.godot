@@ -7,7 +7,7 @@ config_version=5
 
 config/name="Kaskade"
 config/description="Ein Spiel über Weltraummüll und Entscheidungen für den Orbit."
-run/main_scene="res://scenes/story/story.tscn"
+run/main_scene="res://scenes/menu/menu.tscn"
 config/icon="res://icon.png"
 config/features=PackedStringArray("4.5", "GL Compatibility")
 

@@ -328,6 +328,9 @@ func _show_ending(num: String) -> void:
 	var again := Look.button("Nochmal spielen")
 	again.pressed.connect(func(): get_tree().reload_current_scene())
 	_black_buttons.add_child(again)
+	var menu := Look.button("Zum Menü")
+	menu.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/menu/menu.tscn"))
+	_black_buttons.add_child(menu)
 	_black_buttons.show()
 	_layout()
 
@@ -335,7 +338,7 @@ func _show_ending(num: String) -> void:
 # --- Minispiele --------------------------------------------------------------
 
 func _run_minigame(id: String) -> void:
-	var path := "res://scenes/minigames/%s/%s.tscn" % [id, id]
+	var path := Games.scene_path(id)
 	if skip_minigames:
 		return
 	var mg: Minigame = load(path).instantiate()
@@ -511,8 +514,8 @@ func _layout() -> void:
 	_black_hint.add_theme_font_size_override("font_size", Look.vh(2.4, h))
 	_black_hint.position = Vector2(bx, h * 0.9)
 	_black_hint.size = Vector2(w - 2 * bx, h * 0.05)
-	_black_buttons.position = Vector2(bx, h * 0.8)
-	_black_buttons.size = Vector2(minf(w - 2 * bx, h * 0.8), h * 0.1)
+	_black_buttons.position = Vector2(bx, h * 0.72)
+	_black_buttons.size = Vector2(minf(w - 2 * bx, h * 0.8), h * 0.2)
 	for b in _black_buttons.get_children():
 		_fit_button(b as Button, _black_buttons.size.x, h)
 

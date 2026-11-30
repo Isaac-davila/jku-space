@@ -19,6 +19,8 @@ fünf Minispielen zusammen. Am Ende zeigt das Spiel, dass der Müll echt ist.
 ## Projektstruktur
 
 ```
+scenes/menu/menu.gd        Startmenü: "Story spielen" oder "Minispiele" (jedes Spiel einzeln)
+core/games.gd              Liste aller 13 Minispiele (neues Spiel hier eintragen)
 scenes/story/story.gd      ★ DAS SPIEL: Visual Novel im Figma-Look (Hauptszene)
 scenes/story/speech_box.gd Sprechbox mit Namens-Reiter (per Code gezeichnet)
 data/story.json            Alle Texte + Entscheidungsbaum (aus Story.docx erzeugt)
@@ -35,7 +37,7 @@ scenes/intro|hub|ending/   Alter Prototyp (wird nicht mehr gestartet)
 ## Ablauf
 
 ```
-Intro (Black Screen) → S.E.P.P. warnt → Entscheidung (2 Antworten) → Ergebnis-Text
+Menü → Story: Intro (Black Screen) → S.E.P.P. warnt → Entscheidung (2 Antworten) → Ergebnis-Text
    → evtl. Minispiel → nächstes Event → … → eines von 14 Enden → "Deine Entscheidungen"
 ```
 

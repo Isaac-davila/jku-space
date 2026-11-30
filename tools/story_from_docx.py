@@ -36,7 +36,15 @@ MINIGAMES = {
 }
 # Zusätzlich nach Text (weil die Ende-8-Nummern in einer Tabelle vertauscht sind)
 TEXT_GAMES = {
-    "gefährlicheobjekteentfernen": ("capture", "start"),  # gefährliche Objekte entfernen
+    "gefährlicheobjekteentfernen": ("capture", "start"),       # Overflow → gefährliche Objekte entfernen
+    "ressourcensparen": ("shield", "start"),                   # AC → kein Laser, Station selbst schützen
+    "satellitenkontrolliertverglühen": ("reentry", "start"),   # AD → kontrolliert verglühen lassen
+    "ausgefallenesatellitenersetzen": ("traffic", "start"),    # BC → neue Satelliten einplanen
+    "datengemeinsamnutzen": ("cables", "start"),               # AG → Daten teilen
+    "bauteilebergenundwiederverwenden": ("recycling", "start"),  # AH → Recycling
+    "aufdiewichtigstendienste": ("power", "start"),            # AL → Energie verteilen
+    "indieentwicklungmodularer": ("module", "start"),          # AK → modulare Satelliten
+    "satellitenmöglichstlangenutzen": ("refuel", "start"),     # AO → Satelliten betanken
 }
 # Events, die in der Tabelle (noch) fehlen → ähnliches Event verwenden
 FALLBACK_EVENTS = {
@@ -64,6 +72,38 @@ GAME_TEXTS = {
     "capture": {
         "win": "Trümmer eingefangen! Netze und Greifarme werden wirklich im All getestet – aber jede Bergung ist aufwendig und teuer.",
         "lose": "Nicht genug eingefangen. Aufräumen im All ist schwierig – deshalb ist es so wichtig, gar nicht erst neuen Müll zu erzeugen.",
+    },
+    "shield": {
+        "win": "Station geschützt! Teile unter 1 cm kann niemand verfolgen – Raumstationen haben dafür mehrlagige Schutzschilde.",
+        "lose": "Zu viele Treffer. Gegen Mikro-Schrott kann man nicht ausweichen – nur Schutz hilft, und der hält nicht ewig.",
+    },
+    "reentry": {
+        "win": "Sicher versenkt! Große Satelliten werden gezielt über dem Südpazifik zum Absturz gebracht – am Point Nemo, weit weg von Menschen.",
+        "lose": "Daneben. Ohne genaue Planung bleibt ein Satellit als Schrott im Orbit – oder Teile, die nicht verglühen, fallen über bewohntem Gebiet herunter.",
+    },
+    "cables": {
+        "win": "Daten geteilt! Nur wenn alle Länder ihre Bahndaten teilen, können Satelliten rechtzeitig ausweichen.",
+        "lose": "Nicht alle Länder haben die Daten bekommen. Wer nicht weiß, wo die Trümmer sind, kann ihnen nicht ausweichen.",
+    },
+    "recycling": {
+        "win": "Gut sortiert! Intakte Teile werden wiederverwendet, Schrott wird Rohstoff, große tote Satelliten kommen in den Friedhofsorbit.",
+        "lose": "Zu wenig sortiert. Recycling im All ist noch Zukunftstechnik – aber jedes wiederverwendete Teil ist ein Teil weniger Müll.",
+    },
+    "module": {
+        "win": "Alle Satelliten repariert! Wer Module austauschen kann, muss nicht gleich einen ganzen neuen Satelliten starten.",
+        "lose": "Nicht alle repariert. Ohne passende Ersatzteile wird aus einem fast funktionierenden Satelliten Schrott.",
+    },
+    "power": {
+        "win": "Versorgung gehalten! Aber nicht alle Dienste konnten laufen – bei Knappheit verliert immer jemand.",
+        "lose": "Die Versorgung ist zusammengebrochen. Fehlen Satelliten, merken das zuerst Notrufe, Navigation und Wetterwarnungen.",
+    },
+    "refuel": {
+        "win": "Alle betankt! Servicemissionen wie MEV-1 (2020) verlängern das Leben von Satelliten – statt sie zu ersetzen.",
+        "lose": "Nicht alle betankt. Ohne Treibstoff kann ein Satellit nicht mehr ausweichen – und wird selbst zur Gefahr.",
+    },
+    "traffic": {
+        "win": "Alle Satelliten sicher eingeplant! Der Platz im Orbit ist begrenzt – und er gehört allen Ländern gemeinsam.",
+        "lose": "Zu viele Warnungen. Wer Satelliten auf volle oder verschmutzte Bahnen schickt, riskiert die nächste Kollision.",
     },
 }
 

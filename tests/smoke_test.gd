@@ -3,14 +3,9 @@ extends SceneTree
 ## Aufruf (vorher einmal: godot --headless --import):
 ##   godot --headless --script res://tests/smoke_test.gd
 
-const MINIGAMES := [
-	"res://scenes/minigames/dodge/dodge.tscn",
-	"res://scenes/minigames/leak/leak.tscn",
-	"res://scenes/minigames/laser/laser.tscn",
-	"res://scenes/minigames/comms/comms.tscn",
-	"res://scenes/minigames/capture/capture.tscn",
-]
+var MINIGAMES: Array = Games.LIST.map(func(g): return Games.scene_path(g.id))
 const SCREENS := [
+	"res://scenes/menu/menu.tscn",
 	"res://scenes/intro/intro.tscn",
 	"res://scenes/hub/hub.tscn",
 	"res://scenes/ending/ending.tscn",

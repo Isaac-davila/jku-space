@@ -32,6 +32,38 @@
   "capture": {
    "win": "Trümmer eingefangen! Netze und Greifarme werden wirklich im All getestet – aber jede Bergung ist aufwendig und teuer.",
    "lose": "Nicht genug eingefangen. Aufräumen im All ist schwierig – deshalb ist es so wichtig, gar nicht erst neuen Müll zu erzeugen."
+  },
+  "shield": {
+   "win": "Station geschützt! Teile unter 1 cm kann niemand verfolgen – Raumstationen haben dafür mehrlagige Schutzschilde.",
+   "lose": "Zu viele Treffer. Gegen Mikro-Schrott kann man nicht ausweichen – nur Schutz hilft, und der hält nicht ewig."
+  },
+  "reentry": {
+   "win": "Sicher versenkt! Große Satelliten werden gezielt über dem Südpazifik zum Absturz gebracht – am Point Nemo, weit weg von Menschen.",
+   "lose": "Daneben. Ohne genaue Planung bleibt ein Satellit als Schrott im Orbit – oder Teile, die nicht verglühen, fallen über bewohntem Gebiet herunter."
+  },
+  "cables": {
+   "win": "Daten geteilt! Nur wenn alle Länder ihre Bahndaten teilen, können Satelliten rechtzeitig ausweichen.",
+   "lose": "Nicht alle Länder haben die Daten bekommen. Wer nicht weiß, wo die Trümmer sind, kann ihnen nicht ausweichen."
+  },
+  "recycling": {
+   "win": "Gut sortiert! Intakte Teile werden wiederverwendet, Schrott wird Rohstoff, große tote Satelliten kommen in den Friedhofsorbit.",
+   "lose": "Zu wenig sortiert. Recycling im All ist noch Zukunftstechnik – aber jedes wiederverwendete Teil ist ein Teil weniger Müll."
+  },
+  "module": {
+   "win": "Alle Satelliten repariert! Wer Module austauschen kann, muss nicht gleich einen ganzen neuen Satelliten starten.",
+   "lose": "Nicht alle repariert. Ohne passende Ersatzteile wird aus einem fast funktionierenden Satelliten Schrott."
+  },
+  "power": {
+   "win": "Versorgung gehalten! Aber nicht alle Dienste konnten laufen – bei Knappheit verliert immer jemand.",
+   "lose": "Die Versorgung ist zusammengebrochen. Fehlen Satelliten, merken das zuerst Notrufe, Navigation und Wetterwarnungen."
+  },
+  "refuel": {
+   "win": "Alle betankt! Servicemissionen wie MEV-1 (2020) verlängern das Leben von Satelliten – statt sie zu ersetzen.",
+   "lose": "Nicht alle betankt. Ohne Treibstoff kann ein Satellit nicht mehr ausweichen – und wird selbst zur Gefahr."
+  },
+  "traffic": {
+   "win": "Alle Satelliten sicher eingeplant! Der Platz im Orbit ist begrenzt – und er gehört allen Ländern gemeinsam.",
+   "lose": "Zu viele Warnungen. Wer Satelliten auf volle oder verschmutzte Bahnen schickt, riskiert die nächste Kollision."
   }
  },
  "start": "START",
@@ -454,6 +486,10 @@
    "title": "AE – Ressourcen sparen",
    "lines": [
     {
+     "who": "game",
+     "id": "shield"
+    },
+    {
      "who": "sepp",
      "text": "Statusmeldung: Einer unserer eigenen Satelliten nähert sich dem Ende seiner Betriebszeit. Seine verbleibenden Treibstoffreserven könnten für eine kontrollierte Entsorgung ausreichen."
     },
@@ -525,6 +561,10 @@
    "title": "BG – Ausgefallene Satelliten ersetzen",
    "lines": [
     {
+     "who": "game",
+     "id": "traffic"
+    },
+    {
      "who": "sepp",
      "text": "Entscheidung erfasst. Die ausgefallenen Satelliten werden durch neue ersetzt. Die benötigten Dienste konnten dadurch wiederhergestellt werden."
     },
@@ -577,6 +617,10 @@
   "R:t8:AF": {
    "title": "AF – Satelliten kontrolliert verglühen lassen",
    "lines": [
+    {
+     "who": "game",
+     "id": "reentry"
+    },
     {
      "who": "sepp",
      "text": "Entsorgungsmanöver erfolgreich eingeleitet. Der Satellit wurde aus seiner bisherigen Umlaufbahn entfernt und ist beim Wiedereintritt größtenteils verglüht. Somit konnten wir verhindern, dass er nach seiner Abschaltung als Weltraummüll zurückbleibt."
@@ -959,6 +1003,10 @@
    "title": "Ende 3 - Daten gemeinsam nutzen",
    "lines": [
     {
+     "who": "game",
+     "id": "cables"
+    },
+    {
      "who": "sepp",
      "text": "Datenaustausch erfolgreich eingerichtet. Meine Berechnungen sind nun deutlich genauer. Zusätzliche Informationen stehen zur Verfügung, ohne dass wir dafür neue Satelliten benötigen."
     },
@@ -1043,6 +1091,10 @@
   "R:t12:AK": {
    "title": "AK – Bauteile bergen und wiederverwenden",
    "lines": [
+    {
+     "who": "game",
+     "id": "recycling"
+    },
     {
      "who": "sepp",
      "text": "Bergung abgeschlossen. Einige Komponenten sind tatsächlich noch verwendbar. Andere sind durch die jahrelange Nutzung nicht mehr verwendbar oder sind mit neueren Systemen nicht kompatibel."
@@ -1155,6 +1207,10 @@
   "R:t14:Ende 4": {
    "title": "Ende 4: Auf die wichtigsten Dienste beschränken und Ressourcen sparen",
    "lines": [
+    {
+     "who": "game",
+     "id": "power"
+    },
     {
      "who": "sepp",
      "text": "Systemanpassung abgeschlossen. Die wichtigsten Dienste bleiben vorerst verfügbar. Unsere Ressourcen konnten geschont werden."
@@ -1358,6 +1414,10 @@
   "R:t17:Ende 12": {
    "title": "Ende 12 – In die Entwicklung modularer Satelliten investieren",
    "lines": [
+    {
+     "who": "game",
+     "id": "module"
+    },
     {
      "who": "sepp",
      "text": "Entwicklung eingeleitet. Zukünftige Satelliten sollen aus austauschbaren Modulen bestehen. Beschädigte Komponenten könnten dadurch ersetzt werden, ohne den gesamten Satelliten aufzugeben."
@@ -1687,6 +1747,10 @@
   "R:t21:Ende 13": {
    "title": "Ende 13 – Satelliten möglichst lange nutzen und reparieren.",
    "lines": [
+    {
+     "who": "game",
+     "id": "refuel"
+    },
     {
      "who": "sepp",
      "text": "Lebensdauer verlängert. Durch die geplanten Reparaturen könnten wir zahlreiche neue Satellitenstarts vermeiden."
