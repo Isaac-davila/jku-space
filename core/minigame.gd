@@ -22,6 +22,13 @@ const VIEW := Vector2(1280, 720)
 @export var title: String = "Minispiel"
 @export_multiline var instructions: String = ""
 @export var time_limit: float = 20.0
+## Hintergrundbild im Stil der Figma-Assets: "space" (gemaltes All), "station" (Stationswand) oder "" (einfarbig)
+@export var background: String = "space"
+
+const BACKGROUNDS := {
+	"space": "res://assets/backgrounds/space.png",
+	"station": "res://assets/backgrounds/station.png",
+}
 
 var time_left: float = 0.0
 var elapsed: float = 0.0
@@ -129,7 +136,7 @@ func draw_debris(pos: Vector2, r: float, rot: float, color: Color = Pal.DEBRIS, 
 
 
 func draw_text(pos: Vector2, text: String, size: int = 22, color: Color = Pal.TEXT) -> void:
-	draw_string(ThemeDB.fallback_font, pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, color)
+	draw_string(Look.font(), pos, text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, color)
 
 
 # --- Intern ------------------------------------------------------------------
@@ -147,6 +154,14 @@ func _build_hud() -> void:
 	bg.size = VIEW
 	bg.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	bg_layer.add_child(bg)
+	if BACKGROUNDS.has(background):
+		var tex := TextureRect.new()
+		tex.texture = load(BACKGROUNDS[background])
+		tex.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
+		tex.stretch_mode = TextureRect.STRETCH_KEEP_ASPECT_COVERED
+		tex.size = VIEW
+		tex.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		bg_layer.add_child(tex)
 
 	var hud := CanvasLayer.new()
 	hud.layer = 5
@@ -171,3 +186,7 @@ func _build_hud() -> void:
 
 	for c in hud.get_children():
 		(c as Control).mouse_filter = Control.MOUSE_FILTER_IGNORE
+		(c as Control).add_theme_font_override("font", Look.font())   # Schrift aus dem Figma
+	if background == "station":   # heller Hintergrund → dunkle Figma-Schriftfarbe
+		for c in [t, _time_label, ins]:
+			c.add_theme_color_override("font_color", Look.FRAME)

@@ -18,6 +18,7 @@ func _init() -> void:
 	title = "Leck abdichten"
 	instructions = UI.ctrl("Tippe auf jedes Loch, um es zu flicken!", "Klicke auf jedes Loch, um es zu flicken!")
 	time_limit = 18.0
+	background = "station"   # Wand der Station von innen
 
 
 func tick(delta: float) -> void:
@@ -60,13 +61,11 @@ func patch_at(p: Vector2) -> void:
 
 
 func _draw() -> void:
-	draw_rect(PANEL_RECT, Pal.HULL.darkened(0.55))
-	for x in range(int(PANEL_RECT.position.x) + 30, int(PANEL_RECT.end.x), 60):
-		for y in range(int(PANEL_RECT.position.y) + 30, int(PANEL_RECT.end.y), 60):
-			draw_circle(Vector2(x, y), 3, Pal.HULL.darkened(0.3))
-	draw_rect(PANEL_RECT, Pal.HULL, false, 4.0)
 	for p in patches:
-		draw_rect(Rect2(p - Vector2(22, 22), Vector2(44, 44)), Pal.WARN.darkened(0.3))
+		draw_rect(Rect2(p - Vector2(24, 24), Vector2(48, 48)), Color("8b7ea1"))
+		draw_rect(Rect2(p - Vector2(24, 24), Vector2(48, 48)), Color("5b5c86"), false, 3.0)
+		for k in 4:
+			draw_circle(p + Vector2(18, 18).rotated(k * PI / 2), 3, Color("d1c5ae"))
 	var t := elapsed
 	for h in holes:
 		draw_circle(h.pos, HOLE_R, Color.BLACK)
@@ -83,6 +82,6 @@ func _draw() -> void:
 	var h_px := bar.size.y * pressure / 100.0
 	var col := Pal.OK if pressure > 50 else (Pal.WARN if pressure > 25 else Pal.ALERT)
 	draw_rect(Rect2(bar.position.x, bar.end.y - h_px, bar.size.x, h_px), col)
-	draw_rect(bar, Pal.LINE, false, 2.0)
-	draw_text(Vector2(1078, 100), "DRUCK", 20, Pal.DIM)
+	draw_rect(bar, Look.FRAME, false, 3.0)
+	draw_text(Vector2(1078, 100), "DRUCK", 20, Look.FRAME)
 	draw_text(Vector2(1090, 620), "%d %%" % int(pressure), 22, col)
