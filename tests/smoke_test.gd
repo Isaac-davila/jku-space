@@ -47,6 +47,8 @@ func _run() -> void:
 	_test_story_graph()
 	await _test_story_paths()
 	await _test_story_minigame()
+	await _test_story_lose_redirect()
+	await _test_tester_keys()
 	await _test_laser_lesson()
 	_test_debris_split()
 	await _test_capture_combo()
@@ -281,6 +283,46 @@ func _test_story_minigame() -> void:
 	print("OK  Story: Minispiel eingebettet, Klicks treffen")
 	s.queue_free()
 	await process_frame
+
+
+## Minispiel verloren → die andere Antwort derselben Entscheidung wird ausgelöst.
+func _test_story_lose_redirect() -> void:
+	var st := _story()
+	var s = load("res://scenes/story/story.tscn").instantiate()
+	s.autoplay_active = true
+	s.skip_minigames = true
+	s.fake_results = {"dodge": false}
+	s.autoplay = [0, 0, 0, 0, 0, 0, 0, 0]
+	root.add_child(s)
+	await process_frame
+	await s.play_from(st.start)
+	var redirected: bool = s.choices_made.any(func(c): return c.begins_with("(Minispiel verloren)"))
+	_check(redirected, "Story: verlorenes Ausweichmanöver löst den anderen Weg nicht aus")
+	_check(s.finished_ending != "", "Story: nach Umleitung kein Ende erreicht")
+	print("OK  Story: verlorenes Minispiel → anderer Weg (Ende %s)" % s.finished_ending)
+	s.queue_free()
+	await process_frame
+
+
+## Tester-Tasten: G gewinnt, V verliert jedes Minispiel sofort.
+func _test_tester_keys() -> void:
+	for key in [KEY_G, KEY_V]:
+		for g in Games.LIST:
+			var mg = load(Games.scene_path(g.id)).instantiate()
+			root.add_child(mg)
+			await process_frame
+			var got := []
+			mg.finished.connect(func(ok): got.append(ok))
+			var ev := InputEventKey.new()
+			ev.keycode = key
+			ev.pressed = true
+			Input.parse_input_event(ev)
+			await process_frame
+			await process_frame
+			_check(got.size() == 1 and got[0] == (key == KEY_G), "Tester-Taste %s wirkt nicht in %s" % [OS.get_keycode_string(key), g.id])
+			mg.queue_free()
+			await process_frame
+	print("OK  Tester-Tasten G/V in allen %d Minispielen" % Games.LIST.size())
 
 
 func _check(cond: bool, msg: String) -> void:

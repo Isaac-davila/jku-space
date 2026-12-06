@@ -22,6 +22,7 @@ var _result_text: Label
 var _result_btn: Button
 var _mode := "main"
 var _game_texts: Dictionary = {}
+var _version: Label
 
 
 func _ready() -> void:
@@ -62,6 +63,11 @@ func _build() -> void:
 	_back = Look.button("Zurück")
 	_back.pressed.connect(_show_main)
 	_panel.add_child(_back)
+
+	_version = Look.label(Color(Look.WHITE, 0.7))
+	_version.text = "Version " + GameState.VERSION + UI.ctrl("", "   ·   Tester: im Minispiel G = gewinnen, V = verlieren")
+	_version.autowrap_mode = TextServer.AUTOWRAP_OFF
+	add_child(_version)
 
 	# Minispiel-Rahmen (festes 16:9-Feld in der Mitte)
 	_frame = ColorRect.new()
@@ -199,6 +205,10 @@ func _layout() -> void:
 		_fit(b as Button, bw, h, h1 if _mode == "main" else Look.vh(Look.H2_VH, h))
 	_back.position = Vector2(pw * 0.05, ph - h * 0.1)
 	_fit(_back, h * 0.3, h, p)
+
+	_version.add_theme_font_size_override("font_size", Look.vh(2.2, h))
+	_version.position = Vector2(h * 0.03, h * 0.95)
+	_version.size = Vector2(w, h * 0.04)
 
 	var k := minf(w / MINIGAME_VIEW.x, h / MINIGAME_VIEW.y)
 	_game_box.size = MINIGAME_VIEW * k

@@ -82,6 +82,19 @@ func on_timeout() -> void:
 # --- Für Unterklassen --------------------------------------------------------
 
 ## Beendet das Minispiel. Optional eigener Abschlusstext.
+## TESTER-ABKÜRZUNG (nur Tastatur, also nur am Computer): G = gewinnen, V = verlieren.
+func _input(event: InputEvent) -> void:
+	if done or not (event is InputEventKey and event.pressed and not event.echo):
+		return
+	match event.keycode:
+		KEY_G:
+			get_viewport().set_input_as_handled()
+			finish(true, "TEST: GEWONNEN (G)")
+		KEY_V:
+			get_viewport().set_input_as_handled()
+			finish(false, "TEST: VERLOREN (V)")
+
+
 func finish(success: bool, message: String = "") -> void:
 	if done:
 		return

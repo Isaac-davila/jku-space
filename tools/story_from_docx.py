@@ -301,6 +301,18 @@ def main(path):
             else:
                 cur["paragraphs"].append(t)
 
+    # Minispiel verloren → die andere Antwort derselben Entscheidung wird ausgelöst.
+    # Gilt nur, wenn das Minispiel die Entscheidung selbst ist (steht ganz am Anfang des Ergebnisses).
+    for n in list(nodes.values()):
+        ch = n.get("choices", [])
+        if len(ch) != 2:
+            continue
+        for i in (0, 1):
+            res = nodes[ch[i]["goto"]]
+            if res["lines"] and res["lines"][0].get("who") == "game":
+                res["on_lose"] = ch[1 - i]["goto"]
+                res["lose_text"] = ch[1 - i]["text"]
+
     for n in nodes.values():
         n.pop("code", None)
         n.pop("table", None)

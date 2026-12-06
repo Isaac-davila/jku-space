@@ -36,6 +36,8 @@ var choices_made: Array[String] = []
 var autoplay: Array = []
 var autoplay_active := false
 var skip_minigames := false
+## Für Tests: Ergebnis übersprungener Minispiele (id → true/false), Standard = gewonnen.
+var fake_results: Dictionary = {}
 var finished_ending := ""
 
 var _bg: TextureRect
@@ -55,6 +57,7 @@ var _black_buttons: VBoxContainer
 var _game_holder: ColorRect
 var _game_box: SubViewportContainer
 var _game_vp: SubViewport
+var _menu_btn: Button
 
 var _speaker := "sepp"
 var _waiting := false
@@ -95,10 +98,23 @@ func play_intro() -> void:
 
 func play_from(node_id: String) -> void:
 	var id := node_id
+	var switched := false   # schon einmal wegen eines verlorenen Minispiels umgeleitet?
 	while true:
 		var node: Dictionary = story.nodes[id]
+		var redirect := ""
 		for line in node.lines:
-			await _do_line(line)
+			var ok: bool = await _do_line(line)
+			# Minispiel verloren → die Entscheidung hat nicht geklappt, es geht auf dem anderen Weg weiter
+			if not ok and node.has("on_lose") and not switched:
+				await _say("sepp", "Das hat leider nicht geklappt. Wir müssen umplanen – %s" % node.lose_text)
+				choices_made.append("(Minispiel verloren) " + node.lose_text)
+				redirect = node.on_lose
+				break
+		if redirect != "":
+			id = redirect
+			switched = true
+			continue
+		switched = false
 		if node.has("ending"):
 			await _show_ending(node.ending)
 			return
@@ -110,7 +126,8 @@ func play_from(node_id: String) -> void:
 		id = node.choices[idx].goto
 
 
-func _do_line(line: Dictionary) -> void:
+## Spielt eine Zeile ab. Gibt false zurück, wenn ein Minispiel verloren wurde.
+func _do_line(line: Dictionary) -> bool:
 	match line.who:
 		"sepp", "robin", "narrator":
 			match line.get("fx", ""):
@@ -126,7 +143,8 @@ func _do_line(line: Dictionary) -> void:
 			await _wait(1.2)
 			_box.show()
 		"game":
-			await _run_minigame(line.id)
+			return await _run_minigame(line.id)
+	return true
 
 
 # --- Sprechen ----------------------------------------------------------------
@@ -341,10 +359,10 @@ func _show_ending(num: String) -> void:
 
 # --- Minispiele --------------------------------------------------------------
 
-func _run_minigame(id: String) -> void:
+func _run_minigame(id: String) -> bool:
 	var path := Games.scene_path(id)
 	if skip_minigames:
-		return
+		return fake_results.get(id, true)
 	var mg: Minigame = load(path).instantiate()
 	# Ansage auf Schwarz
 	_box.hide()
@@ -371,6 +389,7 @@ func _run_minigame(id: String) -> void:
 	_game_holder.hide()
 	_box.show()
 	await _fade_black(false)
+	return ok
 
 
 # --- Aufbau & Layout -----------------------------------------------------------
@@ -401,6 +420,11 @@ func _build() -> void:
 	_choices.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_choices.hide()
 	_box.add_child(_choices)
+
+	_menu_btn = Look.button("Menü")
+	_menu_btn.alignment = HORIZONTAL_ALIGNMENT_CENTER
+	_menu_btn.pressed.connect(func(): get_tree().change_scene_to_file("res://scenes/menu/menu.tscn"))
+	add_child(_menu_btn)
 
 	_flash = ColorRect.new()
 	_flash.color = Color(1, 0, 0, 0)
@@ -522,6 +546,10 @@ func _layout() -> void:
 	_black_buttons.size = Vector2(minf(w - 2 * bx, h * 0.8), h * 0.2)
 	for b in _black_buttons.get_children():
 		_fit_button(b as Button, _black_buttons.size.x, h)
+
+	_fit_button(_menu_btn, h * 0.16, h)
+	_menu_btn.add_theme_font_size_override("font_size", Look.vh(2.6, h))
+	_menu_btn.position = Vector2(h * 0.03, h * 0.02)
 
 	# Minispiel: festes 16:9-Feld, mittig, so groß wie möglich
 	var k := minf(w / MINIGAME_VIEW.x, h / MINIGAME_VIEW.y)

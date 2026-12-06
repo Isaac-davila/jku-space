@@ -116,7 +116,9 @@
      "text": "Wir sollten versuchen, die Trümmer zu entfernen, bevor sie weiteren Schaden anrichten."
     }
    ],
-   "goto": "E:AA"
+   "goto": "E:AA",
+   "on_lose": "R:t1:BA",
+   "lose_text": "Berechne die Flugbahn erneut!"
   },
   "R:t1:BA": {
    "title": "BA – Flugbahn erneut berechnen",
@@ -196,7 +198,9 @@
      "text": "Wir haben das Problem im Orbit reduziert. Ob wir es damit teilweise auf die Erde verlagert haben, muss ich noch untersuchen."
     }
    ],
-   "goto": "E:AB"
+   "goto": "E:AB",
+   "on_lose": "R:t2:AC",
+   "lose_text": "Große Trümmerteile zerkleinern."
   },
   "R:t2:AC": {
    "title": "AC – Große Trümmerteile zerkleinern",
@@ -222,7 +226,9 @@
      "text": "Wir haben die großen Gefahrenquellen beseitigt, aber zahlreiche kleinere geschaffen. Ich werde prüfen, wie wir diese Fragmente wieder entfernen können."
     }
    ],
-   "goto": "E:AC"
+   "goto": "E:AC",
+   "on_lose": "R:t2:AB",
+   "lose_text": "Trümmerteile einsammeln und verglühen lassen."
   },
   "E:BA": {
    "title": "BA - Reparatur-Event",
@@ -279,7 +285,9 @@
      "text": "Möglicherweise sollten solche Fragen bereits vor dem Start eines Satelliten geregelt werden."
     }
    ],
-   "goto": "E:BB"
+   "goto": "E:BB",
+   "on_lose": "R:t3:BC",
+   "lose_text": "Den Satelliten zurücklassen und Ressourcen sparen."
   },
   "R:t3:BC": {
    "title": "BC – Den Satelliten zurücklassen und Ressourcen sparen",
@@ -498,7 +506,9 @@
      "text": "Ich werde die verfügbaren Möglichkeiten prüfen."
     }
    ],
-   "goto": "E:AE"
+   "goto": "E:AE",
+   "on_lose": "R:t6:AD",
+   "lose_text": "Micro-Schrott mithilfe des Lasers entfernen."
   },
   "E:BC": {
    "title": "BC - Knappheits-Event",
@@ -585,7 +595,9 @@
      "text": "Ich werde mögliche Auflagen untersuchen."
     }
    ],
-   "goto": "E:BG"
+   "goto": "E:BG",
+   "on_lose": "R:t7:BF",
+   "lose_text": "Zusammenarbeit mit anderen Betreibern prüfen."
   },
   "E:AD": {
    "title": "AD - Entsorgung-Event",
@@ -638,7 +650,9 @@
      "text": "Ich werde untersuchen, ob wir zukünftige Satelliten aus anderen Materialien herstellen könnten, um diese Auswirkungen zu verringern."
     }
    ],
-   "goto": "E:AF"
+   "goto": "E:AF",
+   "on_lose": "R:t8:AG",
+   "lose_text": "Betrieb verlängern und Ressourcen weiter nutzen."
   },
   "R:t8:AG": {
    "title": "AG – Betrieb verlängern und Ressourcen weiter nutzen",
@@ -858,7 +872,9 @@
      "text": "Die Gefahr betrifft inzwischen nicht mehr nur unsere unmittelbare Umgebung. Eine vollständige Kontrolle ist mit unseren verfügbaren Ressourcen nicht möglich."
     }
    ],
-   "ending": "8"
+   "ending": "8",
+   "on_lose": "R:t11:Ende 8.2",
+   "lose_text": "Nicht eingreifen und Ressourcen sparen."
   },
   "R:t11:Ende 8.2": {
    "title": "Ende 8.2 – nicht eingreifen und Ressourcen sparen",
@@ -1015,7 +1031,9 @@
      "text": "Dabei verlassen wir uns nun auch auf die Zuverlässigkeit anderer Betreiber. Unsere Datenlage hat sich verbessert. Unsere Unabhängigkeit entsprechend reduziert."
     }
    ],
-   "ending": "3"
+   "ending": "3",
+   "on_lose": "R:t11:AL",
+   "lose_text": "Daten für uns behalten."
   },
   "R:t11:AL": {
    "title": "AL – Daten für uns behalten",
@@ -1108,7 +1126,9 @@
      "text": "Künftige Satelliten könnten wir deshalb so konstruieren, dass sich ihre Bauteile leichter wiederverwenden lassen."
     }
    ],
-   "goto": "E:AK"
+   "goto": "E:AK",
+   "on_lose": "R:t12:AJ",
+   "lose_text": "Satelliten in den Graveyard Orbit bringen."
   },
   "E:AI": {
    "title": "AI - Auflagen-Event",
@@ -1220,7 +1240,9 @@
      "text": "Auch unsere übrigen Satelliten werden sich in einigen Jahren abschalten. Weitere Ausfälle sind somit zu erwarten."
     }
    ],
-   "ending": "4"
+   "ending": "4",
+   "on_lose": "R:t14:Ende 5",
+   "lose_text": "Neue Satelliten starten, um alle Dienste wiederherzustellen."
   },
   "R:t14:Ende 5": {
    "title": "Ende 5: Neue Satelliten starten, um alle Dienste wiederherzustellen",
@@ -1431,7 +1453,9 @@
      "text": "Die vorhandenen Altgeräte werden dadurch nicht automatisch kompatibel. Wir haben aber möglicherweise eine Lösung für zukünftige Satelliten gefunden."
     }
    ],
-   "ending": "12"
+   "ending": "12",
+   "on_lose": "R:t17:Ende 11",
+   "lose_text": "Vorhandene Bauteile anpassen und wiederverwenden."
   },
   "E:BG": {
    "title": "BG – Auflagen-Event",
@@ -1689,7 +1713,9 @@
      "text": "Meine Berechnungen zeigen ein erhebliches Risiko zusätzlicher Zusammenstöße. Die Entwicklung lässt sich mit unseren verfügbaren Ressourcen nicht mehr ausreichend kontrollieren. Ich werde die langfristigen Auswirkungen berechnen."
     }
    ],
-   "ending": "8"
+   "ending": "8",
+   "on_lose": "R:t21:Ende 8.2",
+   "lose_text": "Nicht eingreifen und Ressourcen sparen."
   },
   "R:t21:Ende 8.2": {
    "title": "Ende 8.2 – Nicht eingreifen und Ressourcen sparen.",
@@ -1764,7 +1790,9 @@
      "text": "Wir haben eine Möglichkeit gefunden, die vorhandenen Satelliten länger zu nutzen. Wie lange sich das tatsächlich lohnt, bleibt abzuwarten."
     }
    ],
-   "ending": "13"
+   "ending": "13",
+   "on_lose": "R:t21:Ende 14",
+   "lose_text": "Satelliten regelmäßig ersetzen und kontrolliert entsorgen."
   },
   "R:t21:Ende 14": {
    "title": "Ende 14 – Satelliten regelmäßig ersetzen und kontrolliert entsorgen.",
@@ -1839,7 +1867,9 @@
      "text": "Meine Berechnungen zeigen, dass sich die Zusammenstöße gegenseitig verstärken könnten. Unsere bisherigen Maßnahmen reichen nicht mehr aus, um die Entwicklung vollständig zu kontrollieren."
     }
    ],
-   "ending": "8"
+   "ending": "8",
+   "on_lose": "R:t22:Ende 8.1",
+   "lose_text": "Nicht eingreifen und Ressourcen sparen."
   },
   "R:t22:Ende 8.1": {
    "title": "Ende 8.1– Nicht eingreifen und Ressourcen sparen.",
