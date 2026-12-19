@@ -1,5 +1,5 @@
 extends Minigame
-## ABWEHRLASER – der Twist: Schießen fühlt sich gut an … bis jeder Treffer
+## TRÜMMER ZERKLEINERN (früher "Abwehrlaser") – der Twist: Schießen fühlt sich gut an … bis jeder Treffer
 ## neue Fragmente erzeugt und der Bildschirm sich füllt (Kessler-Syndrom).
 ## Zerfall: großes Teil → 3 Bauteile → je 3 blaue Splitter (siehe core/debris.gd).
 ## Lernziel: Abschießen ist KEINE Lösung. Das Spiel endet deshalb immer "erfolgreich",
@@ -19,8 +19,8 @@ var lesson_t := 0.0
 
 
 func _init() -> void:
-	title = "Abwehrlaser"
-	instructions = UI.ctrl("Tippe auf Trümmer, um sie zu zerstören!", "Klicke auf Trümmer, um sie zu zerstören!")
+	title = "Trümmer zerkleinern"
+	instructions = UI.ctrl("Tippe auf große Trümmerteile, um sie zu zerkleinern!", "Klicke auf große Trümmerteile, um sie zu zerkleinern!")
 	time_limit = 25.0
 
 
@@ -59,7 +59,7 @@ func on_timeout() -> void:
 
 func _start_lesson() -> void:
 	lesson = true
-	show_message("FUNK: „STOPP! Feuer einstellen!\nJeder Treffer erzeugt neue Trümmer!“", Pal.WARN)
+	show_message("S.E.P.P.: „Stopp! Nicht weiter zerkleinern!\nJedes Teil zerfällt in neue Trümmer!“", Pal.WARN)
 
 
 func _unhandled_input(event: InputEvent) -> void:

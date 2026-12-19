@@ -22,6 +22,7 @@ var _result_text: Label
 var _result_btn: Button
 var _mode := "main"
 var _game_texts: Dictionary = {}
+var _version: Label
 
 
 func _ready() -> void:
@@ -62,6 +63,11 @@ func _build() -> void:
 	_back = Look.button("Zurück")
 	_back.pressed.connect(_show_main)
 	_panel.add_child(_back)
+
+	_version = Look.label(Color(Look.WHITE, 0.7))
+	_version.text = "Version " + GameState.VERSION + UI.ctrl("", "   ·   Tester: im Minispiel G = gewinnen, V = verlieren")
+	_version.autowrap_mode = TextServer.AUTOWRAP_OFF
+	add_child(_version)
 
 	# Minispiel-Rahmen (festes 16:9-Feld in der Mitte)
 	_frame = ColorRect.new()
@@ -200,11 +206,24 @@ func _layout() -> void:
 	_back.position = Vector2(pw * 0.05, ph - h * 0.1)
 	_fit(_back, h * 0.3, h, p)
 
+	_version.add_theme_font_size_override("font_size", Look.vh(2.2, h))
+	_version.position = Vector2(h * 0.03, h * 0.95)
+	_version.size = Vector2(w, h * 0.04)
+
 	var k := minf(w / MINIGAME_VIEW.x, h / MINIGAME_VIEW.y)
 	_game_box.size = MINIGAME_VIEW * k
 	_game_box.position = (size - _game_box.size) / 2.0
 	_fit(_quit, h * 0.26, h, Look.vh(2.4, h))
-	_quit.position = Vector2(w - h * 0.28, h * 0.015) if w / h > 1.8 else Vector2(_game_box.position.x + _game_box.size.x - h * 0.28, _game_box.position.y + _game_box.size.y - h * 0.08)
+	# "Beenden" nie über dem Spiel: im schwarzen Rand, wenn Platz ist, sonst oben in der Mitte (Titel links, Zeit rechts)
+	var bar_h := _game_box.position.y
+	var bar_w := _game_box.position.x
+	var qh := _quit.get_combined_minimum_size().y
+	if bar_h >= qh + h * 0.02:
+		_quit.position = Vector2(w - h * 0.3, (bar_h - qh) / 2.0)
+	elif bar_w >= h * 0.28:
+		_quit.position = Vector2(w - h * 0.28, h * 0.02)
+	else:
+		_quit.position = Vector2((w - h * 0.26) / 2.0, h * 0.015)
 
 	var bx := w * 0.074
 	_result_title.add_theme_font_size_override("font_size", h1)

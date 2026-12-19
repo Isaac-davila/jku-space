@@ -3,7 +3,7 @@
 
 Aufruf (im Projektordner):
     pip install python-docx
-    python tools/story_from_docx.py Story.docx
+    python tools/story_from_docx.py            (liest data/Story.docx)
 
 Was gelesen wird:
   * Tabellen ab der 2. Tabelle: jede Zelle ist ein Event ("AA - Entfernungs-Event")
@@ -14,7 +14,7 @@ Regeln in den Zellen:
   S.E.P.P.: „...“     → S.E.P.P. spricht (Absätze bis zum schließenden “)
   normaler Satz        → Erzähltext (z. B. "Ein heftiger Ruck geht durch die Raumstation.")
   ...                  → kurze Pause
-  Minispiel ...        → Minispiel (welches, steht unten in MINIGAMES)
+  Minispiel ...        → wird ignoriert – welche Minispiele wo laufen, steht unten in PLACEMENTS
   Entscheidung:        → danach folgen die zwei Antworten ("AB: Text")
   → XY - ...           → weiter zum Event XY bzw. → Ende N
 """
@@ -25,85 +25,89 @@ from pathlib import Path
 
 import docx
 
-# Welches Minispiel bei welchem Ergebnis läuft (Ergebnis-Code → [Spiel, Position]).
-# Position: "start" = vor dem Text, sonst Index des Absatzes, nach dem es kommt.
-MINIGAMES = {
-    "AA": ("dodge", "start"),       # sofort ausweichen → Ausweichmanöver
-    "BA": ("leak", "after_narration"),  # Satellit streift die Hülle → Leck abdichten
-    "AB": ("capture", "start"),     # Trümmer einsammeln → Netzwerfer
-    "AC": ("laser", "start"),       # Trümmer zerkleinern → Abwehrlaser (Kessler-Lektion)
-    "BB": ("comms", "start"),       # Satellit reparieren → Signal wiederherstellen
-}
-# Zusätzlich nach Text (weil die Ende-8-Nummern in einer Tabelle vertauscht sind)
-TEXT_GAMES = {
-    "gefährlicheobjekteentfernen": ("capture", "start"),       # Overflow → gefährliche Objekte entfernen
-    "ressourcensparen": ("shield", "start"),                   # AC → kein Laser, Station selbst schützen
-    "satellitenkontrolliertverglühen": ("reentry", "start"),   # AD → kontrolliert verglühen lassen
-    "ausgefallenesatellitenersetzen": ("traffic", "start"),    # BC → neue Satelliten einplanen
-    "datengemeinsamnutzen": ("cables", "start"),               # AG → Daten teilen
-    "bauteilebergenundwiederverwenden": ("recycling", "start"),  # AH → Recycling
-    "aufdiewichtigstendienste": ("power", "start"),            # AL → Energie verteilen
-    "indieentwicklungmodularer": ("module", "start"),          # AK → modulare Satelliten
-    "satellitenmöglichstlangenutzen": ("refuel", "start"),     # AO → Satelliten betanken
-}
+# ---------------------------------------------------------------------------
+# MINISPIELE IN DER STORY (Feedback 12. Dezember, abgestimmt mit der Projektleitung)
+# Ein Eintrag = (Event, Anfang des Antworttextes, Minispiel). Das Minispiel läuft,
+# nachdem man diese Antwort gewählt hat. Gewinnen/Verlieren ändert den Weg NICHT.
+# Regeln (prüft tests/smoke_test.gd): erstes Spiel nach der 2. Entscheidung,
+# 1–3 Spiele pro Weg, keines doppelt auf einem Weg.
+# ---------------------------------------------------------------------------
+USE_COMMS = True   # Funkverbindung ist optional. False = Ersatzbelegung laut Feedback.
+
+PLACEMENTS = [
+    # Ausweichmanöver
+    ("AE", "Vorschriften für zukünftige", "dodge"),
+    ("AL", "Neue Satelliten starten", "dodge"),
+    ("BF", "Kreislauf der Knappheit", "dodge"),
+    ("BE", "Nicht eingreifen", "dodge"),          # gilt auch für BI (nutzt das BE-Event)
+    ("AP", "Nicht eingreifen", "dodge"),
+    # Leck abdichten
+    ("BA", "Den Satelliten zurücklassen", "leak"),
+    ("AO", "Satelliten möglichst lange", "leak"),
+    ("AN", "Nicht eingreifen", "leak"),
+    # Trümmer zerkleinern (früher Abwehrlaser)
+    ("AA", "Große Trümmerteile", "laser"),
+    # Kontrollierter Absturz
+    ("AA", "Trümmerteile einsammeln", "reentry"),
+    ("AD", "Satelliten kontrolliert", "reentry"),
+    ("AO", "Satelliten regelmäßig ersetzen", "reentry"),
+    ("BE", "Gefährliche Objekte", "reentry"),
+    ("AN", "Gefährliche Objekte", "reentry"),
+    ("AP", "Gefährliche Objekte", "reentry"),
+]
+PLACEMENTS_COMMS = [
+    ("BA", "Versuchen, den Satelliten", "comms"),
+    ("AD", "Betrieb verlängern", "comms"),
+    ("AE", "Einen ausgedienten", "comms"),
+    ("BH", "Austauschbarkeit", "comms"),
+    ("AM", "Austauschbarkeit", "comms"),
+]
+# Ohne Funkverbindung: BB, AG, AH, Ende 7 nach AM → Leck; Ende 13 → Ausweichmanöver; Ende 7 nach BH → nichts
+PLACEMENTS_NO_COMMS = [
+    ("BA", "Versuchen, den Satelliten", "leak"),
+    ("AD", "Betrieb verlängern", "leak"),
+    ("AE", "Einen ausgedienten", "leak"),
+    ("AM", "Austauschbarkeit", "leak"),
+]
+SWAP_NO_COMMS = {("AO", "Satelliten möglichst lange"): "dodge"}
+
 # Events, die in der Tabelle (noch) fehlen → ähnliches Event verwenden
 FALLBACK_EVENTS = {
     "BI": "BE",   # "BI - Overflow-Event" fehlt → Text vom BE-Overflow-Event
 }
 
-# Text nach jedem Minispiel (Black Screen): was ist passiert und was bedeutet das?
+# Einheitliche Schreibweise (wird beim Umwandeln automatisch korrigiert)
+SPELLING = [
+    (r"Micro[- ]?Schrott|Mikro-Schrott|Microschrott", "Mikroschrott"),
+]
+
+# Was S.E.P.P. vor und nach jedem Minispiel sagt. Das Ergebnis ändert den Weg nicht,
+# deshalb klingt auch "lose" so, dass die Story danach weitergehen kann.
 GAME_TEXTS = {
     "dodge": {
-        "win": "Ausweichmanöver geglückt! Auch die echte ISS muss immer wieder Trümmern ausweichen – jedes Manöver kostet Treibstoff.",
-        "lose": "Die Station wurde getroffen. Im Orbit fliegen Trümmer mit bis zu 28.000 km/h – schon kleine Teile richten großen Schaden an.",
+        "intro": "Achtung, Trümmer auf Kollisionskurs! Steuere die Station aus der Gefahrenzone – aber geh sparsam mit der Triebwerksenergie um.",
+        "win": "Ausweichmanöver geglückt. Alle Trümmer sind an uns vorbeigeflogen.",
+        "lose": "Ein paar Trümmer haben uns getroffen. Die Station hält – aber ohne Schäden ging es diesmal nicht.",
     },
     "leak": {
-        "win": "Leck abgedichtet! Winzige Trümmer kann niemand verfolgen. Raumstationen schützen sich deshalb mit mehrlagigen Schutzschilden.",
-        "lose": "Zu viel Druck verloren. Gegen kleinste Trümmer hilft nur Schutz – ausweichen kann man ihnen nicht.",
+        "intro": "Druckverlust! Kleinste Trümmer haben die Hülle durchschlagen. Dichte die Lecks ab, bevor zu viel Luft entweicht!",
+        "win": "Alle Lecks sind abgedichtet. Der Druck ist wieder stabil.",
+        "lose": "Wir haben viel Luft verloren, aber die Notversorgung hat übernommen. Das war knapp.",
     },
     "laser": {
-        "win": "Jeder Treffer hat neue, kleinere Trümmer erzeugt. Zerkleinern macht das Problem größer – so beginnt das Kessler-Syndrom.",
-        "lose": "Jeder Treffer hat neue, kleinere Trümmer erzeugt. Zerkleinern macht das Problem größer – so beginnt das Kessler-Syndrom.",
-    },
-    "comms": {
-        "win": "Verbindung wiederhergestellt – Reparatur erfolgreich! Der Satellit sendet wieder: GPS, Wetterdaten und Notrufe funktionieren.",
-        "lose": "Keine Verbindung. Der Satellit bleibt stumm – und kreist ab jetzt als weiteres Stück Schrott durch den Orbit.",
-    },
-    "capture": {
-        "win": "Trümmer eingefangen! Netze und Greifarme werden wirklich im All getestet – aber jede Bergung ist aufwendig und teuer.",
-        "lose": "Nicht genug eingefangen. Aufräumen im All ist schwierig – deshalb ist es so wichtig, gar nicht erst neuen Müll zu erzeugen.",
-    },
-    "shield": {
-        "win": "Station geschützt! Teile unter 1 cm kann niemand verfolgen – Raumstationen haben dafür mehrlagige Schutzschilde.",
-        "lose": "Zu viele Treffer. Gegen Mikro-Schrott kann man nicht ausweichen – nur Schutz hilft, und der hält nicht ewig.",
+        "intro": "Ich richte den Laser auf die großen Trümmerteile. Zerkleinere sie – und beobachte genau, was dabei passiert.",
+        "win": "Aus wenigen großen Teilen sind sehr viele kleine geworden. Die sind schwerer zu verfolgen – und genauso gefährlich.",
+        "lose": "Aus wenigen großen Teilen sind sehr viele kleine geworden. Die sind schwerer zu verfolgen – und genauso gefährlich.",
     },
     "reentry": {
-        "win": "Sicher versenkt! Große Satelliten werden gezielt über dem Südpazifik zum Absturz gebracht – am Point Nemo, weit weg von Menschen.",
-        "lose": "Daneben. Ohne genaue Planung bleibt ein Satellit als Schrott im Orbit – oder Teile, die nicht verglühen, fallen über bewohntem Gebiet herunter.",
+        "intro": "Wir bremsen den Satelliten ab, damit er kontrolliert in die Atmosphäre eintritt. Ziel ist das offene Meer, weit weg von Menschen.",
+        "win": "Genau im Zielgebiet. Was nicht verglüht ist, liegt jetzt sicher am Meeresgrund.",
+        "lose": "Der Eintritt war nicht ganz genau. Einige Teile sind außerhalb des Zielgebiets niedergegangen – zum Glück ohne Schaden.",
     },
-    "cables": {
-        "win": "Daten geteilt! Nur wenn alle Länder ihre Bahndaten teilen, können Satelliten rechtzeitig ausweichen.",
-        "lose": "Nicht alle Länder haben die Daten bekommen. Wer nicht weiß, wo die Trümmer sind, kann ihnen nicht ausweichen.",
-    },
-    "recycling": {
-        "win": "Gut sortiert! Intakte Teile werden wiederverwendet, Schrott wird Rohstoff, große tote Satelliten kommen in den Friedhofsorbit.",
-        "lose": "Zu wenig sortiert. Recycling im All ist noch Zukunftstechnik – aber jedes wiederverwendete Teil ist ein Teil weniger Müll.",
-    },
-    "module": {
-        "win": "Alle Satelliten repariert! Wer Module austauschen kann, muss nicht gleich einen ganzen neuen Satelliten starten.",
-        "lose": "Nicht alle repariert. Ohne passende Ersatzteile wird aus einem fast funktionierenden Satelliten Schrott.",
-    },
-    "power": {
-        "win": "Versorgung gehalten! Aber nicht alle Dienste konnten laufen – bei Knappheit verliert immer jemand.",
-        "lose": "Die Versorgung ist zusammengebrochen. Fehlen Satelliten, merken das zuerst Notrufe, Navigation und Wetterwarnungen.",
-    },
-    "refuel": {
-        "win": "Alle betankt! Servicemissionen wie MEV-1 (2020) verlängern das Leben von Satelliten – statt sie zu ersetzen.",
-        "lose": "Nicht alle betankt. Ohne Treibstoff kann ein Satellit nicht mehr ausweichen – und wird selbst zur Gefahr.",
-    },
-    "traffic": {
-        "win": "Alle Satelliten sicher eingeplant! Der Platz im Orbit ist begrenzt – und er gehört allen Ländern gemeinsam.",
-        "lose": "Zu viele Warnungen. Wer Satelliten auf volle oder verschmutzte Bahnen schickt, riskiert die nächste Kollision.",
+    "comms": {
+        "intro": "Ich baue eine Funkverbindung zum Satelliten auf. Halte die Frequenz, bis das Signal stabil ist!",
+        "win": "Verbindung steht. Der Satellit antwortet wieder.",
+        "lose": "Das Signal war schwach, aber ein paar Daten sind durchgekommen. Damit können wir arbeiten.",
     },
 }
 
@@ -120,6 +124,10 @@ START = {
         {"who": "sepp", "fx": "alarm",
          "text": "Warnung! Ein Satellit nähert sich mit hoher Geschwindigkeit unserer "
                  "Position. Seine Flugbahn kreuzt unsere eigene. Eine Kollision ist wahrscheinlich."},
+        # Erklärt beide Optionen vor der ersten Entscheidung (Feedback: Intro)
+        {"who": "sepp",
+         "text": "Wir können sofort ausweichen – das kostet allerdings wertvollen Treibstoff. Oder ich "
+                 "berechne die Flugbahn neu: Vielleicht verfehlt er uns, aber dann bleibt kaum Zeit zu reagieren."},
     ],
     "choices": [
         {"text": "Wir weichen sofort aus!", "goto": "R:t1:AA"},
@@ -199,21 +207,66 @@ def parse_body(lines):
     return out, options, goto
 
 
-def place_game(code, head_text, lines):
-    spec = MINIGAMES.get(code)
-    for key, val in TEXT_GAMES.items():
-        if norm(head_text).startswith(key):
-            spec = val
-    if spec is None:
-        return [l for l in lines if l["who"] != "game_hint"]
-    game, where = spec
-    lines = [l for l in lines if l["who"] != "game_hint"]
-    item = {"who": "game", "id": game}
-    if where == "after_narration":
-        for i, l in enumerate(lines):
-            if l["who"] == "narrator":
-                return lines[: i + 1] + [item] + lines[i + 1:]
-    return [item] + lines
+def strip_hints(lines):
+    """Entfernt "Minispiel …"-Hinweise aus dem Word-Text (Minispiele kommen aus PLACEMENTS)."""
+    return [l for l in lines if l["who"] != "game_hint"]
+
+
+def sentences(text):
+    return [x.strip() for x in re.split(r"(?<=[.!?])\s+", text) if x.strip()]
+
+
+def dedupe(nodes):
+    """Wenn ein Event mit genau dem Text beginnt, der direkt davor schon kam (AF, AJ …),
+    werden diese doppelten Sätze übersprungen."""
+    incoming = {}
+    for nid, n in nodes.items():
+        if "goto" in n:
+            incoming.setdefault(n["goto"], []).append(nid)
+    for eid, srcs in incoming.items():
+        if len(srcs) != 1 or not eid.startswith("E:"):
+            continue
+        before = {norm(x) for l in nodes[srcs[0]]["lines"] for x in sentences(l.get("text", ""))}
+        lines = nodes[eid]["lines"]
+        while lines and lines[0].get("who") == "sepp":
+            rest = sentences(lines[0]["text"])
+            while rest and norm(rest[0]) in before:
+                rest.pop(0)
+            if not rest:
+                lines.pop(0)
+                continue
+            lines[0]["text"] = " ".join(rest)
+            break
+
+
+def place_games(nodes):
+    """Setzt die Minispiele laut PLACEMENTS an den Anfang des jeweiligen Ergebnisses."""
+    places = [p for p in PLACEMENTS]
+    if USE_COMMS:
+        places += PLACEMENTS_COMMS
+    else:
+        places = [(e, t, SWAP_NO_COMMS.get((e, t), g)) for e, t, g in places] + PLACEMENTS_NO_COMMS
+    for ev_code, prefix, game in places:
+        ev = nodes.get("E:" + ev_code)
+        hits = [c for c in (ev or {}).get("choices", []) if norm(c["text"]).startswith(norm(prefix))]
+        if not hits:
+            print("WARNUNG: Minispiel-Stelle nicht gefunden:", ev_code, prefix, file=sys.stderr)
+            continue
+        res = nodes[hits[0]["goto"]]
+        if not any(l.get("who") == "game" for l in res["lines"]):
+            res["lines"].insert(0, {"who": "game", "id": game})
+
+
+def fix_spelling(obj):
+    if isinstance(obj, str):
+        for pat, rep in SPELLING:
+            obj = re.sub(pat, rep, obj)
+        return obj
+    if isinstance(obj, list):
+        return [fix_spelling(x) for x in obj]
+    if isinstance(obj, dict):
+        return {k: fix_spelling(v) for k, v in obj.items()}
+    return obj
 
 
 def main(path):
@@ -239,7 +292,7 @@ def main(path):
                     code = m.group(1)
                     nid = "E:" + code
                     events[code] = nid
-                    nodes[nid] = {"title": label(head), "lines": body, "options": options, "table": ti}
+                    nodes[nid] = {"title": label(head), "lines": strip_hints(body), "options": options, "table": ti}
                     table_events.append(nid)
                     continue
                 m = RESULT_HEAD.match(head)
@@ -251,7 +304,7 @@ def main(path):
                 if nid in nodes:   # doppelter Code in derselben Tabelle (Tippfehler) → Text unterscheidet
                     nid += "#2"
                 nodes[nid] = {"title": label(head), "code": code, "head_text": m.group(2),
-                              "lines": place_game(code, m.group(2), body), "next": goto, "table": ti}
+                              "lines": strip_hints(body), "next": goto, "table": ti}
         # Optionen der Events dieser Tabelle mit Ergebnissen derselben Tabelle verbinden
         for eid in table_events:
             ev = nodes[eid]
@@ -301,6 +354,9 @@ def main(path):
             else:
                 cur["paragraphs"].append(t)
 
+    dedupe(nodes)
+    place_games(nodes)
+
     for n in nodes.values():
         n.pop("code", None)
         n.pop("table", None)
@@ -314,10 +370,11 @@ def main(path):
         "nodes": nodes,
         "endings": endings,
     }
+    story = fix_spelling(story)
     out = Path(__file__).resolve().parent.parent / "data" / "story.json"
     out.write_text(json.dumps(story, ensure_ascii=False, indent=1), encoding="utf-8")
     print("geschrieben:", out, "-", len(nodes), "Knoten,", len(endings), "Enden")
 
 
 if __name__ == "__main__":
-    main(sys.argv[1] if len(sys.argv) > 1 else "Story.docx")
+    main(sys.argv[1] if len(sys.argv) > 1 else str(Path(__file__).resolve().parent.parent / "data" / "Story.docx"))

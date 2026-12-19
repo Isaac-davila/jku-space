@@ -48,11 +48,22 @@ Menü → Story: Intro (Black Screen) → S.E.P.P. warnt → Entscheidung (2 Ant
 
 ### Texte ändern (Bruno & Vanessa)
 
-1. Texte in **Story.docx** ändern (gleiches Format wie bisher: Tabellen + "Ende N – Titel").
-2. Im Projektordner: `pip install python-docx` und `python tools/story_from_docx.py Story.docx`
-3. Godot starten – fertig. Welches Minispiel wo läuft, steht oben in `tools/story_from_docx.py` (MINIGAMES).
+1. Texte in **data/Story.docx** ändern (gleiches Format wie bisher: Tabellen + "Ende N – Titel").
+2. Im Projektordner: `pip install python-docx` und `python tools/story_from_docx.py`
+3. Godot starten – fertig.
 
-Kleine Tippfehler kann man auch direkt in `data/story.json` ausbessern.
+Das Skript erledigt dabei automatisch: doppelte Absätze am Event-Anfang überspringen,
+Schreibweise "Mikroschrott" vereinheitlichen, fehlendes BI-Event durch BE ersetzen.
+
+### Minispiele in der Story (Feedback 12. Dezember)
+
+* 5 Minispiele: Ausweichmanöver, Leck abdichten, Trümmer zerkleinern, Kontrollierter Absturz,
+  Funkverbindung (optional – `USE_COMMS` in `tools/story_from_docx.py`).
+* Wo sie vorkommen: Liste `PLACEMENTS` in `tools/story_from_docx.py`.
+* Gewinnen oder Verlieren ändert den Weg **nicht** (US-04). S.E.P.P. leitet vorher über und
+  kommentiert danach das Ergebnis (Texte: `GAME_TEXTS`).
+* Regeln, die der Test prüft: erstes Spiel nach der 2. Entscheidung, 1–3 pro Weg, keines doppelt.
+* Tester: im Minispiel **G** = sofort gewinnen, **V** = sofort verlieren.
 
 ## ★ Die Minispiel-Schnittstelle
 
