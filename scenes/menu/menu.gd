@@ -214,7 +214,16 @@ func _layout() -> void:
 	_game_box.size = MINIGAME_VIEW * k
 	_game_box.position = (size - _game_box.size) / 2.0
 	_fit(_quit, h * 0.26, h, Look.vh(2.4, h))
-	_quit.position = Vector2(w - h * 0.28, h * 0.015) if w / h > 1.8 else Vector2(_game_box.position.x + _game_box.size.x - h * 0.28, _game_box.position.y + _game_box.size.y - h * 0.08)
+	# "Beenden" nie über dem Spiel: im schwarzen Rand, wenn Platz ist, sonst oben in der Mitte (Titel links, Zeit rechts)
+	var bar_h := _game_box.position.y
+	var bar_w := _game_box.position.x
+	var qh := _quit.get_combined_minimum_size().y
+	if bar_h >= qh + h * 0.02:
+		_quit.position = Vector2(w - h * 0.3, (bar_h - qh) / 2.0)
+	elif bar_w >= h * 0.28:
+		_quit.position = Vector2(w - h * 0.28, h * 0.02)
+	else:
+		_quit.position = Vector2((w - h * 0.26) / 2.0, h * 0.015)
 
 	var bx := w * 0.074
 	_result_title.add_theme_font_size_override("font_size", h1)

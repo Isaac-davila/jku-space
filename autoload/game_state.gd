@@ -8,7 +8,7 @@ signal hull_changed(value: int)
 ## Gesamtzeit für den Hub-Teil in Sekunden (ca. 3:30 → mit Intro/Ende ~5 Min).
 const TOTAL_TIME := 210.0
 ## Wird im Menü angezeigt – so sieht man sofort, welche Version gerade läuft.
-const VERSION := "6.12.2026"
+const VERSION := "19.12.2026"
 ## Schaden an der Hülle, wenn ein Minispiel fehlschlägt.
 const FAIL_DAMAGE := 25
 

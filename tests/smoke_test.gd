@@ -3,7 +3,7 @@ extends SceneTree
 ## Aufruf (vorher einmal: godot --headless --import):
 ##   godot --headless --script res://tests/smoke_test.gd
 
-var MINIGAMES: Array = Games.LIST.map(func(g): return Games.scene_path(g.id))
+var MINIGAMES: Array = (Games.LIST + Games.ARCHIVE).map(func(g): return Games.scene_path(g.id))
 const SCREENS := [
 	"res://scenes/menu/menu.tscn",
 	"res://scenes/intro/intro.tscn",
@@ -47,7 +47,8 @@ func _run() -> void:
 	_test_story_graph()
 	await _test_story_paths()
 	await _test_story_minigame()
-	await _test_story_lose_redirect()
+	await _test_story_lose_keeps_path()
+	_test_minigame_rules()
 	await _test_tester_keys()
 	await _test_laser_lesson()
 	_test_debris_split()
@@ -285,23 +286,48 @@ func _test_story_minigame() -> void:
 	await process_frame
 
 
-## Minispiel verloren → die andere Antwort derselben Entscheidung wird ausgelöst.
-func _test_story_lose_redirect() -> void:
+## Minispiel verloren → man bleibt auf seinem Weg (US-04), S.E.P.P. kommentiert nur.
+func _test_story_lose_keeps_path() -> void:
 	var st := _story()
-	var s = load("res://scenes/story/story.tscn").instantiate()
-	s.autoplay_active = true
-	s.skip_minigames = true
-	s.fake_results = {"dodge": false}
-	s.autoplay = [0, 0, 0, 0, 0, 0, 0, 0]
-	root.add_child(s)
-	await process_frame
-	await s.play_from(st.start)
-	var redirected: bool = s.choices_made.any(func(c): return c.begins_with("(Minispiel verloren)"))
-	_check(redirected, "Story: verlorenes Ausweichmanöver löst den anderen Weg nicht aus")
-	_check(s.finished_ending != "", "Story: nach Umleitung kein Ende erreicht")
-	print("OK  Story: verlorenes Minispiel → anderer Weg (Ende %s)" % s.finished_ending)
-	s.queue_free()
-	await process_frame
+	for p in _story_paths(st):
+		if p[2].is_empty():
+			continue
+		var s = load("res://scenes/story/story.tscn").instantiate()
+		s.autoplay_active = true
+		s.skip_minigames = true
+		for g in p[2]:
+			s.fake_results[g] = false
+		s.autoplay = p[0].duplicate()
+		root.add_child(s)
+		await process_frame
+		await s.play_from(st.start)
+		_check(s.finished_ending == p[1], "Story: verlorenes Minispiel ändert den Weg %s" % str(p[0]))
+		s.queue_free()
+		await process_frame
+	print("OK  Story: verlorene Minispiele ändern keinen Weg")
+
+
+## Regeln aus dem Feedback: erstes Minispiel nach der 2. Entscheidung, 1–3 pro Weg, keines doppelt.
+func _test_minigame_rules() -> void:
+	var st := _story()
+	var bad := 0
+	for p in _story_paths(st):
+		var games: Array = p[2]
+		var unique := {}
+		for g in games:
+			unique[g] = true
+		if games.size() < 1 or games.size() > 3 or unique.size() != games.size():
+			bad += 1
+	# erstes Spiel frühestens nach der 2. Entscheidung: die Ergebnisse der 1. Entscheidung haben kein Spiel
+	for c in st.nodes[st.start].choices:
+		for l in st.nodes[c.goto].lines:
+			_check(l.who != "game", "Minispiel schon nach der 1. Entscheidung (%s)" % c.goto)
+	for id in st.nodes:
+		for l in st.nodes[id].lines:
+			if l.who == "game":
+				_check(Games.LIST.any(func(g): return g.id == l.id), "Story nutzt aussortiertes Minispiel %s" % l.id)
+	_check(bad == 0, "%d Wege verletzen die Minispiel-Regeln (1–3, keines doppelt)" % bad)
+	print("OK  Minispiel-Regeln (1–3 pro Weg, keines doppelt, nicht vor der 2. Entscheidung)")
 
 
 ## Tester-Tasten: G gewinnt, V verliert jedes Minispiel sofort.

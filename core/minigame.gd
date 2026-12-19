@@ -35,6 +35,7 @@ var elapsed: float = 0.0
 var done: bool = false
 
 var _time_label: Label
+var _hud: CanvasLayer
 var _msg_label: Label
 var _stars: Array[Vector3] = []
 
@@ -179,6 +180,7 @@ func _build_hud() -> void:
 	var hud := CanvasLayer.new()
 	hud.layer = 5
 	add_child(hud)
+	_hud = hud
 
 	var t := UI.make_label(title.to_upper(), 28, Pal.ACCENT)
 	t.position = Vector2(32, 18)
@@ -203,3 +205,22 @@ func _build_hud() -> void:
 	if background == "station":   # heller Hintergrund → dunkle Figma-Schriftfarbe
 		for c in [t, _time_label, ins]:
 			c.add_theme_color_override("font_color", Look.FRAME)
+	# Hinterlegte Schilder, damit Titel, Zeit und Anleitung auf jedem Hintergrund lesbar sind
+	for c in [t, _time_label, ins]:
+		var plate := StyleBoxFlat.new()
+		plate.bg_color = Color(Look.BOX, 0.9) if background == "station" else Color(0.04, 0.03, 0.08, 0.55)
+		plate.set_corner_radius_all(8)
+		plate.content_margin_left = 12
+		plate.content_margin_right = 12
+		plate.content_margin_top = 2
+		plate.content_margin_bottom = 2
+		c.add_theme_stylebox_override("normal", plate)
+	ins.size = Vector2.ZERO          # Schild nur so breit wie der Text, mittig
+	ins.autowrap_mode = TextServer.AUTOWRAP_OFF
+	ins.position = Vector2((VIEW.x - ins.get_minimum_size().x) / 2.0, VIEW.y - 58)
+
+
+## Blendet Titel, Zeit und Anleitung aus (z. B. solange die Vorschau vor dem Start läuft).
+func set_hud_visible(v: bool) -> void:
+	if _hud:
+		_hud.visible = v

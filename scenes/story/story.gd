@@ -58,6 +58,10 @@ var _game_holder: ColorRect
 var _game_box: SubViewportContainer
 var _game_vp: SubViewport
 var _menu_btn: Button
+var _voice_sepp: AudioStreamPlayer
+var _voice_kid: AudioStreamPlayer
+var _chars_since_blip := 0
+var _front := ""                      # wer gerade vor der Box steht
 
 var _speaker := "sepp"
 var _waiting := false
@@ -97,24 +101,13 @@ func play_intro() -> void:
 
 
 func play_from(node_id: String) -> void:
+	# Gewinnen oder Verlieren eines Minispiels ändert den Weg NICHT (Anforderung US-04) –
+	# das Ergebnis zeigt sich nur in der Rückmeldung von S.E.P.P.
 	var id := node_id
-	var switched := false   # schon einmal wegen eines verlorenen Minispiels umgeleitet?
 	while true:
 		var node: Dictionary = story.nodes[id]
-		var redirect := ""
 		for line in node.lines:
-			var ok: bool = await _do_line(line)
-			# Minispiel verloren → die Entscheidung hat nicht geklappt, es geht auf dem anderen Weg weiter
-			if not ok and node.has("on_lose") and not switched:
-				await _say("sepp", "Das hat leider nicht geklappt. Wir müssen umplanen – %s" % node.lose_text)
-				choices_made.append("(Minispiel verloren) " + node.lose_text)
-				redirect = node.on_lose
-				break
-		if redirect != "":
-			id = redirect
-			switched = true
-			continue
-		switched = false
+			await _do_line(line)
 		if node.has("ending"):
 			await _show_ending(node.ending)
 			return
@@ -178,6 +171,9 @@ func _ask(choices: Array) -> int:
 		return pick
 	var idx: int = await _chosen
 	_choices.hide()
+	for k in 3:   # kurzes "Bla-bla" vom Kind
+		_blip(_voice_kid)
+		await get_tree().create_timer(0.09).timeout
 	return idx
 
 
@@ -199,7 +195,7 @@ func _set_speaker(who: String) -> void:
 	_layout()
 
 
-## Wer spricht, kommt vor die Box – alle anderen dahinter.
+## Wer spricht, kommt vor die Box – alle anderen dahinter und abgedunkelt.
 func _stage_order(who: String) -> void:
 	_stage.move_child(_robin, 0)
 	_stage.move_child(_sepp, 1)
@@ -208,6 +204,33 @@ func _stage_order(who: String) -> void:
 		_stage.move_child(_sepp, 2)
 	elif who == "robin":
 		_stage.move_child(_robin, 2)
+	var front := who if who in ["sepp", "robin"] else ""
+	var lit := Color(1, 1, 1, 1)
+	var dim := Color(0.6, 0.6, 0.7, 1)
+	var both := Color(0.82, 0.82, 0.88, 1)
+	_highlight(_sepp, lit if front == "sepp" else (both if front == "" else dim), front != _front and (front == "sepp" or _front == "sepp"))
+	_highlight(_robin, lit if front == "robin" else (both if front == "" else dim), front != _front and (front == "robin" or _front == "robin"))
+	_front = front
+
+
+## Sanfter Übergang: Farbe überblenden; wer die Ebene wechselt (vor/hinter die Box), blendet kurz ein.
+func _highlight(c: TextureRect, col: Color, switched_layer: bool) -> void:
+	if autoplay_active:
+		c.modulate = col
+		return
+	var tw := create_tween()
+	if switched_layer:
+		c.modulate = Color(col, 0.0)
+		tw.tween_property(c, "modulate", col, 0.28)
+	else:
+		tw.tween_property(c, "modulate", col, 0.25)
+
+
+func _blip(p: AudioStreamPlayer) -> void:
+	if autoplay_active:
+		return
+	p.pitch_scale = randf_range(0.85, 1.18)
+	p.play()
 
 
 # --- Schreibmaschine & Klicks ------------------------------------------------
@@ -258,9 +281,19 @@ func _process(delta: float) -> void:
 	_time += delta
 	if _typing and _type_label:
 		var total := _type_label.get_total_character_count()
-		_type_label.visible_characters += maxi(1, int(CHARS_PER_SEC * delta + 0.5))
+		var step := maxi(1, int(CHARS_PER_SEC * delta + 0.5))
+		_type_label.visible_characters += step
+		if _type_label == _text and _speaker == "sepp":
+			_chars_since_blip += step
+			if _chars_since_blip >= 4:
+				_chars_since_blip = 0
+				_blip(_voice_sepp)
 		if _type_label.visible_characters >= total:
 			_typing = false
+	# S.E.P.P. "pulsiert" leicht, solange er spricht
+	var talking := _typing and _type_label == _text and _speaker == "sepp"
+	var target := 1.0 + (0.018 * absf(sin(_time * 13.0)) if talking else 0.0)
+	_sepp.scale = Vector2.ONE * lerpf(_sepp.scale.x, target, minf(delta * 18.0, 1.0))
 	# Schweben
 	var h := size.y
 	_robin.position = _robin_base + Vector2(0, sin(_time * 1.25) * h * 0.012)
@@ -360,31 +393,49 @@ func _show_ending(num: String) -> void:
 # --- Minispiele --------------------------------------------------------------
 
 func _run_minigame(id: String) -> bool:
-	var path := Games.scene_path(id)
+	var texts: Dictionary = story.get("games", {}).get(id, {})
+	# 1) S.E.P.P. leitet über
+	if texts.has("intro"):
+		await _say("sepp", texts.intro)
+	var ok := true
 	if skip_minigames:
-		return fake_results.get(id, true)
-	var mg: Minigame = load(path).instantiate()
-	# Ansage auf Schwarz
+		ok = fake_results.get(id, true)
+	else:
+		ok = await _play_minigame(id)
+	# 3) S.E.P.P. kommentiert das Ergebnis – der Weg bleibt derselbe
+	if texts.has("win"):
+		await _say("sepp", texts.win if ok else texts.lose)
+	return ok
+
+
+## 2) Anleitung über dem stehenden Spiel (Vorschau), Start per Tipp, dann spielen.
+func _play_minigame(id: String) -> bool:
+	var mg: Minigame = load(Games.scene_path(id)).instantiate()
 	_box.hide()
 	await _fade_black(true)
+	mg.process_mode = Node.PROCESS_MODE_DISABLED     # steht still, bis man startet
+	_game_vp.add_child(mg)
+	mg.set_hud_visible(false)                        # sonst steht der Titel doppelt da
+	_game_holder.show()
+	_layout()
+	_black.color = Color(0, 0, 0, 0.72)              # Spiel schimmert als Vorschau durch
+	_black_hint.text = UI.ctrl("Tippen zum Starten", "Klicken oder Leertaste zum Starten")
 	var how: String = mg.instructions
 	if how == "" and id == "dodge":
-		how = UI.ctrl("Halte den Finger über oder unter die Station, um sie zu steuern. Weiche den Trümmern aus – Schub kostet Energie!",
-			"Pfeiltasten hoch/runter (oder Maus halten). Weiche den Trümmern aus – Schub kostet Energie!")
+		how = UI.ctrl("Halte den Finger über oder unter die Station, um sie zu steuern. Weiche den Trümmern aus – jeder Schub kostet Energie!",
+			"Maus über oder unter die Station halten (oder Pfeiltasten). Weiche den Trümmern aus – jeder Schub kostet Energie!")
 	await _black_pages(mg.title, how, [], true)
-	_game_holder.show()
-	_game_vp.add_child(mg)
-	_layout()
+	_black_title.text = ""
+	_black_text.text = ""
+	_black_hint.text = UI.ctrl("Tippen zum Fortfahren", "Klicken oder Leertaste")
+	mg.set_hud_visible(true)
+	mg.process_mode = Node.PROCESS_MODE_INHERIT
 	await _fade_black(false)
+	_black.color = Look.BLACK
 	var ok: bool = await mg.finished
 	GameState.results[id] = ok
 	await _wait(2.0)
 	await _fade_black(true)
-	# Ergebnis erklären: was ist passiert und was heißt das? (Texte in data/story.json → "games")
-	var texts: Dictionary = story.get("games", {}).get(id, {})
-	var msg: String = texts.get("win" if ok else "lose", "")
-	if msg != "":
-		await _black_pages("Geschafft!" if ok else "Nicht geschafft", "", [msg], true)
 	mg.queue_free()
 	_game_holder.hide()
 	_box.show()
@@ -420,6 +471,16 @@ func _build() -> void:
 	_choices.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	_choices.hide()
 	_box.add_child(_choices)
+
+	# Sprechlaute (wie bei Die Sims) – zeigen auch, wer gerade spricht
+	_voice_sepp = AudioStreamPlayer.new()
+	_voice_sepp.stream = load("res://assets/sounds/talk_sepp.wav")
+	_voice_sepp.volume_db = -10.0
+	add_child(_voice_sepp)
+	_voice_kid = AudioStreamPlayer.new()
+	_voice_kid.stream = load("res://assets/sounds/talk_kid.wav")
+	_voice_kid.volume_db = -9.0
+	add_child(_voice_kid)
 
 	_menu_btn = Look.button("Menü")
 	_menu_btn.alignment = HORIZONTAL_ALIGNMENT_CENTER
@@ -499,6 +560,7 @@ func _layout() -> void:
 	var ss := Vector2(h * SEPP_HEIGHT * st.x / st.y, h * SEPP_HEIGHT)
 	_sepp.size = ss
 	_sepp_base = Vector2(w - h * SEPP_CENTER_FROM_RIGHT - ss.x / 2.0, h * SEPP_TOP)
+	_sepp.pivot_offset = Vector2(ss.x / 2.0, ss.y)
 
 	# Sprechbox
 	var m := h * BOX_MARGIN

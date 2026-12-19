@@ -14,56 +14,29 @@
  ],
  "games": {
   "dodge": {
-   "win": "Ausweichmanöver geglückt! Auch die echte ISS muss immer wieder Trümmern ausweichen – jedes Manöver kostet Treibstoff.",
-   "lose": "Die Station wurde getroffen. Im Orbit fliegen Trümmer mit bis zu 28.000 km/h – schon kleine Teile richten großen Schaden an."
+   "intro": "Achtung, Trümmer auf Kollisionskurs! Steuere die Station aus der Gefahrenzone – aber geh sparsam mit der Triebwerksenergie um.",
+   "win": "Ausweichmanöver geglückt. Alle Trümmer sind an uns vorbeigeflogen.",
+   "lose": "Ein paar Trümmer haben uns getroffen. Die Station hält – aber ohne Schäden ging es diesmal nicht."
   },
   "leak": {
-   "win": "Leck abgedichtet! Winzige Trümmer kann niemand verfolgen. Raumstationen schützen sich deshalb mit mehrlagigen Schutzschilden.",
-   "lose": "Zu viel Druck verloren. Gegen kleinste Trümmer hilft nur Schutz – ausweichen kann man ihnen nicht."
+   "intro": "Druckverlust! Kleinste Trümmer haben die Hülle durchschlagen. Dichte die Lecks ab, bevor zu viel Luft entweicht!",
+   "win": "Alle Lecks sind abgedichtet. Der Druck ist wieder stabil.",
+   "lose": "Wir haben viel Luft verloren, aber die Notversorgung hat übernommen. Das war knapp."
   },
   "laser": {
-   "win": "Jeder Treffer hat neue, kleinere Trümmer erzeugt. Zerkleinern macht das Problem größer – so beginnt das Kessler-Syndrom.",
-   "lose": "Jeder Treffer hat neue, kleinere Trümmer erzeugt. Zerkleinern macht das Problem größer – so beginnt das Kessler-Syndrom."
-  },
-  "comms": {
-   "win": "Verbindung wiederhergestellt – Reparatur erfolgreich! Der Satellit sendet wieder: GPS, Wetterdaten und Notrufe funktionieren.",
-   "lose": "Keine Verbindung. Der Satellit bleibt stumm – und kreist ab jetzt als weiteres Stück Schrott durch den Orbit."
-  },
-  "capture": {
-   "win": "Trümmer eingefangen! Netze und Greifarme werden wirklich im All getestet – aber jede Bergung ist aufwendig und teuer.",
-   "lose": "Nicht genug eingefangen. Aufräumen im All ist schwierig – deshalb ist es so wichtig, gar nicht erst neuen Müll zu erzeugen."
-  },
-  "shield": {
-   "win": "Station geschützt! Teile unter 1 cm kann niemand verfolgen – Raumstationen haben dafür mehrlagige Schutzschilde.",
-   "lose": "Zu viele Treffer. Gegen Mikro-Schrott kann man nicht ausweichen – nur Schutz hilft, und der hält nicht ewig."
+   "intro": "Ich richte den Laser auf die großen Trümmerteile. Zerkleinere sie – und beobachte genau, was dabei passiert.",
+   "win": "Aus wenigen großen Teilen sind sehr viele kleine geworden. Die sind schwerer zu verfolgen – und genauso gefährlich.",
+   "lose": "Aus wenigen großen Teilen sind sehr viele kleine geworden. Die sind schwerer zu verfolgen – und genauso gefährlich."
   },
   "reentry": {
-   "win": "Sicher versenkt! Große Satelliten werden gezielt über dem Südpazifik zum Absturz gebracht – am Point Nemo, weit weg von Menschen.",
-   "lose": "Daneben. Ohne genaue Planung bleibt ein Satellit als Schrott im Orbit – oder Teile, die nicht verglühen, fallen über bewohntem Gebiet herunter."
+   "intro": "Wir bremsen den Satelliten ab, damit er kontrolliert in die Atmosphäre eintritt. Ziel ist das offene Meer, weit weg von Menschen.",
+   "win": "Genau im Zielgebiet. Was nicht verglüht ist, liegt jetzt sicher am Meeresgrund.",
+   "lose": "Der Eintritt war nicht ganz genau. Einige Teile sind außerhalb des Zielgebiets niedergegangen – zum Glück ohne Schaden."
   },
-  "cables": {
-   "win": "Daten geteilt! Nur wenn alle Länder ihre Bahndaten teilen, können Satelliten rechtzeitig ausweichen.",
-   "lose": "Nicht alle Länder haben die Daten bekommen. Wer nicht weiß, wo die Trümmer sind, kann ihnen nicht ausweichen."
-  },
-  "recycling": {
-   "win": "Gut sortiert! Intakte Teile werden wiederverwendet, Schrott wird Rohstoff, große tote Satelliten kommen in den Friedhofsorbit.",
-   "lose": "Zu wenig sortiert. Recycling im All ist noch Zukunftstechnik – aber jedes wiederverwendete Teil ist ein Teil weniger Müll."
-  },
-  "module": {
-   "win": "Alle Satelliten repariert! Wer Module austauschen kann, muss nicht gleich einen ganzen neuen Satelliten starten.",
-   "lose": "Nicht alle repariert. Ohne passende Ersatzteile wird aus einem fast funktionierenden Satelliten Schrott."
-  },
-  "power": {
-   "win": "Versorgung gehalten! Aber nicht alle Dienste konnten laufen – bei Knappheit verliert immer jemand.",
-   "lose": "Die Versorgung ist zusammengebrochen. Fehlen Satelliten, merken das zuerst Notrufe, Navigation und Wetterwarnungen."
-  },
-  "refuel": {
-   "win": "Alle betankt! Servicemissionen wie MEV-1 (2020) verlängern das Leben von Satelliten – statt sie zu ersetzen.",
-   "lose": "Nicht alle betankt. Ohne Treibstoff kann ein Satellit nicht mehr ausweichen – und wird selbst zur Gefahr."
-  },
-  "traffic": {
-   "win": "Alle Satelliten sicher eingeplant! Der Platz im Orbit ist begrenzt – und er gehört allen Ländern gemeinsam.",
-   "lose": "Zu viele Warnungen. Wer Satelliten auf volle oder verschmutzte Bahnen schickt, riskiert die nächste Kollision."
+  "comms": {
+   "intro": "Ich baue eine Funkverbindung zum Satelliten auf. Halte die Frequenz, bis das Signal stabil ist!",
+   "win": "Verbindung steht. Der Satellit antwortet wieder.",
+   "lose": "Das Signal war schwach, aber ein paar Daten sind durchgekommen. Damit können wir arbeiten."
   }
  },
  "start": "START",
@@ -74,6 +47,10 @@
      "who": "sepp",
      "fx": "alarm",
      "text": "Warnung! Ein Satellit nähert sich mit hoher Geschwindigkeit unserer Position. Seine Flugbahn kreuzt unsere eigene. Eine Kollision ist wahrscheinlich."
+    },
+    {
+     "who": "sepp",
+     "text": "Wir können sofort ausweichen – das kostet allerdings wertvollen Treibstoff. Oder ich berechne die Flugbahn neu: Vielleicht verfehlt er uns, aber dann bleibt kaum Zeit zu reagieren."
     }
    ],
    "choices": [
@@ -90,10 +67,6 @@
   "R:t1:AA": {
    "title": "AA – Sofort ausweichen",
    "lines": [
-    {
-     "who": "game",
-     "id": "dodge"
-    },
     {
      "who": "sepp",
      "text": "Ausweichmanöver erfolgreich. Der Satellit hat unsere Position passiert. Allerdings haben wir mehr Treibstoff verbraucht als ursprünglich berechnet. Unsere Reserven wurden entsprechend reduziert."
@@ -116,9 +89,7 @@
      "text": "Wir sollten versuchen, die Trümmer zu entfernen, bevor sie weiteren Schaden anrichten."
     }
    ],
-   "goto": "E:AA",
-   "on_lose": "R:t1:BA",
-   "lose_text": "Berechne die Flugbahn erneut!"
+   "goto": "E:AA"
   },
   "R:t1:BA": {
    "title": "BA – Flugbahn erneut berechnen",
@@ -135,10 +106,6 @@
      "who": "narrator",
      "text": "Ein heftiger Ruck geht durch die Raumstation. Für einen kurzen Moment flackert das Licht.",
      "fx": "shake"
-    },
-    {
-     "who": "game",
-     "id": "leak"
     },
     {
      "who": "sepp",
@@ -183,7 +150,7 @@
    "lines": [
     {
      "who": "game",
-     "id": "capture"
+     "id": "reentry"
     },
     {
      "who": "sepp",
@@ -198,9 +165,7 @@
      "text": "Wir haben das Problem im Orbit reduziert. Ob wir es damit teilweise auf die Erde verlagert haben, muss ich noch untersuchen."
     }
    ],
-   "goto": "E:AB",
-   "on_lose": "R:t2:AC",
-   "lose_text": "Große Trümmerteile zerkleinern."
+   "goto": "E:AB"
   },
   "R:t2:AC": {
    "title": "AC – Große Trümmerteile zerkleinern",
@@ -226,9 +191,7 @@
      "text": "Wir haben die großen Gefahrenquellen beseitigt, aber zahlreiche kleinere geschaffen. Ich werde prüfen, wie wir diese Fragmente wieder entfernen können."
     }
    ],
-   "goto": "E:AC",
-   "on_lose": "R:t2:AB",
-   "lose_text": "Trümmerteile einsammeln und verglühen lassen."
+   "goto": "E:AC"
   },
   "E:BA": {
    "title": "BA - Reparatur-Event",
@@ -285,13 +248,15 @@
      "text": "Möglicherweise sollten solche Fragen bereits vor dem Start eines Satelliten geregelt werden."
     }
    ],
-   "goto": "E:BB",
-   "on_lose": "R:t3:BC",
-   "lose_text": "Den Satelliten zurücklassen und Ressourcen sparen."
+   "goto": "E:BB"
   },
   "R:t3:BC": {
    "title": "BC – Den Satelliten zurücklassen und Ressourcen sparen",
    "lines": [
+    {
+     "who": "game",
+     "id": "leak"
+    },
     {
      "who": "sepp",
      "text": "Signal verloren. Der Satellit ist offenbar vollständig ausgefallen."
@@ -442,7 +407,7 @@
    "goto": "E:BE"
   },
   "E:AC": {
-   "title": "AC - Micro-Schrott-Event",
+   "title": "AC - Mikroschrott-Event",
    "lines": [
     {
      "who": "sepp",
@@ -463,7 +428,7 @@
    ],
    "choices": [
     {
-     "text": "Micro-Schrott mithilfe des Lasers entfernen.",
+     "text": "Mikroschrott mithilfe des Lasers entfernen.",
      "goto": "R:t6:AD"
     },
     {
@@ -473,15 +438,15 @@
    ]
   },
   "R:t6:AD": {
-   "title": "AD – Micro-Schrott mithilfe des Lasers entfernen",
+   "title": "AD – Mikroschrott mithilfe des Lasers entfernen",
    "lines": [
     {
      "who": "sepp",
-     "text": "Laseranwendung abgeschlossen. Ein Teil des Microschrotts konnte erfolgreich in niedrigere Umlaufbahnen gelenkt werden."
+     "text": "Laseranwendung abgeschlossen. Ein Teil des Mikroschrotts konnte erfolgreich in niedrigere Umlaufbahnen gelenkt werden."
     },
     {
      "who": "sepp",
-     "text": "Mehreren Fragmenten habe ich jedoch aus meinem Radar verloren. Ihre neuen Positionen sind mir nicht bekannt. Ob wir die Gefahr insgesamt reduziert haben, lässt sich sohin nicht eindeutig feststellen"
+     "text": "Mehrere Fragmente habe ich jedoch auf meinem Radar verloren. Ihre neuen Positionen sind mir nicht bekannt. Ob wir die Gefahr insgesamt reduziert haben, lässt sich daher nicht eindeutig feststellen"
     },
     {
      "who": "sepp",
@@ -494,10 +459,6 @@
    "title": "AE – Ressourcen sparen",
    "lines": [
     {
-     "who": "game",
-     "id": "shield"
-    },
-    {
      "who": "sepp",
      "text": "Statusmeldung: Einer unserer eigenen Satelliten nähert sich dem Ende seiner Betriebszeit. Seine verbleibenden Treibstoffreserven könnten für eine kontrollierte Entsorgung ausreichen."
     },
@@ -506,9 +467,7 @@
      "text": "Ich werde die verfügbaren Möglichkeiten prüfen."
     }
    ],
-   "goto": "E:AE",
-   "on_lose": "R:t6:AD",
-   "lose_text": "Micro-Schrott mithilfe des Lasers entfernen."
+   "goto": "E:AE"
   },
   "E:BC": {
    "title": "BC - Knappheits-Event",
@@ -571,10 +530,6 @@
    "title": "BG – Ausgefallene Satelliten ersetzen",
    "lines": [
     {
-     "who": "game",
-     "id": "traffic"
-    },
-    {
      "who": "sepp",
      "text": "Entscheidung erfasst. Die ausgefallenen Satelliten werden durch neue ersetzt. Die benötigten Dienste konnten dadurch wiederhergestellt werden."
     },
@@ -595,9 +550,7 @@
      "text": "Ich werde mögliche Auflagen untersuchen."
     }
    ],
-   "goto": "E:BG",
-   "on_lose": "R:t7:BF",
-   "lose_text": "Zusammenarbeit mit anderen Betreibern prüfen."
+   "goto": "E:BG"
   },
   "E:AD": {
    "title": "AD - Entsorgung-Event",
@@ -650,16 +603,18 @@
      "text": "Ich werde untersuchen, ob wir zukünftige Satelliten aus anderen Materialien herstellen könnten, um diese Auswirkungen zu verringern."
     }
    ],
-   "goto": "E:AF",
-   "on_lose": "R:t8:AG",
-   "lose_text": "Betrieb verlängern und Ressourcen weiter nutzen."
+   "goto": "E:AF"
   },
   "R:t8:AG": {
    "title": "AG – Betrieb verlängern und Ressourcen weiter nutzen",
    "lines": [
     {
+     "who": "game",
+     "id": "comms"
+    },
+    {
      "who": "sepp",
-     "text": "Entscheidung erfasst. Der Betrieb bleibt aufrecht und unsere Energiereserven bleiben erhalten. Der Satellit bleibt nach seiner Betriebszeit allerdings weiterhin im Orbit und stellen nach wie vor ein Kollisionsrisiko dar."
+     "text": "Entscheidung erfasst. Der Betrieb bleibt aufrecht und unsere Energiereserven bleiben erhalten. Der Satellit bleibt nach seiner Betriebszeit allerdings weiterhin im Orbit und stellt nach wie vor ein Kollisionsrisiko dar."
     },
     {
      "who": "sepp",
@@ -667,7 +622,7 @@
     },
     {
      "who": "sepp",
-     "text": "Vielleicht verfügen einige davon auch noch übernutzbare Komponenten. Eine genauere Untersuchung könnte aufschlussreich sein."
+     "text": "Vielleicht verfügen einige davon auch noch über nutzbare Komponenten. Eine genauere Untersuchung könnte aufschlussreich sein."
     }
    ],
    "goto": "E:AG"
@@ -775,8 +730,12 @@
    ]
   },
   "R:t10:AH": {
-   "title": "AH – Einen ausgediente Satelliten untersuchen",
+   "title": "AH – Einen ausgedienten Satelliten untersuchen",
    "lines": [
+    {
+     "who": "game",
+     "id": "comms"
+    },
     {
      "who": "sepp",
      "text": "Untersuchung abgeschlossen. Der Satellit befindet sich im geostationären Orbit und ist seit längerer Zeit außer Betrieb. Eine selbstständige Entsorgung ist nicht mehr möglich."
@@ -795,6 +754,10 @@
   "R:t10:AI": {
    "title": "AI – Vorschriften für zukünftige Satelliten prüfen",
    "lines": [
+    {
+     "who": "game",
+     "id": "dodge"
+    },
     {
      "who": "sepp",
      "text": "Entscheidung erfasst. Unsere Ressourcen bleiben vorerst erhalten."
@@ -846,7 +809,7 @@
    "lines": [
     {
      "who": "game",
-     "id": "capture"
+     "id": "reentry"
     },
     {
      "who": "sepp",
@@ -872,13 +835,15 @@
      "text": "Die Gefahr betrifft inzwischen nicht mehr nur unsere unmittelbare Umgebung. Eine vollständige Kontrolle ist mit unseren verfügbaren Ressourcen nicht möglich."
     }
    ],
-   "ending": "8",
-   "on_lose": "R:t11:Ende 8.2",
-   "lose_text": "Nicht eingreifen und Ressourcen sparen."
+   "ending": "8"
   },
   "R:t11:Ende 8.2": {
    "title": "Ende 8.2 – nicht eingreifen und Ressourcen sparen",
    "lines": [
+    {
+     "who": "game",
+     "id": "dodge"
+    },
     {
      "who": "sepp",
      "text": "Entscheidung erfasst. Unsere Ressourcen bleiben erhalten."
@@ -908,22 +873,6 @@
   "E:AF": {
    "title": "AF – Nachhaltigkeits-Event",
    "lines": [
-    {
-     "who": "sepp",
-     "text": "Entsorgungsmanöver erfolgreich eingeleitet. Der Satellit wurde aus seiner bisherigen Umlaufbahn entfernt und ist beim Wiedereintritt größtenteils verglüht. Somit konnten wir verhindern, dass er nach seiner Abschaltung als Weltraummüll zurückbleibt."
-    },
-    {
-     "who": "sepp",
-     "text": "Seine Dienste stehen uns nun jedoch nicht mehr zur Verfügung. Um diese wiederherzustellen, müssten wir einen neuen Satelliten in den Orbit befördern."
-    },
-    {
-     "who": "sepp",
-     "text": "Zusätzlich werden beim Verglühen verschiedene Stoffe in die Erdatmosphäre freigesetzt. Wir haben somit ein Problem im Orbit reduziert, möglicherweise aber ein neues geschaffen."
-    },
-    {
-     "who": "sepp",
-     "text": "Ich werde untersuchen, ob wir zukünftige Satelliten aus anderen Materialien herstellen könnten, um diese Auswirkungen zu verringern."
-    },
     {
      "who": "sepp",
      "text": "Untersuchung abgeschlossen. Offenbar lassen sich bestimmte Satellitenbauteile aus Holz herstellen. Dadurch könnten wir beim Verglühen metallische Rückstände reduzieren. Die langfristige Widerstandsfähigkeit dieser Materialien muss allerdings noch untersucht werden."
@@ -1019,10 +968,6 @@
    "title": "Ende 3 - Daten gemeinsam nutzen",
    "lines": [
     {
-     "who": "game",
-     "id": "cables"
-    },
-    {
      "who": "sepp",
      "text": "Datenaustausch erfolgreich eingerichtet. Meine Berechnungen sind nun deutlich genauer. Zusätzliche Informationen stehen zur Verfügung, ohne dass wir dafür neue Satelliten benötigen."
     },
@@ -1031,9 +976,7 @@
      "text": "Dabei verlassen wir uns nun auch auf die Zuverlässigkeit anderer Betreiber. Unsere Datenlage hat sich verbessert. Unsere Unabhängigkeit entsprechend reduziert."
     }
    ],
-   "ending": "3",
-   "on_lose": "R:t11:AL",
-   "lose_text": "Daten für uns behalten."
+   "ending": "3"
   },
   "R:t11:AL": {
    "title": "AL – Daten für uns behalten",
@@ -1048,7 +991,7 @@
     },
     {
      "who": "sepp",
-     "text": "Zusätzliche Statusmeldung. Mehrere unserer Satelliten nähern sich dem Ende ihrer Betriebszeit. Wir mussten erste Dienste sind bereits einschränken."
+     "text": "Zusätzliche Statusmeldung. Mehrere unserer Satelliten nähern sich dem Ende ihrer Betriebszeit. Erste Dienste mussten wir bereits einschränken."
     },
     {
      "who": "sepp",
@@ -1110,10 +1053,6 @@
    "title": "AK – Bauteile bergen und wiederverwenden",
    "lines": [
     {
-     "who": "game",
-     "id": "recycling"
-    },
-    {
      "who": "sepp",
      "text": "Bergung abgeschlossen. Einige Komponenten sind tatsächlich noch verwendbar. Andere sind durch die jahrelange Nutzung nicht mehr verwendbar oder sind mit neueren Systemen nicht kompatibel."
     },
@@ -1126,9 +1065,7 @@
      "text": "Künftige Satelliten könnten wir deshalb so konstruieren, dass sich ihre Bauteile leichter wiederverwenden lassen."
     }
    ],
-   "goto": "E:AK",
-   "on_lose": "R:t12:AJ",
-   "lose_text": "Satelliten in den Graveyard Orbit bringen."
+   "goto": "E:AK"
   },
   "E:AI": {
    "title": "AI - Auflagen-Event",
@@ -1228,10 +1165,6 @@
    "title": "Ende 4: Auf die wichtigsten Dienste beschränken und Ressourcen sparen",
    "lines": [
     {
-     "who": "game",
-     "id": "power"
-    },
-    {
      "who": "sepp",
      "text": "Systemanpassung abgeschlossen. Die wichtigsten Dienste bleiben vorerst verfügbar. Unsere Ressourcen konnten geschont werden."
     },
@@ -1240,13 +1173,15 @@
      "text": "Auch unsere übrigen Satelliten werden sich in einigen Jahren abschalten. Weitere Ausfälle sind somit zu erwarten."
     }
    ],
-   "ending": "4",
-   "on_lose": "R:t14:Ende 5",
-   "lose_text": "Neue Satelliten starten, um alle Dienste wiederherzustellen."
+   "ending": "4"
   },
   "R:t14:Ende 5": {
    "title": "Ende 5: Neue Satelliten starten, um alle Dienste wiederherzustellen",
    "lines": [
+    {
+     "who": "game",
+     "id": "dodge"
+    },
     {
      "who": "sepp",
      "text": "Neue Satelliten erfolgreich in Betrieb genommen. Sämtliche Dienste stehen wieder zur Verfügung."
@@ -1263,7 +1198,7 @@
    "lines": [
     {
      "who": "sepp",
-     "text": "Verlagerung erfolgreich. Allerdings habe ich bei der Auswertung festgestellt, dass sich bereits zahlreiche weitere Satelliten im Graveyard-Orbit befinden."
+     "text": "Allerdings habe ich bei der Auswertung festgestellt, dass sich bereits zahlreiche weitere Satelliten im Graveyard-Orbit befinden."
     },
     {
      "who": "sepp",
@@ -1378,6 +1313,10 @@
    "title": "Ende 10 - Kreislauf der Knappheit",
    "lines": [
     {
+     "who": "game",
+     "id": "dodge"
+    },
+    {
      "who": "sepp",
      "text": "Entscheidung erfasst. Unsere Daten und Systeme bleiben unabhängig."
     },
@@ -1437,10 +1376,6 @@
    "title": "Ende 12 – In die Entwicklung modularer Satelliten investieren",
    "lines": [
     {
-     "who": "game",
-     "id": "module"
-    },
-    {
      "who": "sepp",
      "text": "Entwicklung eingeleitet. Zukünftige Satelliten sollen aus austauschbaren Modulen bestehen. Beschädigte Komponenten könnten dadurch ersetzt werden, ohne den gesamten Satelliten aufzugeben."
     },
@@ -1453,9 +1388,7 @@
      "text": "Die vorhandenen Altgeräte werden dadurch nicht automatisch kompatibel. Wir haben aber möglicherweise eine Lösung für zukünftige Satelliten gefunden."
     }
    ],
-   "ending": "12",
-   "on_lose": "R:t17:Ende 11",
-   "lose_text": "Vorhandene Bauteile anpassen und wiederverwenden."
+   "ending": "12"
   },
   "E:BG": {
    "title": "BG – Auflagen-Event",
@@ -1577,6 +1510,10 @@
    "title": "Ende 7 - Austauschbarkeit erhöhen",
    "lines": [
     {
+     "who": "game",
+     "id": "comms"
+    },
+    {
      "who": "sepp",
      "text": "Konstruktion angepasst. Beschädigte Komponenten sollen künftig leichter ersetzt werden können. Dadurch ließe sich die Betriebsdauer verlängern und die Anzahl notwendiger Satellitenstarts reduzieren."
     },
@@ -1644,6 +1581,10 @@
    "title": "Ende 7 - Austauschbarkeit erhöhen",
    "lines": [
     {
+     "who": "game",
+     "id": "comms"
+    },
+    {
      "who": "sepp",
      "text": "Konstruktion angepasst. Zukünftige Satelliten sollen leichter repariert und länger betrieben werden können."
     },
@@ -1694,7 +1635,7 @@
    "lines": [
     {
      "who": "game",
-     "id": "capture"
+     "id": "reentry"
     },
     {
      "who": "sepp",
@@ -1713,13 +1654,15 @@
      "text": "Meine Berechnungen zeigen ein erhebliches Risiko zusätzlicher Zusammenstöße. Die Entwicklung lässt sich mit unseren verfügbaren Ressourcen nicht mehr ausreichend kontrollieren. Ich werde die langfristigen Auswirkungen berechnen."
     }
    ],
-   "ending": "8",
-   "on_lose": "R:t21:Ende 8.2",
-   "lose_text": "Nicht eingreifen und Ressourcen sparen."
+   "ending": "8"
   },
   "R:t21:Ende 8.2": {
    "title": "Ende 8.2 – Nicht eingreifen und Ressourcen sparen.",
    "lines": [
+    {
+     "who": "game",
+     "id": "leak"
+    },
     {
      "who": "sepp",
      "text": "Entscheidung erfasst. Unsere Ressourcen bleiben weiterhin verfügbar."
@@ -1775,7 +1718,7 @@
    "lines": [
     {
      "who": "game",
-     "id": "refuel"
+     "id": "leak"
     },
     {
      "who": "sepp",
@@ -1790,13 +1733,15 @@
      "text": "Wir haben eine Möglichkeit gefunden, die vorhandenen Satelliten länger zu nutzen. Wie lange sich das tatsächlich lohnt, bleibt abzuwarten."
     }
    ],
-   "ending": "13",
-   "on_lose": "R:t21:Ende 14",
-   "lose_text": "Satelliten regelmäßig ersetzen und kontrolliert entsorgen."
+   "ending": "13"
   },
   "R:t21:Ende 14": {
    "title": "Ende 14 – Satelliten regelmäßig ersetzen und kontrolliert entsorgen.",
    "lines": [
+    {
+     "who": "game",
+     "id": "reentry"
+    },
     {
      "who": "sepp",
      "text": "Austauschzyklen festgelegt. Zukünftige Satelliten werden nach ihrer geplanten Betriebszeit kontrolliert aus den genutzten Umlaufbahnen entfernt und durch neue Modelle ersetzt."
@@ -1835,20 +1780,20 @@
    "choices": [
     {
      "text": "Gefährliche Objekte entfernen.",
-     "goto": "R:t22:Ende 8.2"
+     "goto": "R:t22:Ende 8.1"
     },
     {
      "text": "Nicht eingreifen und Ressourcen sparen.",
-     "goto": "R:t22:Ende 8.1"
+     "goto": "R:t22:Ende 8.2"
     }
    ]
   },
-  "R:t22:Ende 8.2": {
-   "title": "Ende 8.2 – Gefährliche Objekte entfernen.",
+  "R:t22:Ende 8.1": {
+   "title": "Ende 8.1 – Gefährliche Objekte entfernen.",
    "lines": [
     {
      "who": "game",
-     "id": "capture"
+     "id": "reentry"
     },
     {
      "who": "sepp",
@@ -1867,13 +1812,15 @@
      "text": "Meine Berechnungen zeigen, dass sich die Zusammenstöße gegenseitig verstärken könnten. Unsere bisherigen Maßnahmen reichen nicht mehr aus, um die Entwicklung vollständig zu kontrollieren."
     }
    ],
-   "ending": "8",
-   "on_lose": "R:t22:Ende 8.1",
-   "lose_text": "Nicht eingreifen und Ressourcen sparen."
+   "ending": "8"
   },
-  "R:t22:Ende 8.1": {
-   "title": "Ende 8.1– Nicht eingreifen und Ressourcen sparen.",
+  "R:t22:Ende 8.2": {
+   "title": "Ende 8.2 – Nicht eingreifen und Ressourcen sparen.",
    "lines": [
+    {
+     "who": "game",
+     "id": "dodge"
+    },
     {
      "who": "sepp",
      "text": "Entscheidung erfasst. Unsere Ressourcen bleiben erhalten."
